@@ -75,3 +75,40 @@ dd { margin: 0; font-size: 1.05rem; font-weight: 700; }
 footer { padding: 2rem; text-align: center; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
 @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
 @media (max-width: 800px) { nav { display: none; } .hero, .split, .contact { grid-template-columns: 1fr; gap: 2rem; } .hero { padding-block: 4rem; } .hero h1 { font-size: clamp(3rem, 15vw, 5rem); } .project-grid, .skill-grid { grid-template-columns: 1fr; } .section-heading { align-items: start; flex-direction: column; } .site-header .button { display: none; } .wrapper { width: min(100% - 2rem, 720px); } }
+.nav-service-link { color: var(--accent); }
+.services-page { overflow: hidden; }
+.services-hero { position: relative; z-index: 1; min-height: 78vh; display: flex; align-items: center; padding-block: 6rem; }
+.services-hero .grid-background { z-index: -1; }
+.service-hero-copy { max-width: 850px; }
+.service-hero-copy h1 { max-width: 900px; margin: .8rem 0 1.4rem; font-size: clamp(3.4rem, 7vw, 6.5rem); line-height: .98; letter-spacing: -.06em; }
+.service-hero-copy h1 span { background: linear-gradient(110deg, var(--primary), var(--accent)); background-clip: text; color: transparent; }
+.service-grid, .sector-grid, .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2.5rem; }
+.service-card, .sector-grid article, .process-grid article { position: relative; padding: 1.5rem; background: rgba(16,25,45,.75); border: 1px solid var(--line); border-radius: 1.2rem; }
+.service-card { min-height: 220px; }
+.service-card h3, .sector-grid h3, .process-grid h3 { margin: 2.5rem 0 .6rem; font-size: 1.3rem; }
+.service-card p, .sector-grid p, .process-grid p, .service-about p, .service-about li { color: var(--muted); line-height: 1.75; }
+.service-number { position: absolute; top: 1.2rem; right: 1.3rem; color: var(--primary); font-weight: 800; }
+.service-split, .service-about { display: grid; grid-template-columns: .8fr 1.2fr; gap: 4rem; align-items: start; }
+.problem-list { display: grid; gap: .75rem; }
+.problem-list p { margin: 0; padding: 1rem 1.2rem; color: var(--muted); background: rgba(16,25,45,.6); border: 1px solid var(--line); border-radius: .8rem; }
+.sector-grid { grid-template-columns: repeat(3, 1fr); }
+.sector-grid article { min-height: 170px; }
+.sector-grid article > span { color: var(--primary); font-size: 1.5rem; }
+.commercial-projects { display: grid; gap: 1rem; margin-top: 2rem; }
+.commercial-projects article { display: grid; grid-template-columns: 240px 1fr; gap: 1.5rem; align-items: center; padding: 1rem; background: rgba(16,25,45,.7); border: 1px solid var(--line); border-radius: 1.2rem; }
+.commercial-projects img { width: 100%; height: 150px; object-fit: cover; border-radius: .8rem; }
+.commercial-projects h3 { margin: .3rem 0; font-size: 1.5rem; }
+.commercial-projects p { color: var(--muted); line-height: 1.65; }
+.commercial-projects a { color: var(--primary); font-weight: 700; }
+.service-about { padding: 3rem; background: rgba(16,25,45,.65); border: 1px solid var(--line); border-radius: 1.4rem; }
+.service-about ul { display: grid; gap: .6rem; padding-left: 1.2rem; }
+.process-grid { grid-template-columns: repeat(4, 1fr); }
+.process-grid article b { color: var(--primary); font-size: 1.3rem; }
+.process-grid h3 { margin-top: 1.2rem; }
+.service-contact { margin-bottom: 5rem; }
+.whatsapp-link { color: #b7f7d0 !important; border-color: rgba(37, 211, 102, .35) !important; background: rgba(37, 211, 102, .1); }
+.floating-whatsapp { position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 10; display: none; align-items: center; gap: .45rem; padding: .8rem 1rem; border-radius: 999px; background: #25d366; color: #062312; font-weight: 800; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.floating-whatsapp:hover { color: #062312; filter: brightness(1.08); transform: translateY(-2px); }
+.service-reveal { animation: service-enter .7s ease both; }
+@keyframes service-enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (max-width: 800px) { .services-hero { min-height: auto; padding-block: 4rem; } .service-hero-copy h1 { font-size: clamp(3rem, 14vw, 5rem); } .service-grid, .sector-grid, .process-grid { grid-template-columns: 1fr; } .service-split, .service-about { grid-template-columns: 1fr; gap: 2rem; } .commercial-projects article { grid-template-columns: 1fr; } .commercial-projects img { height: 190px; } .service-about { padding: 1.5rem; } .contact { padding: 2rem; } .floating-whatsapp { display: inline-flex; } }
