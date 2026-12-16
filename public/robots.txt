@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://portafolio-rouge-nine-49.vercel.app/sitemap-index.xml
+Sitemap: https://portafolio-rouge-nine-49.vercel.app/sitemap.xml
