@@ -119,3 +119,42 @@ test('static routes and metadata without scripts', async ({ browser }) => {
   }
   await page.close();
 });
+
+import { site, whatsappContact } from '../src/data/site';
+test('optional WhatsApp and email fallback', async ({ page }) => {
+  expect(whatsappContact(null)).toBeNull();
+  await page.goto('/servicios/');
+  const links = page.locator('a[href^="https://wa.me/"]');
+  await expect(links).toHaveCount(site.whatsapp ? 2 : 0);
+  if (site.whatsapp)
+    await expect(links.first()).toHaveAttribute(
+      'href',
+      whatsappContact(site.whatsapp)!,
+    );
+  await expect(page.locator('a[href^="mailto:"]')).toBeVisible();
+});
+test('responsive project screenshots decode on every page', async ({
+  page,
+}) => {
+  for (const path of ['/', '/en/', '/servicios/']) {
+    await page.goto(path);
+    const images = page.locator('article img');
+    await expect(images).toHaveCount(path === '/servicios/' ? 5 : 6);
+    await images.evaluateAll((nodes) =>
+      Promise.all(
+        nodes.map(async (node) => {
+          const img = node as HTMLImageElement;
+          img.loading = 'eager';
+          await img.decode();
+          if (
+            !img.srcset ||
+            !img.currentSrc.endsWith('.webp') ||
+            !img.hasAttribute('width') ||
+            !img.hasAttribute('height')
+          )
+            throw Error(img.alt);
+        }),
+      ),
+    );
+  }
+});
