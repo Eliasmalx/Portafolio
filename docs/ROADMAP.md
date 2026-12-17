@@ -6,8 +6,10 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 
 ## Última validación · 17/12/2026
 
+- feat/portfolio-components: npm run validate con Node 24, 13 pruebas en Edge y auditoría npm sin alertas. La ejecución remota sigue pendiente.
+
 - Rama local chore/astro-security: Node 24.24.0, npm 10.9.3, Astro 7.5.2 y TypeScript 6.0.3. npm ci completado con aviso de limpieza EPERM en Windows. tsc --noEmit, Astro Check, formato, build y 11 pruebas en Edge correctos. El barrido parcial de axe no acredita conformidad WCAG completa.
-- Objetivo de CI: Node 24 por requisitos de sitemap y undici superiores al Node local. Flujo de PR creado, pendiente de ejecución remota. Falta ESLint.
+- Objetivo de CI: Node 24 por requisitos de sitemap y undici superiores al Node local. Flujo de PR creado, pendiente de ejecución remota. ESLint integrado en la validación local y en el comando de CI.
 - Seguridad: npm audit pasó de 11 alertas a 0. Se retiró el bloqueo de Vite 7. Revisar los overrides de esbuild, css-what y yaml cuando sus consumidores admitan versiones corregidas. SVGO procesó correctamente un SVG con reglas CSS. Astro Check 0.9.9 y language-server 2.16.7 evitan el fallo convertToTsx observado con 0.9.12 y 2.17.4 en Windows. Antes de retirar estas restricciones repetir instalación, auditoría y validación.
 - Sitemap automático, robots y 404 generados. Verificar alojamiento, analítica y cabeceras antes de cerrar las tareas de producción.
 
@@ -30,15 +32,15 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 - [x] Retirar el HTML anterior y ocho capturas duplicadas de la raíz. 17/12/2026 · Commit `4e1c7d8`; se conservan los recursos públicos.
 - [ ] Comparar la versión histórica con Astro para detectar funciones útiles perdidas. Comprobar imágenes, PDF, anclas y rutas en una compilación nueva.
 - [x] Declarar versiones compatibles de Node y npm, revisar la justificación del override de Vite y comprobar instalación reproducible. 17/12/2026 · npm ci y npm run validate correctos con Node 24 y Vite 8.
-- [ ] Centralizar perfil, disponibilidad, experiencia, redes, CV y contacto. Comprobar ambas páginas con WhatsApp configurado y sin él.
+- [x] Centralizar perfil, disponibilidad, experiencia, redes, CV y contacto. Comprobar ambas páginas con WhatsApp configurado y sin él. 17/12/2026 · Pruebas con número y build alternativo sin número: las tres páginas conservan correo y no generan enlaces wa.me.
 - [ ] Unificar el origen del sitio. Verificar que cambiarlo en un punto actualiza canonical, Open Graph, sitemap y robots.
 
 ## 3 · Código, pruebas e integración
 
-- [ ] Separar cabecera, pie y tarjetas reutilizadas; extraer datos, traducciones y comportamiento de las páginas. Comparar antes y después sin rediseñar.
+- [x] Separar cabecera, pie y tarjetas reutilizadas; extraer datos, traducciones y comportamiento de las páginas. Comparar antes y después sin rediseñar. 17/12/2026 · Componentes Header, Footer y ProjectCard y módulo profile compartidos. Pruebas de navegación antes y después en las tres rutas.
 - [x] Organizar CSS compartido y específico; aplicar formato legible a Astro, TypeScript y estilos. 17/12/2026 · Estilos de navegación encapsulados y formato validado con Prettier.
-- [ ] Configurar Astro Check, ESLint y Prettier para Astro. Documentar comandos reales y comprobar que detectan errores.
-- [ ] Configurar Playwright y axe-core. Definir una validación conjunta de tipos, formato, lint, build y pruebas.
+- [x] Configurar Astro Check, ESLint y Prettier para Astro. Documentar comandos reales y comprobar que detectan errores. 17/12/2026 · npm run check, npm run lint y npm run format:check. ESLint detectó una variable sin usar por stdin; Prettier detectó formato incorrecto antes de corregirlo.
+- [x] Configurar Playwright y axe-core. Definir una validación conjunta de tipos, formato, lint, build y pruebas. 17/12/2026 · npm run validate superado con 13 pruebas y barrido axe parcial.
 - [ ] Documentar instalación, arquitectura, ramas, revisión, previews, despliegue y recuperación. Verificar qué rama publica Vercel antes de configurar CI/CD.
 - [ ] Ejecutar las comprobaciones en GitHub Actions para PR y verificar que un fallo se comunica sin publicar producción.
 
@@ -50,7 +52,7 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 
 ## 5 · Rendimiento
 
-- [ ] Generar capturas adaptables con dimensiones y formatos optimizados. Comparar bytes transferidos y legibilidad; los 5,69 MB originales son inventario, no descarga inicial.
+- [x] Generar capturas adaptables con dimensiones y formatos optimizados. Comparar bytes transferidos y legibilidad; los 5,69 MB originales son inventario, no descarga inicial. 17/12/2026 · Seis imágenes de portada forzadas a cargar en Edge, DPR 1: de 3.853.250 bytes a 69.332 (375 px) y 102.264 (1440 px). WebP con dimensiones; revisión visual de SysDental en escritorio: texto secundario pequeño a escala de tarjeta.
 - [ ] Limitar el efecto del puntero a su contenedor, corregir coordenadas y detener observadores innecesarios. Comprobar al desplazar la página.
 - [ ] Revisar cabeceras reales de caché para HTML y recursos versionados en Vercel. Distinguir desarrollo de producción.
 - [ ] Comparar Lighthouse móvil y escritorio antes/después en condiciones equivalentes. Registrar LCP, CLS e INP de campo cuando haya datos suficientes.
