@@ -6,9 +6,9 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 
 ## Última validación · 17/12/2026
 
-- Rama local de estabilización: npm run validate superado con Node 22.18.0 y npm 10.9.3. Astro Check sin diagnósticos; formato, build, 11 pruebas en Edge y barrido axe parcial correctos. No demuestra conformidad WCAG completa.
+- Rama local chore/astro-security: Node 24.24.0, npm 10.9.3, Astro 7.5.2 y TypeScript 6.0.3. npm ci completado con aviso de limpieza EPERM en Windows. tsc --noEmit, Astro Check, formato, build y 11 pruebas en Edge correctos. El barrido parcial de axe no acredita conformidad WCAG completa.
 - Objetivo de CI: Node 24 por requisitos de sitemap y undici superiores al Node local. Flujo de PR creado, pendiente de ejecución remota. Falta ESLint.
-- Atención prioritaria: npm audit informa de 11 alertas (1 crítica, 5 altas, 4 moderadas y 1 baja). Evaluar exposición de Astro 6 y migración mayor en rama separada; no aplicar fix --force a ciegas.
+- Seguridad: npm audit pasó de 11 alertas a 0. Se retiró el bloqueo de Vite 7. Revisar los overrides de esbuild, css-what y yaml cuando sus consumidores admitan versiones corregidas. SVGO procesó correctamente un SVG con reglas CSS. Astro Check 0.9.9 y language-server 2.16.7 evitan el fallo convertToTsx observado con 0.9.12 y 2.17.4 en Windows. Antes de retirar estas restricciones repetir instalación, auditoría y validación.
 - Sitemap automático, robots y 404 generados. Verificar alojamiento, analítica y cabeceras antes de cerrar las tareas de producción.
 
 ## 0 · Decisiones y diagnóstico
@@ -29,7 +29,7 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 
 - [x] Retirar el HTML anterior y ocho capturas duplicadas de la raíz. 17/12/2026 · Commit `4e1c7d8`; se conservan los recursos públicos.
 - [ ] Comparar la versión histórica con Astro para detectar funciones útiles perdidas. Comprobar imágenes, PDF, anclas y rutas en una compilación nueva.
-- [ ] Declarar versiones compatibles de Node y npm, revisar la justificación del override de Vite y comprobar instalación reproducible.
+- [x] Declarar versiones compatibles de Node y npm, revisar la justificación del override de Vite y comprobar instalación reproducible. 17/12/2026 · npm ci y npm run validate correctos con Node 24 y Vite 8.
 - [ ] Centralizar perfil, disponibilidad, experiencia, redes, CV y contacto. Comprobar ambas páginas con WhatsApp configurado y sin él.
 - [ ] Unificar el origen del sitio. Verificar que cambiarlo en un punto actualiza canonical, Open Graph, sitemap y robots.
 
@@ -77,7 +77,8 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 
 ## 9 · Privacidad, seguridad y mantenimiento
 
-- [ ] Auditar dependencias y revisar alertas; evaluar Dependabot o Renovate y seguimiento de rendimiento con Lighthouse CI.
+- [x] Auditar dependencias y revisar alertas. 17/12/2026 · npm audit: 0 alertas tras npm ci, sin forzar correcciones automáticas.
+- [ ] Evaluar Dependabot o Renovate y seguimiento de rendimiento con Lighthouse CI.
 - [ ] Revisar cabeceras CSP, protección frente a marcos y política de referencias sin romper Astro ni Analytics. Evitar HTML dinámico para textos no confiables.
 - [ ] Desacoplar Analytics del marcado de privacidad. Comprobar en producción que no se transmiten consultas ni fragmentos. Evaluar clics de contacto agregados sin mensajes ni datos personales.
 - [ ] Revisar datos públicos del CV, privacidad y aviso legal según la actividad antes de ampliar la recogida de datos.
