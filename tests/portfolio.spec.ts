@@ -1,0 +1,121 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+for (const path of ['/', '/en/', '/servicios/']) {
+  test(path + ' navigation', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto(path);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const width of [320, 375, 768, 800, 801, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 820 });
+      const menu = page.locator('header button');
+      if (width <= 1250) {
+        await menu.click();
+        await page.keyboard.press('Escape');
+        await expect(menu).toBeFocused();
+        await expect(page.locator('nav')).toBeHidden();
+        await menu.click();
+      }
+      await expect(page.locator('nav a[href="#contact"]')).toBeVisible();
+      if (path != '/servicios/') {
+        await expect(page.locator('a[download]')).toBeVisible();
+        await expect(page.locator('nav a[href="/servicios/"]')).toBeVisible();
+      } else await expect(page.locator('nav a[href="/"]')).toBeVisible();
+      await page.locator('nav a[href="#contact"]').click();
+      await expect(page.locator('#contact')).toBeInViewport();
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(width);
+    }
+    expect(errors).toEqual([]);
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
+      .analyze();
+    expect(violations.map((v) => [v.id, v.nodes.map((n) => n.target)])).toEqual(
+      [],
+    );
+  });
+}
+for (const mode of ['blocked', 'write', 'invalid', 'observer', 'no-js']) {
+  test('readable: ' + mode, async ({ browser }) => {
+    const page = await browser.newPage({ javaScriptEnabled: mode !== 'no-js' });
+    await page.addInitScript((m) => {
+      if (m === 'blocked')
+        Object.defineProperty(window, 'localStorage', {
+          get() {
+            throw Error('blocked');
+          },
+        });
+      if (m === 'write')
+        Storage.prototype.setItem = () => {
+          throw Error('quota');
+        };
+      if (m === 'invalid') localStorage.setItem('portfolio-language', 'fr');
+      if (m === 'observer')
+        Reflect.deleteProperty(window, 'IntersectionObserver');
+    }, mode);
+    await page.goto('/');
+    for (const selector of ['h1', '#projects', '#contact']) {
+      await expect(page.locator(selector)).toBeVisible();
+      expect(
+        await page.locator(selector).evaluate((el) => {
+          for (let node: Element | null = el; node; node = node.parentElement)
+            if (getComputedStyle(node).opacity === '0') return false;
+          return true;
+        }),
+      ).toBe(true);
+    }
+    await page.close();
+  });
+}
+test('languages, CV and commercial priority', async ({ page, request }) => {
+  await page.goto('/');
+  await page.locator('header a[href="/en/"]').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('h1')).toContainText('I build');
+  const pdf = await request.get(
+    (await page.locator('[download]').getAttribute('href'))!,
+  );
+  expect((await pdf.body()).subarray(0, 4).toString()).toBe('%PDF');
+  await page.locator('nav a[href="/servicios/"]').click();
+  await expect(page.locator('.commercial-projects h3').first()).toHaveText(
+    'SysDental',
+  );
+});
+
+import { compareProjects } from '../src/data/projectOrder';
+test('project priority is independent of input order', () => {
+  const data = [6, 1, 3, 2, 5, 4].map((order) => ({
+    id: String(order),
+    data: { order },
+  }));
+  for (const input of [data, data.slice().reverse()])
+    expect(
+      input
+        .sort(compareProjects)
+        .slice(0, 5)
+        .map((p) => p.id),
+    ).toEqual(['1', '2', '3', '4', '5']);
+});
+test('static routes and metadata without scripts', async ({ browser }) => {
+  const page = await browser.newPage({
+    javaScriptEnabled: false,
+    viewport: { width: 375, height: 812 },
+  });
+  for (const path of ['/', '/en/', '/servicios/']) {
+    await page.goto(path);
+    await expect(page.locator('nav')).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute(
+      'lang',
+      path === '/en/' ? 'en' : 'es',
+    );
+    await expect(page.locator('link[hreflang]')).toHaveCount(
+      path === '/servicios/' ? 0 : 2,
+    );
+    expect(
+      new URL((await page.locator('link[rel=canonical]').getAttribute('href'))!)
+        .pathname,
+    ).toBe(path);
+  }
+  await page.close();
+});
