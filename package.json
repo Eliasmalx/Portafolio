@@ -6,7 +6,11 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check": "astro check",
+    "test:e2e": "playwright test",
+    "format:check": "prettier --check src tests playwright.config.ts",
+    "validate": "npm run check && npm run format:check && npm run build && npm run test:e2e"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
@@ -14,5 +18,16 @@
   },
   "overrides": {
     "vite": "^7.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.4",
+    "@astrojs/language-server": "2.15.4",
+    "@astrojs/sitemap": "^3.7.8",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "22.20.8",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^5.9.3"
   }
 }
