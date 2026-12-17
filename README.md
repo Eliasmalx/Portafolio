@@ -16,6 +16,12 @@ Usa **Node 24** y **npm 10.8.2 o superior**. Comprueba `node -v` y `npm -v` en l
 - `npm run build` seguido de `npm run preview`: revisión manual del sitio generado. Detén la vista previa con Ctrl+C.
 - `npm run test:e2e -- --project=firefox`: prueba específica sobre la última compilación. También se admiten chromium y webkit. Playwright inicia su propia vista previa en 127.0.0.1:4397 y la cierra al terminar. Si el puerto está ocupado, identifica al propietario antes de intervenir.
 
+## Publicar una ficha de proyecto
+
+El campo `order` ordena las fichas del portafolio. Añade `servicesOrder` solo cuando el proyecto también deba aparecer en servicios: se muestran los cinco valores más bajos, con desempate por orden del portafolio e identificador. Ambos campos usan enteros positivos.
+
+Usa `url` para la web y `github` para un repositorio público de código. Comprueba los enlaces sin iniciar sesión; si no hay acceso público, omite ese campo. La ficha se conserva. No confundas el nombre visible con el del repositorio: BonTrato enlaza a BonSell.
+
 ## Organización y entrega
 
 - [Páginas](src/pages/) → [componentes](src/components/) y [layout](src/layouts/Layout.astro). Los datos compartidos están en [src/data](src/data/).

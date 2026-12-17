@@ -6,6 +6,10 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 
 ## Última validación · 17/12/2026
 
+- EventoTech: web pública verificada (HTTP 200) en lugar de GitHub. MisHoras: ficha sin enlace al código privado por decisión del propietario. 72/72 pruebas locales en tres navegadores.
+
+- fix/project-links: npm run validate superado con Node 24, 69/69 pruebas en Edge, Firefox y WebKit.
+
 - BonTrato: BonSell respondió HTTP 200 sin sesión. Enlace verificado en ES, EN y servicios; 60/60 pruebas locales. EventoTech y MisHoras devolvieron 404.
 
 - test/cross-browser: npm run validate (Node 24) pasó 57/57 pruebas locales en Edge, Firefox y WebKit. Se corrigió el foco del enlace de salto en WebKit. Pendientes lector de pantalla y ejecución remota.
@@ -72,8 +76,8 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 
 ## 7 · Perfil y proyectos
 
-- [ ] Validar campos no vacíos, imágenes y orden. Definir estado, visibilidad comercial y prioridad independiente si procede. Probar con un registro inválido.
-- [ ] Presentar enlaces según disponibilidad, incluidos HelpDesk y QuizBoss. Confirmar si BonTrato tiene destino público; no crear enlaces ficticios. Revisar destinos externos.
+- [x] Validar campos no vacíos, imágenes y orden. Definir estado, visibilidad comercial y prioridad independiente si procede. Probar con un registro inválido. 17/12/2026 · Esquema con imágenes de Astro, seis casos inválidos y selección independiente por servicesOrder. No se asignan estados de desarrollo sin confirmar.
+- [x] Presentar enlaces según disponibilidad, incluidos HelpDesk y QuizBoss. Confirmar si BonTrato tiene destino público; no crear enlaces ficticios. Revisar destinos externos. 17/12/2026 · Seis destinos públicos HTTP 200, incluido BonSell. Retirados dos enlaces 404 sin eliminar fichas.
 - [ ] Preparar casos de estudio con problema, contribución personal, arquitectura, solución y resultados acreditados. Revisar permisos de publicación y capturas.
 - [ ] Contrastar CV, fechas y experiencia. Diferenciar competencias principales y complementarias; incluir formación comprobada o ajustar el título de la sección.
 
