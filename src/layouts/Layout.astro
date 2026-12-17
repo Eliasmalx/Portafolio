@@ -13,6 +13,27 @@ const {
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const bilingual = ['/', '/en/', '/en'].includes(Astro.url.pathname);
+const portrait = new URL('/eliasmal.webp', Astro.site).href;
+const person = {
+  '@type': 'Person',
+  '@id': new URL('/#person', Astro.site).href,
+  name: site.name,
+  url: Astro.site?.href,
+  image: portrait,
+  jobTitle: 'Backend & Full Stack Developer',
+  sameAs: [site.github, site.linkedin],
+};
+const schema = bilingual
+  ? person
+  : Astro.url.pathname.replace(/\/$/, '') === '/servicios'
+    ? {
+        '@type': 'Service',
+        name: title,
+        description,
+        url: canonical.href,
+        provider: person,
+      }
+    : null;
 const analytics = process.env.VERCEL_ENV === 'production';
 ---
 
@@ -38,6 +59,19 @@ const analytics = process.env.VERCEL_ENV === 'production';
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={locale === 'es' ? 'es_ES' : 'en_GB'} />
+    <meta property="og:image" content={portrait} />
+    <meta property="og:image:alt" content={site.name} />
+    <meta name="twitter:image" content={portrait} />
+    {schema && (
+      <script
+        type="application/ld+json"
+        is:inline
+        set:html={JSON.stringify({
+          '@context': 'https://schema.org',
+          ...schema,
+        }).replaceAll('<', '\\u003c')}
+      />
+    )}
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/favicon.svg" />
     <title>{title}</title>
