@@ -83,7 +83,8 @@ test('languages, CV and commercial priority', async ({ page, request }) => {
   );
 });
 
-import { compareProjects } from '../src/data/projectOrder';
+import { projectFields } from '../src/data/projectSchema';
+import { serviceProjects, compareProjects } from '../src/data/projectOrder';
 test('project priority is independent of input order', () => {
   const data = [6, 1, 3, 2, 5, 4].map((order) => ({
     id: String(order),
@@ -261,5 +262,65 @@ test('BonTrato links to its public BonSell repository', async ({ page }) => {
       'href',
       'https://github.com/Eliasmalx/BonSell',
     );
+  }
+});
+
+test('invalid project metadata cannot reach a card', () => {
+  const entry = {
+    title: 'Example',
+    category: 'personal',
+    order: 1,
+    stack: ['Astro'],
+    description: 'Texto',
+    descriptionEn: 'Text',
+  };
+  expect(projectFields.safeParse(entry).success).toBe(true);
+  for (const invalid of [
+    { title: ' ' },
+    { stack: [] },
+    { order: 0 },
+    { servicesOrder: -1 },
+    { github: 'https://example.com/a/b' },
+    { descriptionEn: '' },
+  ])
+    expect(projectFields.safeParse({ ...entry, ...invalid }).success).toBe(
+      false,
+    );
+});
+test('services use independent priorities and omit unlisted projects', () => {
+  const items = [undefined, 6, 5, 4, 3, 2, 1].map((servicesOrder, order) => ({
+    id: String(order),
+    data: { order, servicesOrder },
+  }));
+  expect(serviceProjects(items).map((p) => p.data.servicesOrder)).toEqual([
+    1, 2, 3, 4, 5,
+  ]);
+});
+test('EventoTech opens the public website in all three views', async ({
+  page,
+}) => {
+  for (const route of ['/', '/en/', '/servicios/']) {
+    await page.goto(route);
+    const link = page
+      .locator('article')
+      .filter({ hasText: 'EventoTech' })
+      .getByRole('link');
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute(
+      'href',
+      'https://eventotech-web.onrender.com/',
+    );
+  }
+});
+test('cards without a public repository keep their descriptions', async ({
+  page,
+}) => {
+  for (const route of ['/', '/en/']) {
+    await page.goto(route);
+    for (const name of ['EventoTech', 'MisHoras']) {
+      const card = page.locator('article').filter({ hasText: name });
+      await expect(card.locator('p:not(.tag)')).toBeVisible();
+      await expect(card.locator('a[href*="github.com"]')).toHaveCount(0);
+    }
   }
 });
