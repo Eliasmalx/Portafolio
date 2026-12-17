@@ -126,18 +126,18 @@ nav {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-columns: 1.35fr 0.85fr;
   gap: 4rem;
   align-items: center;
   min-height: calc(100vh - 5rem);
-  padding-block: 5rem;
+  padding-block: clamp(2.5rem, 5vh, 4rem);
 }
 .grid-background {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: -1;
   pointer-events: none;
-  opacity: 0.68;
+  opacity: 0.45;
   min-height: 100%;
   background-image:
     linear-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px),
@@ -157,7 +157,7 @@ nav {
       transparent 70%
     ),
     radial-gradient(
-      circle 180px at var(--pointer-x, 50%) var(--pointer-y, 20%),
+      circle 180px at 70% 20%,
       rgba(94, 234, 212, 0.2),
       transparent 72%
     );
@@ -173,7 +173,7 @@ nav {
 .hero h1 {
   max-width: 860px;
   margin: 0.8rem 0;
-  font-size: clamp(3.8rem, 8vw, 7.4rem);
+  font-size: clamp(3.2rem, 6.25vw, 5.85rem);
   line-height: 0.98;
   letter-spacing: -0.06em;
 }
@@ -207,7 +207,7 @@ nav {
 .profile-card h2,
 .section h2 {
   margin: 0.5rem 0 1rem;
-  font-size: clamp(2.55rem, 4.8vw, 3.8rem);
+  font-size: clamp(2rem, 4vw, 3.35rem);
   line-height: 1.05;
 }
 .profile-card p,
@@ -270,7 +270,8 @@ dd {
 }
 .project-card img {
   width: 100%;
-  height: 180px;
+  height: auto;
+  aspect-ratio: 2 / 1;
   object-fit: cover;
   border-radius: 0.9rem;
   margin-bottom: 1rem;
@@ -395,7 +396,7 @@ footer {
     padding-block: 4rem;
   }
   .hero h1 {
-    font-size: clamp(3rem, 15vw, 5rem);
+    font-size: clamp(2.45rem, 12vw, 4.5rem);
   }
   .project-grid,
   .skill-grid {
@@ -573,26 +574,7 @@ footer {
   border-color: rgba(37, 211, 102, 0.35) !important;
   background: rgba(37, 211, 102, 0.1);
 }
-.floating-whatsapp {
-  position: fixed;
-  right: 1.2rem;
-  bottom: 1.2rem;
-  z-index: 10;
-  display: none;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.8rem 1rem;
-  border-radius: 999px;
-  background: #25d366;
-  color: #062312;
-  font-weight: 800;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-}
-.floating-whatsapp:hover {
-  color: #062312;
-  filter: brightness(1.08);
-  transform: translateY(-2px);
-}
+
 .service-reveal {
   animation: service-enter 0.7s ease both;
 }
@@ -612,7 +594,7 @@ footer {
     padding-block: 4rem;
   }
   .service-hero-copy h1 {
-    font-size: clamp(3rem, 14vw, 5rem);
+    font-size: clamp(2.45rem, 12vw, 4.5rem);
   }
   .service-grid,
   .sector-grid,
@@ -636,25 +618,15 @@ footer {
   .contact {
     padding: 2rem;
   }
-  .floating-whatsapp {
-    display: inline-flex;
-  }
 }
 
 .about {
   display: grid;
-  grid-template-columns: clamp(13rem, 24vw, 19rem) 1fr;
+  grid-template-columns: 0.9fr 1.1fr;
   gap: 1.25rem clamp(2rem, 5vw, 5rem);
   align-content: center;
 }
-.about-photo {
-  grid-row: span 2;
-  align-self: center;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--line);
-  border-radius: 1.4rem;
-}
+
 .about h2 {
   margin-bottom: 0;
 }
@@ -678,10 +650,6 @@ footer {
 @media (max-width: 800px) {
   .about {
     grid-template-columns: 1fr;
-  }
-  .about-photo {
-    grid-row: auto;
-    width: min(60vw, 14rem);
   }
 }
 
@@ -719,7 +687,165 @@ summary {
   .service-reveal {
     animation: none;
   }
-  .floating-whatsapp:hover {
-    transform: none;
+}
+
+.hero h1,
+.service-hero-copy h1,
+.section h2 {
+  text-wrap: balance;
+  letter-spacing: -0.045em;
+  line-height: 1.07;
+}
+.hero-copy > .eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--accent);
+}
+.availability::before {
+  content: '';
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 4px #5eead419;
+}
+.profile-card {
+  background: linear-gradient(145deg, #13253c, #0d1629);
+  border-color: #324761;
+  box-shadow: 0 24px 70px #0003;
+}
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.identity strong {
+  font-size: 1.18rem;
+}
+.identity p {
+  margin: 0.2rem 0 0;
+  color: var(--accent);
+}
+.about-photo {
+  width: clamp(4rem, 6vw, 5.5rem);
+  height: auto;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 2px solid #5eead47a;
+}
+.profile-card h2 {
+  font-size: clamp(1.7rem, 2.4vw, 2.25rem);
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+.profile-card dl {
+  margin-bottom: 0;
+}
+.profile-card dl div {
+  border-top: 1px solid var(--line);
+  padding-top: 0.7rem;
+}
+.profile-card dd {
+  font-size: 1rem;
+}
+.section:not(.contact, .service-about) {
+  padding-block: clamp(3rem, 7vw, 6rem);
+  border-top: 1px solid var(--line);
+}
+.project-card .tag {
+  letter-spacing: 0.07em;
+  color: var(--accent);
+}
+.hero-whatsapp {
+  display: none;
+  color: var(--accent);
+  align-self: center;
+  font-weight: 650;
+}
+.services-page details {
+  border-bottom: 1px solid var(--line);
+  padding: 1.2rem 0;
+}
+.services-page summary {
+  font-weight: 650;
+}
+.services-page details p {
+  color: var(--muted);
+  max-width: 65ch;
+}
+@media (max-width: 1000px) {
+  .hero,
+  .split,
+  .contact,
+  .service-split,
+  .service-about {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .hero {
+    min-height: auto;
+  }
+  .process-grid,
+  .sector-grid,
+  .service-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 800px) {
+  .hero,
+  .services-hero {
+    padding-block: 2.6rem;
+  }
+  .hero-whatsapp {
+    display: inline-flex;
+    padding: 0.45rem;
+  }
+  .process-grid,
+  .sector-grid,
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+  .actions {
+    gap: 0.65rem;
+  }
+  .actions a {
+    font-size: 1rem;
+  }
+  .actions .button {
+    padding: 0.75rem 1rem;
+  }
+  .lead {
+    font-size: 1.03rem;
+    line-height: 1.65;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .button,
+  .project-card,
+  .service-card {
+    transition:
+      transform 0.18s ease,
+      border-color 0.18s ease;
+  }
+  .button:hover,
+  .project-card:hover,
+  .service-card:hover {
+    transform: translateY(-3px);
+    border-color: #38bdf87a;
+  }
+}
+@media (forced-colors: active) {
+  .hero h1 span,
+  .service-hero-copy h1 span {
+    color: CanvasText;
   }
 }

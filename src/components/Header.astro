@@ -62,11 +62,16 @@ const links = services
       <a
         class="lang-button"
         href={en ? '/' : '/en/'}
-        aria-label={en ? 'Cambiar a español' : 'Switch to English'}
+        aria-label={en ? 'ES · Español' : 'EN · English'}
       >
         {en ? 'ES' : 'EN'}
       </a>
-      <a class="button secondary" href={site.cv} download>
+      <a
+        class="button secondary"
+        href={site.cv}
+        aria-label={en ? 'Download CV (PDF)' : 'Descargar CV (PDF)'}
+        download
+      >
         <span>{en ? 'Download' : 'Descargar'} </span>CV
       </a>
     </div>
@@ -114,6 +119,9 @@ const links = services
       margin-right: auto;
     }
     header nav {
+      max-height: 50dvh;
+      overflow-y: auto;
+      padding: 0.45rem;
       order: 4;
       flex-basis: 100%;
       gap: 0.6rem 1.2rem;

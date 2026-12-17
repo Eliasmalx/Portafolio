@@ -69,7 +69,7 @@ const whatsappUrl = whatsappContact(site.whatsapp);
   description="Diseño web, automatización, sistemas de reservas y soluciones digitales para negocios en Ourense, Galicia y toda España."
 >
   <Header services />
-  <main id="top" class="services-page">
+  <main tabindex="-1" id="top" class="services-page">
     <section class="services-hero wrapper">
       <div class="grid-background" aria-hidden="true"></div>
       <div class="service-hero-copy service-reveal">
@@ -89,6 +89,17 @@ const whatsappUrl = whatsappContact(site.whatsapp);
           <a class="button secondary" href="#services">
             Ver soluciones
           </a>
+          {whatsappUrl && (
+            <a
+              class="hero-whatsapp"
+              href={whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Contactar por WhatsApp"
+            >
+              WhatsApp ↗
+            </a>
+          )}
         </div>
       </div>
     </section>
@@ -253,17 +264,6 @@ const whatsappUrl = whatsappContact(site.whatsapp);
         <a href="/">↗ Ver mi perfil profesional</a>
       </div>
     </section>
-    {whatsappUrl && (
-      <a
-        class="floating-whatsapp"
-        href={whatsappUrl}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Contactar por WhatsApp"
-      >
-        ☏<span>WhatsApp</span>
-      </a>
-    )}
   </main>
   <Footer services />
 </Layout>

@@ -35,13 +35,15 @@ const { skills, experience } = profile(locale);
   description={t.heroDescription}
 >
   <Header locale={locale} />
-  <main id="top">
+  <main tabindex="-1" id="top">
     <section class="hero wrapper">
       <div class="grid-background" aria-hidden="true"></div>
       <div class="hero-copy">
         <p class="eyebrow">
           {t.eyebrow}
-          {site.available && (en ? ' · Available' : ' · Disponible')}
+          {site.available && (
+            <span class="availability">{en ? 'Available' : 'Disponible'}</span>
+          )}
         </p>
         <h1>
           {intro}
@@ -58,7 +60,21 @@ const { skills, experience } = profile(locale);
         </div>
       </div>
       <aside class="profile-card">
-        <p class="eyebrow">{t.profileLabel}</p>
+        <div class="identity">
+          <img
+            class="about-photo"
+            src="/eliasmal.webp"
+            alt={site.name}
+            width="640"
+            height="640"
+
+            decoding="async"
+          />
+          <div>
+            <strong>{site.name}</strong>
+            <p class="eyebrow">{t.profileLabel}</p>
+          </div>
+        </div>
         <h2>{t.profileTitle}</h2>
         <p>{t.profileBody}</p>
         <dl>
@@ -78,15 +94,6 @@ const { skills, experience } = profile(locale);
       </aside>
     </section>
     <section id="about" class="section wrapper about">
-      <img
-        class="about-photo"
-        src="/eliasmal.webp"
-        alt={site.name}
-        width="640"
-        height="640"
-        loading="lazy"
-        decoding="async"
-      />
       <div>
         <p class="eyebrow">{t.aboutLabel}</p>
         <h2>{t.aboutTitle}</h2>
