@@ -26,7 +26,8 @@ const links = services
     ];
 ---
 
-<a class="skip" href="#top">
+<!-- WebKit may skip links during keyboard navigation without an explicit tab stop. -->
+<a tabindex="0" class="skip" href="#top">
   {en ? 'Skip to content' : 'Saltar al contenido'}
 </a>
 <header class="site-header">
