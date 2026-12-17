@@ -6,7 +6,11 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 
 ## Última validación · 17/12/2026
 
-- feat/visual-accessibility: npm run validate con Node 24, 16/16 pruebas en Edge. Verificados salto al contenido, foco, movimiento reducido y metadatos. Pendientes lector de pantalla, Firefox y WebKit. El fondo permanece estático, sin observadores ni seguimiento del puntero.
+- BonTrato: BonSell respondió HTTP 200 sin sesión. Enlace verificado en ES, EN y servicios; 60/60 pruebas locales. EventoTech y MisHoras devolvieron 404.
+
+- test/cross-browser: npm run validate (Node 24) pasó 57/57 pruebas locales en Edge, Firefox y WebKit. Se corrigió el foco del enlace de salto en WebKit. Pendientes lector de pantalla y ejecución remota.
+
+- feat/visual-accessibility: npm run validate con Node 24, 16/16 pruebas en Edge. Verificados salto al contenido, foco, movimiento reducido y metadatos. En esa ejecución solo se probó Edge. El fondo permanece estático, sin observadores ni seguimiento del puntero.
 
 - feat/portfolio-components: npm run validate con Node 24, 13 pruebas en Edge y auditoría npm sin alertas. La ejecución remota sigue pendiente.
 
@@ -43,19 +47,19 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 - [x] Organizar CSS compartido y específico; aplicar formato legible a Astro, TypeScript y estilos. 17/12/2026 · Estilos de navegación encapsulados y formato validado con Prettier.
 - [x] Configurar Astro Check, ESLint y Prettier para Astro. Documentar comandos reales y comprobar que detectan errores. 17/12/2026 · npm run check, npm run lint y npm run format:check. ESLint detectó una variable sin usar por stdin; Prettier detectó formato incorrecto antes de corregirlo.
 - [x] Configurar Playwright y axe-core. Definir una validación conjunta de tipos, formato, lint, build y pruebas. 17/12/2026 · npm run validate superado con 13 pruebas y barrido axe parcial.
-- [ ] Documentar instalación, arquitectura, ramas, revisión, previews, despliegue y recuperación. Verificar qué rama publica Vercel antes de configurar CI/CD.
+- [ ] Documentar instalación, arquitectura, ramas, revisión, previews, despliegue y recuperación. Verificar qué rama publica Vercel antes de configurar CI/CD. Guía local en [README](../README.md); rama de producción sin confirmar.
 - [ ] Ejecutar las comprobaciones en GitHub Actions para PR y verificar que un fallo se comunica sin publicar producción.
 
 ## 4 · Accesibilidad y diseño adaptable
 
 - [x] Revisar ambas páginas a 320, 375, 768, 800, 801, 1024 y 1440 px, con zoom y textos largos. Sin recortes, desplazamiento lateral ni botones flotantes tapando contenido. 17/12/2026 · Edge: tres rutas, siete anchos y zoom CSS 100/200 % con correo largo sin desbordamiento horizontal. Revisión visual a 375 y 1366 px; WhatsApp ya no se superpone.
 - [ ] Añadir salto al contenido y revisar teclado, orden y visibilidad del foco, contraste, encabezados, etiquetas, alternativas de imágenes y lector de pantalla. Documentar revisión manual y automática frente a WCAG 2.2 AA.
-- [ ] Respetar movimiento reducido en ambas páginas, incluido desplazamiento suave y efectos del puntero. Verificar en Chromium, Firefox y WebKit.
+- [x] Respetar movimiento reducido en ambas páginas, incluido desplazamiento suave y efectos del puntero. Verificar en Chromium, Firefox y WebKit. 17/12/2026 · Tres motores y tres rutas: fondo estático sin observadores, sin animación ni desplazamiento suave en movimiento reducido tras mover el puntero y navegar a contacto.
 
 ## 5 · Rendimiento
 
 - [x] Generar capturas adaptables con dimensiones y formatos optimizados. Comparar bytes transferidos y legibilidad; los 5,69 MB originales son inventario, no descarga inicial. 17/12/2026 · Seis imágenes de portada forzadas a cargar en Edge, DPR 1: de 3.853.250 bytes a 69.332 (375 px) y 102.264 (1440 px). WebP con dimensiones; revisión visual de SysDental en escritorio: texto secundario pequeño a escala de tarjeta.
-- [ ] Limitar el efecto del puntero a su contenedor, corregir coordenadas y detener observadores innecesarios. Comprobar al desplazar la página.
+- [x] Limitar el efecto del puntero a su contenedor, corregir coordenadas y detener observadores innecesarios. Comprobar al desplazar la página. 17/12/2026 · Tres motores y tres rutas: fondo estático sin observadores, sin animación ni desplazamiento suave en movimiento reducido tras mover el puntero y navegar a contacto.
 - [ ] Revisar cabeceras reales de caché para HTML y recursos versionados en Vercel. Distinguir desarrollo de producción.
 - [ ] Comparar Lighthouse móvil y escritorio antes/después en condiciones equivalentes. Registrar LCP, CLS e INP de campo cuando haya datos suficientes.
 
