@@ -324,3 +324,47 @@ test('cards without a public repository keep their descriptions', async ({
     }
   }
 });
+
+for (const width of [375, 1440]) {
+  test(
+    'services: contact and return to profile at ' + width,
+    async ({ page }) => {
+      await page.setViewportSize({ width, height: 820 });
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto('/servicios/');
+      const cards = page.locator('.commercial-projects');
+      await expect(
+        cards.getByRole('link', { name: 'Visitar web de EventoTech' }),
+      ).toBeVisible();
+      await expect(
+        cards.getByRole('link', { name: 'Ver código en GitHub de BonTrato' }),
+      ).toBeVisible();
+      await expect(
+        cards.locator('article').filter({ hasText: 'BonTrato' }),
+      ).toContainText('Sin demostración pública');
+      for (const topic of ['preparar una propuesta', 'después de publicar']) {
+        const summary = page.locator('summary').filter({ hasText: topic });
+        await summary.focus();
+        await page.keyboard.press('Enter');
+        await expect(summary.locator('..').locator('p')).toBeVisible();
+      }
+      await page.locator('.actions a[href="#contact"]').click();
+      const contact = page.locator('#contact');
+      await expect(contact).toBeInViewport();
+      const email = contact.locator('a[href^="mailto:"]');
+      await expect(email).toHaveAttribute('href', 'mailto:' + site.email);
+      await expect(email).toBeVisible();
+      if (site.whatsapp) {
+        const whatsapp = contact.locator('.whatsapp-link');
+        await expect(whatsapp).toBeVisible();
+        const target = new URL((await whatsapp.getAttribute('href'))!);
+        expect(target.origin).toBe('https://wa.me');
+        expect(target.pathname).toBe('/' + site.whatsapp);
+        expect(target.searchParams.get('text')).toContain('mi negocio');
+      }
+      await contact.locator('a[href="/"]').click();
+      await expect(page).toHaveURL('/');
+      await expect(page.locator('a[download]')).toBeVisible();
+    },
+  );
+}

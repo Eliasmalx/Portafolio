@@ -6,6 +6,8 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 
 ## Última validación · 17/12/2026
 
+- feat/services-contact: npm run validate (Node 24) superado, 78/78 pruebas locales en Edge, Firefox y WebKit.
+
 - EventoTech: web pública verificada (HTTP 200) en lugar de GitHub. MisHoras: ficha sin enlace al código privado por decisión del propietario. 72/72 pruebas locales en tres navegadores.
 
 - fix/project-links: npm run validate superado con Node 24, 69/69 pruebas en Edge, Firefox y WebKit.
@@ -84,8 +86,8 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 ## 8 · Servicios y contacto
 
 - [x] Sustituir el texto repetido de los seis sectores por ejemplos concretos. Separar ejemplos hipotéticos de trabajos realizados. 17/12/2026 · Seis ejemplos distintos en la página de servicios.
-- [ ] Diferenciar demos navegables de fichas informativas. Revisar preguntas frecuentes, contratación, mantenimiento y llamadas a la acción. Usar testimonios solo con autorización.
-- [ ] Probar correo y WhatsApp en móvil y escritorio sin enviar mensajes. Comprobar acceso al perfil profesional desde servicios.
+- [x] Diferenciar demos navegables de fichas informativas. Revisar preguntas frecuentes, contratación, mantenimiento y llamadas a la acción. Usar testimonios solo con autorización. 17/12/2026 · Enlaces diferenciados de web y código; FAQ de propuesta y mantenimiento verificadas con teclado.
+- [x] Probar correo y WhatsApp en móvil y escritorio sin enviar mensajes. Comprobar acceso al perfil profesional desde servicios. 17/12/2026 · A 375 y 1440 px se comprobaron correo, número y texto de WhatsApp, y vuelta al perfil en tres motores sin enviar mensajes.
 
 ## 9 · Privacidad, seguridad y mantenimiento
 

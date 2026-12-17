@@ -33,18 +33,37 @@ const Heading = services ? 'h3' : 'h4';
     />
   )}
   <div>
-    <p class="tag">{data.stack.join(' · ')}</p>
+    <p class="tag">
+      {services
+        ? data.category === 'client'
+          ? 'Colaboración con cliente'
+          : 'Proyecto personal'
+        : data.stack.join(' · ')}
+    </p>
     <Heading>{data.title}</Heading>
     <p>{locale === 'en' ? data.descriptionEn : data.description}</p>
     {data.url && (
-      <a href={data.url} target="_blank" rel="noreferrer">
+      <a
+        aria-label={services ? `Visitar web de ${data.title}` : undefined}
+        href={data.url}
+        target="_blank"
+        rel="noreferrer"
+      >
         {services ? 'Visitar web ↗' : translations[locale].viewProject}
       </a>
     )}
     {data.github && (
-      <a href={data.github} target="_blank" rel="noreferrer">
+      <a
+        aria-label={
+          services ? `Ver código en GitHub de ${data.title}` : undefined
+        }
+        href={data.github}
+        target="_blank"
+        rel="noreferrer"
+      >
         {services ? 'Ver código en GitHub ↗' : 'GitHub ↗'}
       </a>
     )}
+    {services && !data.url && <p class="muted">Sin demostración pública.</p>}
   </div>
 </article>
