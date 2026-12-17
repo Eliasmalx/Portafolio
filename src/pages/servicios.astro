@@ -5,12 +5,9 @@ import ProjectCard from '../components/ProjectCard.astro';
 import Header from '../components/Header.astro';
 import Layout from '../layouts/Layout.astro';
 import { site, whatsappContact } from '../data/site';
-import { compareProjects } from '../data/projectOrder';
+import { serviceProjects } from '../data/projectOrder';
 
-const projects = (await getCollection('projects'))
-  .filter(({ data }) => ['client', 'personal'].includes(data.category))
-  .sort(compareProjects)
-  .slice(0, 5);
+const projects = serviceProjects(await getCollection('projects'));
 const services = [
   [
     'Diseño y desarrollo web',
