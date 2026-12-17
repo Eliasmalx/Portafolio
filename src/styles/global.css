@@ -112,3 +112,27 @@ footer { padding: 2rem; text-align: center; border-top: 1px solid var(--line); c
 .service-reveal { animation: service-enter .7s ease both; }
 @keyframes service-enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @media (max-width: 800px) { .services-hero { min-height: auto; padding-block: 4rem; } .service-hero-copy h1 { font-size: clamp(3rem, 14vw, 5rem); } .service-grid, .sector-grid, .process-grid { grid-template-columns: 1fr; } .service-split, .service-about { grid-template-columns: 1fr; gap: 2rem; } .commercial-projects article { grid-template-columns: 1fr; } .commercial-projects img { height: 190px; } .service-about { padding: 1.5rem; } .contact { padding: 2rem; } .floating-whatsapp { display: inline-flex; } }
+
+.about {
+  display: grid;
+  grid-template-columns: clamp(13rem, 24vw, 19rem) 1fr;
+  gap: 1.25rem clamp(2rem, 5vw, 5rem);
+  align-content: center;
+}
+.about-photo {
+  grid-row: span 2;
+  align-self: center;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 1.4rem;
+}
+.about h2 { margin-bottom: 0; }
+.about .prose p:first-child { margin-top: 0; }
+.privacy { max-width: 40rem; margin: 0 auto; padding: 0 1.5rem 2rem; text-align: center; color: var(--muted); font-size: .85rem; }
+.privacy summary { cursor: pointer; }
+.privacy a { text-decoration: underline; }
+@media (max-width: 800px) {
+  .about { grid-template-columns: 1fr; }
+  .about-photo { grid-row: auto; width: min(60vw, 14rem); }
+}
