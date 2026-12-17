@@ -1,8 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
+import Footer from '../components/Footer.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import Header from '../components/Header.astro';
 import Layout from '../layouts/Layout.astro';
-import { site } from '../data/site';
+import { site, whatsappContact } from '../data/site';
 import { compareProjects } from '../data/projectOrder';
 
 const projects = (await getCollection('projects'))
@@ -59,16 +61,11 @@ const problems = [
   'Dependo exclusivamente de redes sociales.',
   'Quiero mejorar mi presencia en Internet.',
 ];
-const whatsappMessage = encodeURIComponent(
-  'Hola, Eliasmal. He visto tus servicios y me gustaría conocer qué soluciones podrías ofrecer para mi negocio.',
-);
-const whatsappUrl = site.whatsapp
-  ? `https://wa.me/${site.whatsapp}?text=${whatsappMessage}`
-  : null;
+const whatsappUrl = whatsappContact(site.whatsapp);
 ---
 
 <Layout
-  title="Desarrollo web y soluciones digitales para negocios en Ourense | Eliasmal Rodríguez"
+  title={`Desarrollo web y soluciones digitales para negocios en Ourense | ${site.name}`}
   description="Diseño web, automatización, sistemas de reservas y soluciones digitales para negocios en Ourense, Galicia y toda España."
 >
   <Header services />
@@ -76,7 +73,7 @@ const whatsappUrl = site.whatsapp
     <section class="services-hero wrapper">
       <div class="grid-background" aria-hidden="true"></div>
       <div class="service-hero-copy service-reveal">
-        <p class="eyebrow">Ourense, Galicia · Atención presencial y remota</p>
+        <p class="eyebrow">{site.location} · Atención presencial y remota</p>
         <h1>
           Soluciones digitales para hacer <span>crecer tu negocio.</span>
         </h1>
@@ -146,26 +143,7 @@ const whatsappUrl = site.whatsapp
       </div>
       <div class="commercial-projects">
         {projects.map((project) => (
-          <article>
-            <img
-              src={project.data.image}
-              alt={`Demostración ${project.data.title}`}
-              loading="lazy"
-            />
-            <div>
-              <p class="tag">{project.data.stack.join(' · ')}</p>
-              <h3>{project.data.title}</h3>
-              <p>{project.data.description}</p>
-              {project.data.url && (
-                <a href={project.data.url} target="_blank" rel="noreferrer">
-                  Visitar web ↗
-                </a>
-              )}
-              {project.data.github && (
-                <a href={project.data.github}>Ver código en GitHub ↗</a>
-              )}
-            </div>
-          </article>
+          <ProjectCard project={project} services />
         ))}
       </div>
     </section>
@@ -179,8 +157,8 @@ const whatsappUrl = site.whatsapp
       </div>
       <div>
         <p>
-          Soy Eliasmal Rodríguez, desarrollador Full Stack y técnico informático
-          con más de 9 años de experiencia en soporte técnico y automatización.
+          Soy {site.name}, desarrollador Full Stack y técnico informático con
+          más de 9 años de experiencia en soporte técnico y automatización.
           Ayudo a negocios y profesionales a aprovechar la tecnología mediante
           soluciones prácticas y personalizadas.
         </p>
@@ -287,8 +265,5 @@ const whatsappUrl = site.whatsapp
       </a>
     )}
   </main>
-  <footer>
-    © {new Date().getFullYear()} Eliasmal Rodríguez ·{' '}
-    <a href="/">Portafolio profesional</a>
-  </footer>
+  <Footer services />
 </Layout>

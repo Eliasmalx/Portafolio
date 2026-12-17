@@ -1,4 +1,5 @@
 ---
+import { site } from '../data/site';
 interface Props {
   locale?: 'es' | 'en';
   services?: boolean;
@@ -65,11 +66,7 @@ const links = services
       >
         {en ? 'ES' : 'EN'}
       </a>
-      <a
-        class="button secondary"
-        href="/CV_Eliasmal_Rodriguez_FullStack.pdf"
-        download
-      >
+      <a class="button secondary" href={site.cv} download>
         <span>{en ? 'Download' : 'Descargar'} </span>CV
       </a>
     </div>

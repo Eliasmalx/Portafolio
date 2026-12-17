@@ -6,7 +6,7 @@ export const translations = {
     experience: 'Experiencia',
     contact: 'Contacto',
     cv: 'Descargar CV',
-    eyebrow: 'Backend & Full Stack Developer · Ourense · Disponible',
+    eyebrow: 'Backend & Full Stack Developer · Ourense',
     heroTitle:
       'Construyo productos web con una base <span>backend sólida.</span>',
     heroDescription:
@@ -53,7 +53,7 @@ export const translations = {
     experience: 'Experience',
     contact: 'Contact',
     cv: 'Download CV',
-    eyebrow: 'Backend & Full Stack Developer · Ourense · Available',
+    eyebrow: 'Backend & Full Stack Developer · Ourense',
     heroTitle:
       'I build web products on a <span>solid backend foundation.</span>',
     heroDescription:

@@ -4,6 +4,8 @@ import Layout from '../layouts/Layout.astro';
 import { site } from '../data/site';
 import { compareProjects } from '../data/projectOrder';
 
+import Footer from '../components/Footer.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import Header from './Header.astro';
 import { translations } from '../data/translations';
 interface Props {
@@ -23,79 +25,13 @@ const personalProjects = projects.filter(
 const otherProjects = projects.filter(
   ({ data }) => data.category === 'secondary',
 );
-const skills = [
-  [
-    'Backend',
-    'Python, FastAPI, Flask, Node.js, Express, PostgreSQL, REST APIs',
-  ],
-  ['Frontend', 'React, TypeScript, JavaScript, Astro, HTML, CSS, Tailwind CSS'],
-  [
-    en ? 'Data and tooling' : 'Data y tooling',
-    'Supabase, SQLAlchemy, Prisma, Docker, Git, Vercel, Cloudflare',
-  ],
-  [
-    en ? 'AI and automation' : 'IA y automatización',
-    'Gemini, OpenRouter, integraciones LLM y VBA',
-  ],
-];
-const experience = en
-  ? [
-      [
-        '2026 — present',
-        'Full Stack Developer',
-        'Independent projects',
-        'Contributions to SysDental, Lisbeth Estética and AF21OPCION.',
-      ],
-      [
-        'May — June 2026',
-        'Full Stack Developer',
-        'Hey Planters',
-        'Professional internship developing SaaS features with NestJS, Prisma, PostgreSQL and OpenRouter.',
-      ],
-      [
-        'February 2026',
-        'Backend Developer',
-        'Igrowker ISA',
-        'Certified work simulation: REST APIs, clinical report processing, validation and testing.',
-      ],
-      [
-        '2016 — 2025',
-        'Self-employed IT technician',
-        'AF21OPCION',
-        'Technical support, systems maintenance, web development and VBA automation.',
-      ],
-    ]
-  : [
-      [
-        '2026 — actualidad',
-        'Full Stack Developer',
-        'Proyectos independientes',
-        'Colaboraciones en SysDental, Lisbeth Estética y AF21OPCION.',
-      ],
-      [
-        'mayo — junio 2026',
-        'Full Stack Developer',
-        'Hey Planters',
-        'Prácticas profesionales en funcionalidades SaaS con NestJS, Prisma, PostgreSQL y OpenRouter.',
-      ],
-      [
-        'febrero 2026',
-        'Backend Developer',
-        'Igrowker ISA',
-        'Simulación profesional certificada: APIs REST, procesamiento de informes clínicos, validación y testing.',
-      ],
-      [
-        '2016 — 2025',
-        'Técnico informático autónomo',
-        'AF21OPCION',
-        'Soporte técnico, mantenimiento de sistemas, desarrollo web y automatización con VBA.',
-      ],
-    ];
+import { profile } from '../data/profile';
+const { skills, experience } = profile(locale);
 ---
 
 <Layout
   locale={locale}
-  title="Eliasmal Rodríguez | Backend & Full Stack Developer"
+  title={`${site.name} | Backend & Full Stack Developer`}
   description={t.heroDescription}
 >
   <Header locale={locale} />
@@ -103,7 +39,10 @@ const experience = en
     <section class="hero wrapper">
       <div class="grid-background" aria-hidden="true"></div>
       <div class="hero-copy">
-        <p class="eyebrow">{t.eyebrow}</p>
+        <p class="eyebrow">
+          {t.eyebrow}
+          {site.available && (en ? ' · Available' : ' · Disponible')}
+        </p>
         <h1>
           {intro}
           <span>{highlight}</span>
@@ -142,7 +81,7 @@ const experience = en
       <img
         class="about-photo"
         src="/eliasmal.webp"
-        alt="Eliasmal Rodríguez"
+        alt={site.name}
         width="640"
         height="640"
         loading="lazy"
@@ -163,74 +102,27 @@ const experience = en
           <p class="eyebrow">{t.projectsLabel}</p>
           <h2>{t.projectsTitle}</h2>
         </div>
-        <a href="https://github.com/Eliasmalx" target="_blank" rel="noreferrer">
+        <a href={site.github} target="_blank" rel="noreferrer">
           {t.repositories}
         </a>
       </div>
       <h3>{t.clientProjects}</h3>
       <div class="project-grid">
         {clientProjects.map((project) => (
-          <article class="project-card">
-            <img
-              src={project.data.image}
-              alt={`${en ? 'Screenshot of' : 'Captura de'} ${project.data.title}`}
-              loading="lazy"
-            />
-            <p class="tag">{project.data.stack.join(' · ')}</p>
-            <h4>{project.data.title}</h4>
-            <p>
-              {en
-                ? (project.data.descriptionEn ?? project.data.description)
-                : project.data.description}
-            </p>
-            {project.data.url && (
-              <a href={project.data.url} target="_blank" rel="noreferrer">
-                {t.viewProject}
-              </a>
-            )}
-          </article>
+          <ProjectCard project={project} locale={locale} />
         ))}
       </div>
       <h3 class="subheading">{t.personalProjects}</h3>
       <div class="project-grid">
         {personalProjects.map((project) => (
-          <article class="project-card">
-            <img
-              src={project.data.image}
-              alt={`${en ? 'Screenshot of' : 'Captura de'} ${project.data.title}`}
-              loading="lazy"
-            />
-            <p class="tag">{project.data.stack.join(' · ')}</p>
-            <h4>{project.data.title}</h4>
-            <p>
-              {en
-                ? (project.data.descriptionEn ?? project.data.description)
-                : project.data.description}
-            </p>
-            {project.data.github && (
-              <a href={project.data.github} target="_blank" rel="noreferrer">
-                GitHub ↗
-              </a>
-            )}
-          </article>
+          <ProjectCard project={project} locale={locale} />
         ))}
       </div>
       <details class="other-projects">
         <summary>{t.otherProjects}</summary>
         <div class="project-grid">
           {otherProjects.map((project) => (
-            <article class="project-card compact">
-              <p class="tag">{project.data.stack.join(' · ')}</p>
-              <h4>{project.data.title}</h4>
-              <p>
-                {en
-                  ? (project.data.descriptionEn ?? project.data.description)
-                  : project.data.description}
-              </p>
-              {project.data.github && (
-                <a href={project.data.github}>GitHub ↗</a>
-              )}
-            </article>
+            <ProjectCard project={project} locale={locale} />
           ))}
         </div>
       </details>
@@ -284,21 +176,14 @@ const experience = en
           </svg>
           <span>{site.email}</span>
         </a>
-        <a
-          href="https://www.linkedin.com/in/eliasmal/"
-          target="_blank"
-          rel="noreferrer"
-        >
+        <a href={site.linkedin} target="_blank" rel="noreferrer">
           ↗ LinkedIn
         </a>
-        <a href="https://github.com/Eliasmalx" target="_blank" rel="noreferrer">
+        <a href={site.github} target="_blank" rel="noreferrer">
           ↗ GitHub
         </a>
       </div>
     </section>
   </main>
-  <footer>
-    © {new Date().getFullYear()} Eliasmal Rodríguez — Backend & Full Stack
-    Developer
-  </footer>
+  <Footer />
 </Layout>

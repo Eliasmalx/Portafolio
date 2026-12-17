@@ -1,4 +1,5 @@
 ---
+import { site } from '../data/site';
 import '../styles/global.css';
 interface Props {
   title: string;
@@ -7,7 +8,7 @@ interface Props {
 }
 const {
   title,
-  description = 'Portfolio de Eliasmal Rodríguez, desarrollador Full Stack orientado al backend.',
+  description = `Portfolio de ${site.name}, desarrollador Full Stack orientado al backend.`,
   locale = 'es',
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -21,7 +22,7 @@ const analytics = process.env.VERCEL_ENV === 'production';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
-    <meta name="author" content="Eliasmal Rodríguez" />
+    <meta name="author" content={site.name} />
     <meta name="theme-color" content="#080d1a" />
     {bilingual &&
       ['es', 'en'].map((lang) => (
