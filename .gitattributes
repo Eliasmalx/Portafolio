@@ -1,0 +1,5 @@
+src/**/*.astro text eol=lf
+src/**/*.css text eol=lf
+src/**/*.ts text eol=lf
+tests/**/*.ts text eol=lf
+playwright.config.ts text eol=lf

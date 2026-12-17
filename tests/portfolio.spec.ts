@@ -222,3 +222,44 @@ for (const path of ['/', '/en/', '/servicios/']) {
     },
   );
 }
+
+for (const path of ['/', '/en/', '/servicios/']) {
+  test(
+    path + ' reduced motion on load, pointer movement and scrolling',
+    async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto(path);
+      const grid = page.locator('.grid-background');
+      const background = () =>
+        grid.evaluate((el) => getComputedStyle(el, '::after').backgroundImage);
+      const initial = await background();
+      await page.mouse.move(260, 240);
+      await page.mouse.move(450, 360);
+      await page.locator('#contact').scrollIntoViewIfNeeded();
+      await expect(page.locator('#contact')).toBeInViewport();
+      expect(await background()).toBe(initial);
+      await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
+      await expect(page.locator('main section').first()).toHaveCSS(
+        'animation-name',
+        'none',
+      );
+      await expect(page.locator('.actions .button').first()).toHaveCSS(
+        'transition-duration',
+        '0s',
+      );
+    },
+  );
+}
+
+test('BonTrato links to its public BonSell repository', async ({ page }) => {
+  for (const route of ['/', '/en/', '/servicios/']) {
+    await page.goto(route);
+    const card = page.locator('article').filter({ hasText: 'BonTrato' });
+    const link = card.getByRole('link', { name: /GitHub/ });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute(
+      'href',
+      'https://github.com/Eliasmalx/BonSell',
+    );
+  }
+});
