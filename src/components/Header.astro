@@ -1,0 +1,175 @@
+---
+interface Props {
+  locale?: 'es' | 'en';
+  services?: boolean;
+}
+const { locale = 'es', services = false } = Astro.props;
+const en = locale === 'en';
+const links = services
+  ? [
+      ['#services', 'Servicios'],
+      ['#process', 'Cómo trabajaremos'],
+      ['#contact', 'Contacto'],
+      ['/', 'Ver portafolio'],
+    ]
+  : [
+      ['#about', en ? 'About' : 'Sobre mí'],
+      ['#projects', en ? 'Projects' : 'Proyectos'],
+      ['#skills', en ? 'Skills' : 'Competencias'],
+      ['#experience', en ? 'Experience' : 'Experiencia'],
+      ['#contact', en ? 'Contact' : 'Contacto'],
+      [
+        '/servicios/',
+        en ? 'Business services (Spanish)' : 'Servicios para negocios',
+      ],
+    ];
+---
+
+<a class="skip" href="#top">
+  {en ? 'Skip to content' : 'Saltar al contenido'}
+</a>
+<header class="site-header">
+  <a class="brand" href={services ? '/' : '#top'}>
+    <span class="brand-mark">ER</span>
+    <span>
+      Eliasmal{' '}
+      <small>
+        {services ? 'Soluciones digitales' : 'Backend & Full Stack'}
+      </small>
+    </span>
+  </a>
+  <button
+    hidden
+    aria-controls="links"
+    aria-expanded="false"
+    class="lang-button"
+  >
+    {en ? 'Menu' : 'Menú'}
+  </button>
+  <nav id="links" aria-label={en ? 'Main navigation' : 'Navegación principal'}>
+    {links.map(([href, label]) => (
+      <a
+        href={href}
+        class:list={{ 'nav-service-link': href.startsWith('/servicios') }}
+      >
+        {label}
+      </a>
+    ))}
+  </nav>
+  {!services && (
+    <div class="header-actions">
+      <a
+        class="lang-button"
+        href={en ? '/' : '/en/'}
+        aria-label={en ? 'Cambiar a español' : 'Switch to English'}
+      >
+        {en ? 'ES' : 'EN'}
+      </a>
+      <a
+        class="button secondary"
+        href="/CV_Eliasmal_Rodriguez_FullStack.pdf"
+        download
+      >
+        <span>{en ? 'Download' : 'Descargar'} </span>CV
+      </a>
+    </div>
+  )}
+  {services && (
+    <a class="button primary" href="#contact">
+      Hablemos
+    </a>
+  )}
+</header>
+<style>
+  .skip {
+    position: fixed;
+    top: -8rem;
+    left: 1rem;
+    z-index: 20;
+    background: #080d1a;
+    padding: 1rem;
+  }
+  .skip:focus {
+    top: 0;
+  }
+  header nav {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  header.site-header .button {
+    display: inline-flex;
+    white-space: pre;
+  }
+  header button {
+    display: none;
+  }
+  @media (max-width: 1250px) {
+    header.site-header {
+      flex-wrap: wrap;
+      padding: 0.8rem 1rem;
+      gap: 0.6rem;
+    }
+    header button:not([hidden]) {
+      display: block;
+      order: 3;
+    }
+    .brand {
+      margin-right: auto;
+    }
+    header nav {
+      order: 4;
+      flex-basis: 100%;
+      gap: 0.6rem 1.2rem;
+    }
+    button:not([hidden])[aria-expanded='false'] + nav {
+      display: none;
+    }
+  }
+  @media (max-width: 580px) {
+    header.site-header {
+      font-size: 0.9rem;
+      gap: 0.4rem;
+      padding: 0.65rem;
+    }
+    .brand small,
+    .button span {
+      display: none;
+    }
+    header .lang-button,
+    header .button {
+      padding: 0.45rem 0.6rem;
+      min-width: 0;
+    }
+    .brand {
+      font-size: 0.95rem;
+      gap: 0.35rem;
+    }
+    .header-actions {
+      gap: 0.3rem;
+    }
+  }
+  @media (max-width: 365px) {
+    .brand-mark {
+      display: none;
+    }
+  }
+</style>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(
+    'button[aria-controls="links"]',
+  )!;
+  const close = () => toggle.setAttribute('aria-expanded', 'false');
+  toggle.onclick = () =>
+    toggle.setAttribute(
+      'aria-expanded',
+      String(toggle.getAttribute('aria-expanded') !== 'true'),
+    );
+  document.querySelector('#links')!.addEventListener('click', close);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      close();
+      toggle.focus();
+    }
+  });
+  toggle.hidden = false;
+</script>

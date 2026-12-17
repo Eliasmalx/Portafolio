@@ -1,0 +1,304 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site';
+import { compareProjects } from '../data/projectOrder';
+
+import Header from './Header.astro';
+import { translations } from '../data/translations';
+interface Props {
+  locale: 'es' | 'en';
+}
+const { locale } = Astro.props;
+const en = locale === 'en';
+const t = translations[locale];
+const [intro, highlight] = t.heroTitle.replace('</span>', '').split('<span>');
+const projects = (await getCollection('projects')).sort(compareProjects);
+const clientProjects = projects.filter(
+  ({ data }) => data.category === 'client',
+);
+const personalProjects = projects.filter(
+  ({ data }) => data.category === 'personal',
+);
+const otherProjects = projects.filter(
+  ({ data }) => data.category === 'secondary',
+);
+const skills = [
+  [
+    'Backend',
+    'Python, FastAPI, Flask, Node.js, Express, PostgreSQL, REST APIs',
+  ],
+  ['Frontend', 'React, TypeScript, JavaScript, Astro, HTML, CSS, Tailwind CSS'],
+  [
+    en ? 'Data and tooling' : 'Data y tooling',
+    'Supabase, SQLAlchemy, Prisma, Docker, Git, Vercel, Cloudflare',
+  ],
+  [
+    en ? 'AI and automation' : 'IA y automatización',
+    'Gemini, OpenRouter, integraciones LLM y VBA',
+  ],
+];
+const experience = en
+  ? [
+      [
+        '2026 — present',
+        'Full Stack Developer',
+        'Independent projects',
+        'Contributions to SysDental, Lisbeth Estética and AF21OPCION.',
+      ],
+      [
+        'May — June 2026',
+        'Full Stack Developer',
+        'Hey Planters',
+        'Professional internship developing SaaS features with NestJS, Prisma, PostgreSQL and OpenRouter.',
+      ],
+      [
+        'February 2026',
+        'Backend Developer',
+        'Igrowker ISA',
+        'Certified work simulation: REST APIs, clinical report processing, validation and testing.',
+      ],
+      [
+        '2016 — 2025',
+        'Self-employed IT technician',
+        'AF21OPCION',
+        'Technical support, systems maintenance, web development and VBA automation.',
+      ],
+    ]
+  : [
+      [
+        '2026 — actualidad',
+        'Full Stack Developer',
+        'Proyectos independientes',
+        'Colaboraciones en SysDental, Lisbeth Estética y AF21OPCION.',
+      ],
+      [
+        'mayo — junio 2026',
+        'Full Stack Developer',
+        'Hey Planters',
+        'Prácticas profesionales en funcionalidades SaaS con NestJS, Prisma, PostgreSQL y OpenRouter.',
+      ],
+      [
+        'febrero 2026',
+        'Backend Developer',
+        'Igrowker ISA',
+        'Simulación profesional certificada: APIs REST, procesamiento de informes clínicos, validación y testing.',
+      ],
+      [
+        '2016 — 2025',
+        'Técnico informático autónomo',
+        'AF21OPCION',
+        'Soporte técnico, mantenimiento de sistemas, desarrollo web y automatización con VBA.',
+      ],
+    ];
+---
+
+<Layout
+  locale={locale}
+  title="Eliasmal Rodríguez | Backend & Full Stack Developer"
+  description={t.heroDescription}
+>
+  <Header locale={locale} />
+  <main id="top">
+    <section class="hero wrapper">
+      <div class="grid-background" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">{t.eyebrow}</p>
+        <h1>
+          {intro}
+          <span>{highlight}</span>
+        </h1>
+        <p class="lead">{t.heroDescription}</p>
+        <div class="actions">
+          <a class="button primary" href="#projects">
+            {t.viewProjects}
+          </a>
+          <a class="button secondary" href="#contact">
+            {t.contactMe}
+          </a>
+        </div>
+      </div>
+      <aside class="profile-card">
+        <p class="eyebrow">{t.profileLabel}</p>
+        <h2>{t.profileTitle}</h2>
+        <p>{t.profileBody}</p>
+        <dl>
+          <div>
+            <dt>{t.mainStack}</dt>
+            <dd>Python · React · PostgreSQL</dd>
+          </div>
+          <div>
+            <dt>{t.itExperience}</dt>
+            <dd>{t.nineYears}</dd>
+          </div>
+          <div>
+            <dt>{t.location}</dt>
+            <dd>{t.remote}</dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
+    <section id="about" class="section wrapper about">
+      <img
+        class="about-photo"
+        src="/eliasmal.webp"
+        alt="Eliasmal Rodríguez"
+        width="640"
+        height="640"
+        loading="lazy"
+        decoding="async"
+      />
+      <div>
+        <p class="eyebrow">{t.aboutLabel}</p>
+        <h2>{t.aboutTitle}</h2>
+      </div>
+      <div class="prose">
+        <p>{t.aboutBody1}</p>
+        <p>{t.aboutBody2}</p>
+      </div>
+    </section>
+    <section id="projects" class="section wrapper">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">{t.projectsLabel}</p>
+          <h2>{t.projectsTitle}</h2>
+        </div>
+        <a href="https://github.com/Eliasmalx" target="_blank" rel="noreferrer">
+          {t.repositories}
+        </a>
+      </div>
+      <h3>{t.clientProjects}</h3>
+      <div class="project-grid">
+        {clientProjects.map((project) => (
+          <article class="project-card">
+            <img
+              src={project.data.image}
+              alt={`${en ? 'Screenshot of' : 'Captura de'} ${project.data.title}`}
+              loading="lazy"
+            />
+            <p class="tag">{project.data.stack.join(' · ')}</p>
+            <h4>{project.data.title}</h4>
+            <p>
+              {en
+                ? (project.data.descriptionEn ?? project.data.description)
+                : project.data.description}
+            </p>
+            {project.data.url && (
+              <a href={project.data.url} target="_blank" rel="noreferrer">
+                {t.viewProject}
+              </a>
+            )}
+          </article>
+        ))}
+      </div>
+      <h3 class="subheading">{t.personalProjects}</h3>
+      <div class="project-grid">
+        {personalProjects.map((project) => (
+          <article class="project-card">
+            <img
+              src={project.data.image}
+              alt={`${en ? 'Screenshot of' : 'Captura de'} ${project.data.title}`}
+              loading="lazy"
+            />
+            <p class="tag">{project.data.stack.join(' · ')}</p>
+            <h4>{project.data.title}</h4>
+            <p>
+              {en
+                ? (project.data.descriptionEn ?? project.data.description)
+                : project.data.description}
+            </p>
+            {project.data.github && (
+              <a href={project.data.github} target="_blank" rel="noreferrer">
+                GitHub ↗
+              </a>
+            )}
+          </article>
+        ))}
+      </div>
+      <details class="other-projects">
+        <summary>{t.otherProjects}</summary>
+        <div class="project-grid">
+          {otherProjects.map((project) => (
+            <article class="project-card compact">
+              <p class="tag">{project.data.stack.join(' · ')}</p>
+              <h4>{project.data.title}</h4>
+              <p>
+                {en
+                  ? (project.data.descriptionEn ?? project.data.description)
+                  : project.data.description}
+              </p>
+              {project.data.github && (
+                <a href={project.data.github}>GitHub ↗</a>
+              )}
+            </article>
+          ))}
+        </div>
+      </details>
+    </section>
+    <section id="skills" class="section wrapper split">
+      <div>
+        <p class="eyebrow">{t.skillsLabel}</p>
+        <h2>{t.skillsTitle}</h2>
+        <p class="muted">{t.skillsIntro}</p>
+      </div>
+      <div class="skill-grid">
+        {skills.map(([name, list]) => (
+          <article class="skill-card">
+            <h3>{name}</h3>
+            <p>{list}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section id="experience" class="section wrapper">
+      <p class="eyebrow">{t.experienceLabel}</p>
+      <h2>{t.experienceTitle}</h2>
+      <div class="timeline">
+        {experience.map(([date, role, company, description]) => (
+          <article>
+            <time>{date}</time>
+            <h3>{role}</h3>
+            <strong>{company}</strong>
+            <p>{description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section id="contact" class="section wrapper contact">
+      <div>
+        <p class="eyebrow">{t.contactLabel}</p>
+        <h2>{t.contactTitle}</h2>
+        <p class="lead">{t.contactBody}</p>
+      </div>
+      <div class="contact-links">
+        <a href={`mailto:${site.email}`}>
+          <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M3 5.5h18v13H3zM3.5 6l8.5 7 8.5-7"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.7"
+            />
+          </svg>
+          <span>{site.email}</span>
+        </a>
+        <a
+          href="https://www.linkedin.com/in/eliasmal/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          ↗ LinkedIn
+        </a>
+        <a href="https://github.com/Eliasmalx" target="_blank" rel="noreferrer">
+          ↗ GitHub
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    © {new Date().getFullYear()} Eliasmal Rodríguez — Backend & Full Stack
+    Developer
+  </footer>
+</Layout>

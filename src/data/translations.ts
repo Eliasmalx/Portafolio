@@ -1,0 +1,96 @@
+export const translations = {
+  es: {
+    about: 'Sobre mí',
+    projects: 'Proyectos',
+    skills: 'Competencias',
+    experience: 'Experiencia',
+    contact: 'Contacto',
+    cv: 'Descargar CV',
+    eyebrow: 'Backend & Full Stack Developer · Ourense · Disponible',
+    heroTitle:
+      'Construyo productos web con una base <span>backend sólida.</span>',
+    heroDescription:
+      'Desarrollador Full Stack orientado al backend, con experiencia en proyectos reales, APIs, automatización y productos construidos con Python, React y PostgreSQL.',
+    viewProjects: 'Ver proyectos',
+    contactMe: 'Contactar',
+    profileLabel: 'Perfil técnico',
+    profileTitle: 'De la informática al desarrollo de productos.',
+    profileBody:
+      'Una trayectoria previa en soporte, sistemas y automatización que aporta contexto técnico y orientación a las personas usuarias.',
+    mainStack: 'Stack principal',
+    itExperience: 'Experiencia IT',
+    nineYears: '9 años',
+    location: 'Modalidad',
+    remote: 'Ourense · remoto',
+    aboutLabel: 'Sobre mí',
+    aboutTitle: 'Una mentalidad de ingeniería construida en el mundo real.',
+    aboutBody1:
+      'Mi trayectoria combina desarrollo de software con experiencia en soporte informático, sistemas y automatización empresarial. Esa base me ayuda a entender el contexto técnico y las necesidades de las personas que utilizan cada producto.',
+    aboutBody2:
+      'Trabajo con Python, React, PostgreSQL y APIs, incorporando herramientas de IA al flujo de trabajo sin sustituir el criterio técnico ni la revisión del código.',
+    projectsLabel: 'Proyectos',
+    projectsTitle: 'Sistemas reales, aprendizaje continuo.',
+    repositories: 'Ver repositorios ↗',
+    clientProjects: 'Colaboraciones para clientes reales',
+    personalProjects: 'Proyectos personales',
+    otherProjects: 'Mostrar otros proyectos',
+    viewProject: 'Ver proyecto ↗',
+    skillsLabel: 'Competencias',
+    skillsTitle: 'Tecnologías que utilizo con criterio.',
+    skillsIntro:
+      'Sin indicadores artificiales de años: separo las áreas donde trabajo con mayor autonomía de las herramientas complementarias.',
+    experienceLabel: 'Experiencia y formación',
+    experienceTitle: 'Del soporte informático al código.',
+    contactLabel: 'Contacto',
+    contactTitle: 'Abierto a nuevas oportunidades.',
+    contactBody:
+      'Si buscas un desarrollador que entienda tanto los sistemas como el software, hablemos.',
+  },
+  en: {
+    about: 'About',
+    projects: 'Projects',
+    skills: 'Skills',
+    experience: 'Experience',
+    contact: 'Contact',
+    cv: 'Download CV',
+    eyebrow: 'Backend & Full Stack Developer · Ourense · Available',
+    heroTitle:
+      'I build web products on a <span>solid backend foundation.</span>',
+    heroDescription:
+      'Backend-oriented Full Stack Developer with experience in real projects, APIs, automation and products built with Python, React and PostgreSQL.',
+    viewProjects: 'View projects',
+    contactMe: 'Contact me',
+    profileLabel: 'Technical profile',
+    profileTitle: 'From IT support to product development.',
+    profileBody:
+      'A background in support, systems and automation that brings technical context and a user-focused mindset.',
+    mainStack: 'Main stack',
+    itExperience: 'IT experience',
+    nineYears: '9 years',
+    location: 'Location',
+    remote: 'Ourense · remote',
+    aboutLabel: 'About me',
+    aboutTitle: 'An engineering mindset shaped by real-world work.',
+    aboutBody1:
+      'My background combines software development with experience in IT support, systems and business automation. This helps me understand both the technical context and the needs of the people using each product.',
+    aboutBody2:
+      'I work with Python, React, PostgreSQL and APIs, using AI tools in my workflow without replacing technical judgement or code review.',
+    projectsLabel: 'Projects',
+    projectsTitle: 'Real systems, continuous learning.',
+    repositories: 'View repositories ↗',
+    clientProjects: 'Collaborations for real clients',
+    personalProjects: 'Personal projects',
+    otherProjects: 'Show other projects',
+    viewProject: 'View project ↗',
+    skillsLabel: 'Skills',
+    skillsTitle: 'Technologies I use with judgement.',
+    skillsIntro:
+      'No artificial years-of-experience indicators: I separate the areas where I work most independently from complementary tools.',
+    experienceLabel: 'Experience & education',
+    experienceTitle: 'From IT support to the codebase.',
+    contactLabel: 'Contact',
+    contactTitle: 'Open to new opportunities.',
+    contactBody:
+      'If you are looking for a developer who understands both systems and software, let’s talk.',
+  },
+};

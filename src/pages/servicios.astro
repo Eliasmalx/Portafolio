@@ -1,34 +1,294 @@
 ---
 import { getCollection } from 'astro:content';
+import Header from '../components/Header.astro';
 import Layout from '../layouts/Layout.astro';
 import { site } from '../data/site';
-import '../styles/global.css';
+import { compareProjects } from '../data/projectOrder';
 
-const projects = (await getCollection('projects')).filter(({ data }) => ['client', 'personal'].includes(data.category)).slice(0, 5);
+const projects = (await getCollection('projects'))
+  .filter(({ data }) => ['client', 'personal'].includes(data.category))
+  .sort(compareProjects)
+  .slice(0, 5);
 const services = [
-  ['Diseño y desarrollo web', 'Páginas profesionales, modernas y adaptadas a móviles para presentar tus servicios y facilitar el contacto con nuevos clientes.'],
-  ['Mejora y mantenimiento web', 'Actualización de páginas existentes, corrección de errores, mejoras de velocidad, seguridad, diseño y experiencia de usuario.'],
-  ['Reservas y gestión de citas', 'Soluciones para organizar citas, reducir tareas administrativas y facilitar las reservas de tus clientes.'],
-  ['Automatización de procesos', 'Automatización de tareas repetitivas, formularios, gestión de información y comunicaciones para ahorrar tiempo.'],
-  ['Visibilidad en Google y SEO local', 'Optimización de la presencia digital para que potenciales clientes encuentren tu negocio en Internet.'],
-  ['Asistentes digitales e IA', 'Soluciones para responder preguntas frecuentes, mejorar la atención y agilizar procesos internos.'],
+  [
+    'Diseño y desarrollo web',
+    'Páginas profesionales, modernas y adaptadas a móviles para presentar tus servicios y facilitar el contacto con nuevos clientes.',
+  ],
+  [
+    'Mejora y mantenimiento web',
+    'Actualización de páginas existentes, corrección de errores, mejoras de velocidad, seguridad, diseño y experiencia de usuario.',
+  ],
+  [
+    'Reservas y gestión de citas',
+    'Soluciones para organizar citas, reducir tareas administrativas y facilitar las reservas de tus clientes.',
+  ],
+  [
+    'Automatización de procesos',
+    'Automatización de tareas repetitivas, formularios, gestión de información y comunicaciones para ahorrar tiempo.',
+  ],
+  [
+    'Visibilidad en Google y SEO local',
+    'Optimización de la presencia digital para que potenciales clientes encuentren tu negocio en Internet.',
+  ],
+  [
+    'Asistentes digitales e IA',
+    'Soluciones para responder preguntas frecuentes, mejorar la atención y agilizar procesos internos.',
+  ],
 ];
-const sectors = ['Barberías y peluquerías', 'Centros de estética', 'Talleres y servicios técnicos', 'Comercios locales', 'Servicios profesionales', 'Empresas industriales y de maquinaria'];
-const problems = ['Mi negocio no tiene página web.', 'Mi página web está desactualizada.', 'Mis clientes tienen dificultades para encontrar información.', 'Pierdo demasiado tiempo gestionando citas y consultas.', 'Dependo exclusivamente de redes sociales.', 'Quiero mejorar mi presencia en Internet.'];
-const whatsappMessage = encodeURIComponent('Hola, Eliasmal. He visto tus servicios y me gustaría conocer qué soluciones podrías ofrecer para mi negocio.');
-const whatsappUrl = site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${whatsappMessage}` : null;
+const sectors = [
+  'Barberías y peluquerías',
+  'Centros de estética',
+  'Talleres y servicios técnicos',
+  'Comercios locales',
+  'Servicios profesionales',
+  'Empresas industriales y de maquinaria',
+];
+const examples = [
+  'Reservas por profesional y recordatorios de citas.',
+  'Catálogo de tratamientos con duración y solicitud de cita.',
+  'Solicitudes de presupuesto con fotos de la avería.',
+  'Catálogo con consultas por WhatsApp sobre cada producto.',
+  'Formularios que clasifican consultas según el servicio.',
+  'Fichas técnicas de maquinaria y solicitudes de cotización por modelo.',
+];
+const problems = [
+  'Mi negocio no tiene página web.',
+  'Mi página web está desactualizada.',
+  'Mis clientes tienen dificultades para encontrar información.',
+  'Pierdo demasiado tiempo gestionando citas y consultas.',
+  'Dependo exclusivamente de redes sociales.',
+  'Quiero mejorar mi presencia en Internet.',
+];
+const whatsappMessage = encodeURIComponent(
+  'Hola, Eliasmal. He visto tus servicios y me gustaría conocer qué soluciones podrías ofrecer para mi negocio.',
+);
+const whatsappUrl = site.whatsapp
+  ? `https://wa.me/${site.whatsapp}?text=${whatsappMessage}`
+  : null;
 ---
-<Layout title="Desarrollo web y soluciones digitales para negocios en Ourense | Eliasmal Rodríguez" description="Diseño web, automatización, sistemas de reservas y soluciones digitales para negocios en Ourense, Galicia y toda España." canonical="https://portafolio-rouge-nine-49.vercel.app/servicios">
-  <header class="site-header service-header"><a class="brand" href="/" aria-label="Volver al portafolio"><span class="brand-mark">ER</span><span>Eliasmal <small>Soluciones digitales</small></span></a><nav aria-label="Navegación de servicios"><a href="#services">Servicios</a><a href="#process">Cómo trabajaremos</a><a href="#contact">Contacto</a><a href="/">Ver portafolio</a></nav><a class="button primary" href={`mailto:${site.email}`}>Hablemos</a></header>
-  <main class="services-page">
-    <section class="services-hero wrapper"><div class="grid-background" aria-hidden="true"></div><div class="service-hero-copy service-reveal"><p class="eyebrow">Ourense, Galicia · Atención presencial y remota</p><h1>Soluciones digitales para hacer <span>crecer tu negocio.</span></h1><p class="lead">Ayudo a negocios y profesionales a mejorar su presencia online, atraer nuevos clientes y ahorrar tiempo mediante páginas web y soluciones digitales adaptadas a sus necesidades.</p><div class="actions"><a class="button primary" href="#contact">Hablemos de tu negocio</a><a class="button secondary" href="#services">Ver soluciones</a></div></div></section>
-    <section id="services" class="section wrapper service-reveal"><p class="eyebrow">Servicios</p><h2>Soluciones prácticas, explicadas con claridad.</h2><div class="service-grid">{services.map(([title, description]) => <article class="service-card"><span class="service-number">{String(services.findIndex(([name]) => name === title) + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{description}</p></article>)}</div></section>
-    <section class="section wrapper service-split service-reveal"><div><p class="eyebrow">¿Te sucede algo de esto?</p><h2>Podemos empezar por un problema concreto.</h2></div><div class="problem-list">{problems.map((problem) => <p>✓ {problem}</p>)}</div></section>
-    <section class="section wrapper service-reveal"><p class="eyebrow">Ejemplos de aplicación</p><h2>Soluciones adaptadas a distintos negocios.</h2><div class="sector-grid">{sectors.map((sector) => <article><span>↗</span><h3>{sector}</h3><p>Una presencia digital clara y herramientas ajustadas a la forma de trabajar del negocio.</p></article>)}</div></section>
-    <section class="section wrapper service-reveal"><div class="section-heading"><div><p class="eyebrow">Demostraciones</p><h2>Proyectos que muestran lo que puedo construir.</h2></div><a href="/">Ver perfil profesional ↗</a></div><div class="commercial-projects">{projects.map((project) => <article><img src={project.data.image} alt={`Demostración ${project.data.title}`} loading="lazy" /><div><p class="tag">{project.data.stack.join(' · ')}</p><h3>{project.data.title}</h3><p>{project.data.description}</p>{project.data.url && <a href={project.data.url} target="_blank" rel="noreferrer">Ver demostración ↗</a>}</div></article>)}</div></section>
-    <section id="about-business" class="section wrapper service-about service-reveal"><div><p class="eyebrow">Sobre mí</p><h2>Tecnología útil, trato directo y comunicación clara.</h2></div><div><p>Soy Eliasmal Rodríguez, desarrollador Full Stack y técnico informático con más de 9 años de experiencia en soporte técnico y automatización. Ayudo a negocios y profesionales a aprovechar la tecnología mediante soluciones prácticas y personalizadas.</p><ul><li>Trato directo y personalizado.</li><li>Soluciones adaptadas a cada negocio.</li><li>Experiencia técnica y comunicación clara.</li><li>Cercanía y disponibilidad en Ourense.</li></ul></div></section>
-    <section id="process" class="section wrapper service-reveal"><p class="eyebrow">Cómo trabajaremos</p><h2>Un proceso sencillo y transparente.</h2><div class="process-grid"><article><b>01</b><h3>Conversamos</h3><p>Conocemos las necesidades y objetivos del negocio.</p></article><article><b>02</b><h3>Identificamos</h3><p>Detectamos oportunidades de mejora concretas.</p></article><article><b>03</b><h3>Definimos</h3><p>Proponemos una solución y un presupuesto personalizado.</p></article><article><b>04</b><h3>Implementamos</h3><p>Desarrollamos y ponemos en marcha lo acordado.</p></article></div></section>
-    <section id="contact" class="section wrapper contact service-contact service-reveal"><div><p class="eyebrow">Contacto</p><h2>¿Cómo podemos mejorar tu negocio?</h2><p class="lead">Cuéntame qué necesitas y exploremos qué soluciones digitales pueden ayudarte.</p></div><div class="contact-links">{whatsappUrl && <a class="whatsapp-link" href={whatsappUrl} target="_blank" rel="noreferrer">☏ Hablar por WhatsApp</a>}<a href={`mailto:${site.email}`}><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18v13H3zM3.5 6l8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/></svg><span>{site.email}</span></a><a href="/">↗ Ver mi perfil profesional</a></div></section>
-    {whatsappUrl && <a class="floating-whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="Contactar por WhatsApp">☏<span>WhatsApp</span></a>}
-  </main><footer>© {new Date().getFullYear()} Eliasmal Rodríguez · <a href="/">Portafolio profesional</a></footer>
+
+<Layout
+  title="Desarrollo web y soluciones digitales para negocios en Ourense | Eliasmal Rodríguez"
+  description="Diseño web, automatización, sistemas de reservas y soluciones digitales para negocios en Ourense, Galicia y toda España."
+>
+  <Header services />
+  <main id="top" class="services-page">
+    <section class="services-hero wrapper">
+      <div class="grid-background" aria-hidden="true"></div>
+      <div class="service-hero-copy service-reveal">
+        <p class="eyebrow">Ourense, Galicia · Atención presencial y remota</p>
+        <h1>
+          Soluciones digitales para hacer <span>crecer tu negocio.</span>
+        </h1>
+        <p class="lead">
+          Ayudo a negocios y profesionales a mejorar su presencia online, atraer
+          nuevos clientes y ahorrar tiempo mediante páginas web y soluciones
+          digitales adaptadas a sus necesidades.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#contact">
+            Hablemos de tu negocio
+          </a>
+          <a class="button secondary" href="#services">
+            Ver soluciones
+          </a>
+        </div>
+      </div>
+    </section>
+    <section id="services" class="section wrapper service-reveal">
+      <p class="eyebrow">Servicios</p>
+      <h2>Soluciones prácticas, explicadas con claridad.</h2>
+      <div class="service-grid">
+        {services.map(([title, description]) => (
+          <article class="service-card">
+            <span class="service-number">
+              {String(
+                services.findIndex(([name]) => name === title) + 1,
+              ).padStart(2, '0')}
+            </span>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section class="section wrapper service-split service-reveal">
+      <div>
+        <p class="eyebrow">¿Te sucede algo de esto?</p>
+        <h2>Podemos empezar por un problema concreto.</h2>
+      </div>
+      <div class="problem-list">
+        {problems.map((problem) => (
+          <p>✓ {problem}</p>
+        ))}
+      </div>
+    </section>
+    <section class="section wrapper service-reveal">
+      <p class="eyebrow">Ejemplos de aplicación</p>
+      <h2>Soluciones adaptadas a distintos negocios.</h2>
+      <div class="sector-grid">
+        {sectors.map((sector, i) => (
+          <article>
+            <span>↗</span>
+            <h3>{sector}</h3>
+            <p>{examples[i]}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section class="section wrapper service-reveal">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Proyectos seleccionados</p>
+          <h2>Proyectos que muestran lo que puedo construir.</h2>
+        </div>
+        <a href="/">Ver perfil profesional ↗</a>
+      </div>
+      <div class="commercial-projects">
+        {projects.map((project) => (
+          <article>
+            <img
+              src={project.data.image}
+              alt={`Demostración ${project.data.title}`}
+              loading="lazy"
+            />
+            <div>
+              <p class="tag">{project.data.stack.join(' · ')}</p>
+              <h3>{project.data.title}</h3>
+              <p>{project.data.description}</p>
+              {project.data.url && (
+                <a href={project.data.url} target="_blank" rel="noreferrer">
+                  Visitar web ↗
+                </a>
+              )}
+              {project.data.github && (
+                <a href={project.data.github}>Ver código en GitHub ↗</a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section
+      id="about-business"
+      class="section wrapper service-about service-reveal"
+    >
+      <div>
+        <p class="eyebrow">Sobre mí</p>
+        <h2>Tecnología útil, trato directo y comunicación clara.</h2>
+      </div>
+      <div>
+        <p>
+          Soy Eliasmal Rodríguez, desarrollador Full Stack y técnico informático
+          con más de 9 años de experiencia en soporte técnico y automatización.
+          Ayudo a negocios y profesionales a aprovechar la tecnología mediante
+          soluciones prácticas y personalizadas.
+        </p>
+        <ul>
+          <li>Trato directo y personalizado.</li>
+          <li>Soluciones adaptadas a cada negocio.</li>
+          <li>Experiencia técnica y comunicación clara.</li>
+          <li>Cercanía y disponibilidad en Ourense.</li>
+        </ul>
+      </div>
+    </section>
+    <section id="process" class="section wrapper service-reveal">
+      <p class="eyebrow">Cómo trabajaremos</p>
+      <h2>Un proceso sencillo y transparente.</h2>
+      <div class="process-grid">
+        <article>
+          <b>01</b>
+          <h3>Conversamos</h3>
+          <p>Conocemos las necesidades y objetivos del negocio.</p>
+        </article>
+        <article>
+          <b>02</b>
+          <h3>Identificamos</h3>
+          <p>Detectamos oportunidades de mejora concretas.</p>
+        </article>
+        <article>
+          <b>03</b>
+          <h3>Definimos</h3>
+          <p>Proponemos una solución y un presupuesto personalizado.</p>
+        </article>
+        <article>
+          <b>04</b>
+          <h3>Implementamos</h3>
+          <p>Desarrollamos y ponemos en marcha lo acordado.</p>
+        </article>
+      </div>
+    </section>
+    <section class="section wrapper">
+      <h2>Preguntas frecuentes</h2>
+      <details>
+        <summary>¿Necesito una web nueva?</summary>
+        <p>
+          No necesariamente. Podemos revisar la actual y decidir qué conviene
+          conservar o mejorar.
+        </p>
+      </details>
+      <details>
+        <summary>¿Cómo se calcula el presupuesto?</summary>
+        <p>
+          Depende de las funciones, las integraciones y el mantenimiento que
+          necesites. Cuéntame cómo trabajas hoy y qué quieres cambiar para
+          definir el alcance.
+        </p>
+      </details>
+    </section>
+    <section
+      id="contact"
+      class="section wrapper contact service-contact service-reveal"
+    >
+      <div>
+        <p class="eyebrow">Contacto</p>
+        <h2>¿Cómo podemos mejorar tu negocio?</h2>
+        <p class="lead">
+          Cuéntame qué necesitas y exploremos qué soluciones digitales pueden
+          ayudarte.
+        </p>
+      </div>
+      <div class="contact-links">
+        {whatsappUrl && (
+          <a
+            class="whatsapp-link"
+            href={whatsappUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            ☏ Hablar por WhatsApp
+          </a>
+        )}
+        <a href={`mailto:${site.email}`}>
+          <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M3 5.5h18v13H3zM3.5 6l8.5 7 8.5-7"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.7"
+            />
+          </svg>
+          <span>{site.email}</span>
+        </a>
+        <a href="/">↗ Ver mi perfil profesional</a>
+      </div>
+    </section>
+    {whatsappUrl && (
+      <a
+        class="floating-whatsapp"
+        href={whatsappUrl}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Contactar por WhatsApp"
+      >
+        ☏<span>WhatsApp</span>
+      </a>
+    )}
+  </main>
+  <footer>
+    © {new Date().getFullYear()} Eliasmal Rodríguez ·{' '}
+    <a href="/">Portafolio profesional</a>
+  </footer>
 </Layout>
