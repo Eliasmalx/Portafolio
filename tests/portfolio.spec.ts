@@ -158,3 +158,67 @@ test('responsive project screenshots decode on every page', async ({
     );
   }
 });
+
+for (const path of ['/', '/en/', '/servicios/']) {
+  test(
+    path + ' keyboard, social metadata and responsive layout',
+    async ({ page, request }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto(path);
+      const canonical = new URL(
+        (await page.locator('link[rel=canonical]').getAttribute('href'))!,
+      );
+      const image = new URL(
+        (await page
+          .locator('meta[property="og:image"]')
+          .getAttribute('content'))!,
+      );
+      expect(image.origin).toBe(canonical.origin);
+      expect(
+        (await request.get(image.pathname)).headers()['content-type'],
+      ).toContain('image/');
+      expect(
+        JSON.parse(
+          await page.locator('script[type="application/ld+json"]').innerText(),
+        )['@type'],
+      ).toBe(path === '/servicios/' ? 'Service' : 'Person');
+      for (const lang of ['es', 'en']) {
+        const alternate = page.locator('link[hreflang="' + lang + '"]');
+        if (path === '/servicios/') await expect(alternate).toHaveCount(0);
+        else
+          await expect(alternate).toHaveAttribute(
+            'href',
+            canonical.origin + (lang === 'es' ? '/' : '/en/'),
+          );
+      }
+      await page.keyboard.press('Tab');
+      await expect(page.locator('.skip')).toBeFocused();
+      await page.keyboard.press('Enter');
+      await expect(page.locator('main')).toBeFocused();
+      await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
+      if (path !== '/servicios/')
+        await page
+          .locator('.about-photo')
+          .evaluate((el) => (el as HTMLImageElement).decode());
+      await page
+        .locator('.contact-links span')
+        .first()
+        .evaluate(
+          (el) => (el.textContent = 'longaddress'.repeat(7) + '@example.com'),
+        );
+      for (const width of [320, 375, 768, 800, 801, 1024, 1440]) {
+        await page.setViewportSize({ width, height: 820 });
+        for (const zoom of [1, 2]) {
+          const overflow = await page.evaluate((z) => {
+            document.body.style.zoom = String(z);
+            return document.documentElement.scrollWidth - innerWidth;
+          }, zoom);
+          expect(
+            overflow,
+            'width ' + width + ' zoom ' + zoom,
+          ).toBeLessThanOrEqual(1);
+        }
+      }
+    },
+  );
+}

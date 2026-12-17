@@ -6,6 +6,8 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 
 ## Última validación · 17/12/2026
 
+- feat/visual-accessibility: npm run validate con Node 24, 16/16 pruebas en Edge. Verificados salto al contenido, foco, movimiento reducido y metadatos. Pendientes lector de pantalla, Firefox y WebKit. El fondo permanece estático, sin observadores ni seguimiento del puntero.
+
 - feat/portfolio-components: npm run validate con Node 24, 13 pruebas en Edge y auditoría npm sin alertas. La ejecución remota sigue pendiente.
 
 - Rama local chore/astro-security: Node 24.24.0, npm 10.9.3, Astro 7.5.2 y TypeScript 6.0.3. npm ci completado con aviso de limpieza EPERM en Windows. tsc --noEmit, Astro Check, formato, build y 11 pruebas en Edge correctos. El barrido parcial de axe no acredita conformidad WCAG completa.
@@ -33,7 +35,7 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 - [ ] Comparar la versión histórica con Astro para detectar funciones útiles perdidas. Comprobar imágenes, PDF, anclas y rutas en una compilación nueva.
 - [x] Declarar versiones compatibles de Node y npm, revisar la justificación del override de Vite y comprobar instalación reproducible. 17/12/2026 · npm ci y npm run validate correctos con Node 24 y Vite 8.
 - [x] Centralizar perfil, disponibilidad, experiencia, redes, CV y contacto. Comprobar ambas páginas con WhatsApp configurado y sin él. 17/12/2026 · Pruebas con número y build alternativo sin número: las tres páginas conservan correo y no generan enlaces wa.me.
-- [ ] Unificar el origen del sitio. Verificar que cambiarlo en un punto actualiza canonical, Open Graph, sitemap y robots.
+- [x] Unificar el origen del sitio. Verificar que cambiarlo en un punto actualiza canonical, Open Graph, sitemap y robots. 17/12/2026 · Build alternativo con --site: origen nuevo en las tres rutas, robots y los tres XML sin referencias al anterior.
 
 ## 3 · Código, pruebas e integración
 
@@ -46,7 +48,7 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 
 ## 4 · Accesibilidad y diseño adaptable
 
-- [ ] Revisar ambas páginas a 320, 375, 768, 800, 801, 1024 y 1440 px, con zoom y textos largos. Sin recortes, desplazamiento lateral ni botones flotantes tapando contenido.
+- [x] Revisar ambas páginas a 320, 375, 768, 800, 801, 1024 y 1440 px, con zoom y textos largos. Sin recortes, desplazamiento lateral ni botones flotantes tapando contenido. 17/12/2026 · Edge: tres rutas, siete anchos y zoom CSS 100/200 % con correo largo sin desbordamiento horizontal. Revisión visual a 375 y 1366 px; WhatsApp ya no se superpone.
 - [ ] Añadir salto al contenido y revisar teclado, orden y visibilidad del foco, contraste, encabezados, etiquetas, alternativas de imágenes y lector de pantalla. Documentar revisión manual y automática frente a WCAG 2.2 AA.
 - [ ] Respetar movimiento reducido en ambas páginas, incluido desplazamiento suave y efectos del puntero. Verificar en Chromium, Firefox y WebKit.
 
@@ -60,7 +62,7 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 ## 6 · Idiomas y buscadores
 
 - [x] Generar portafolio ES/EN estático con selector por enlaces. Probar acceso directo y sin JS; traducir experiencia, fechas, competencias, navegación, textos accesibles y metadatos. Mantener servicios en español. 17/12/2026 · HTML ES/EN, navegación sin JS, canonical y alternativos comprobados en preview.
-- [ ] Verificar idioma HTML, canonical propio, hreflang recíproco solo entre equivalentes, vista previa social con imagen y datos estructurados verificables de persona y servicios.
+- [x] Verificar idioma HTML, canonical propio, hreflang recíproco solo entre equivalentes, vista previa social con imagen y datos estructurados verificables de persona y servicios. 17/12/2026 · Edge: canonical, alternativos ES/EN, imagen social accesible y JSON-LD Person/Service en preview. No se comprobó la caché de plataformas externas.
 - [ ] Automatizar sitemap, revisar robots y crear página 404. Probar URL inexistente y estado HTTP en el alojamiento.
 - [ ] Evaluar dominio propio, SEO local de Ourense y Search Console. Si se cambia el dominio, revisar redirecciones e indexación.
 
