@@ -68,7 +68,7 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 
 - [x] Generar capturas adaptables con dimensiones y formatos optimizados. Comparar bytes transferidos y legibilidad; los 5,69 MB originales son inventario, no descarga inicial. 17/12/2026 · Seis imágenes de portada forzadas a cargar en Edge, DPR 1: de 3.853.250 bytes a 69.332 (375 px) y 102.264 (1440 px). WebP con dimensiones; revisión visual de SysDental en escritorio: texto secundario pequeño a escala de tarjeta.
 - [x] Limitar el efecto del puntero a su contenedor, corregir coordenadas y detener observadores innecesarios. Comprobar al desplazar la página. 17/12/2026 · Tres motores y tres rutas: fondo estático sin observadores, sin animación ni desplazamiento suave en movimiento reducido tras mover el puntero y navegar a contacto.
-- [ ] Revisar cabeceras reales de caché para HTML y recursos versionados en Vercel. Distinguir desarrollo de producción.
+- [x] Revisar cabeceras reales de caché para HTML y recursos versionados en Vercel. 18/12/2026 · [Auditoría](../scripts/audit-cache.mjs): en el dominio configurado, / y /servicios/ responden 200 con max-age=0, must-revalidate; global.fviOZZmA.css responde 200 con max-age=31536000, immutable. Desarrollo usa no-store. No se necesitan reglas adicionales. La auditoría falla por /en/ (404 remoto); repetir tras publicar la versión bilingüe.
 - [ ] Comparar Lighthouse móvil y escritorio antes/después en condiciones equivalentes. Registrar LCP, CLS e INP de campo cuando haya datos suficientes.
 
 ## 6 · Idiomas y buscadores

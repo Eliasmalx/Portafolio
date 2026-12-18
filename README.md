@@ -22,6 +22,10 @@ El campo `order` ordena las fichas del portafolio. Añade `servicesOrder` solo c
 
 Usa `url` para la web y `github` para un repositorio público de código. Comprueba los enlaces sin iniciar sesión; si no hay acceso público, omite ese campo. La ficha se conserva. No confundas el nombre visible con el del repositorio: BonTrato enlaza a BonSell.
 
+## Caché del despliegue
+
+Ejecuta `npm run audit:cache` para consultar el sitio configurado en Astro o `npm run audit:cache -- https://tu-preview.vercel.app` para una preview pública. No despliega ni forma parte de CI. Requiere HTTP 200 en las tres rutas, HTML revalidable y CSS de Astro con caché inmutable de un año. Una redirección, una ruta ausente o una política distinta producen una salida de error. El servidor de desarrollo desactiva la caché y la preview local no reproduce las cabeceras de Vercel.
+
 ## Organización y entrega
 
 - [Páginas](src/pages/) → [componentes](src/components/) y [layout](src/layouts/Layout.astro). Los datos compartidos están en [src/data](src/data/).
