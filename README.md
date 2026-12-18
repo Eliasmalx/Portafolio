@@ -68,6 +68,17 @@ El sitio ofrece enlaces de correo y, en servicios, WhatsApp si está configurado
 2. **Proveedores:** Gmail y WhatsApp confirmados. Revisar para las modalidades de cuenta utilizadas y para Vercel las condiciones reales de tratamiento y las posibles transferencias fuera del EEE. Si se producen, explicar el mecanismo aplicable y cómo consultar sus garantías.
 3. **Práctica real:** documentar la ponderación del interés legítimo para las consultas generales y la analítica si se invoca esa base. Distinguir las solicitudes de presupuesto de los contactos de selección. Al finalizar cada proceso de selección, revisar individualmente los mensajes y eliminar los que ya no sean necesarios para el seguimiento o por obligación legal. No aplicar el plazo de servicios.
 
+### SEO local y Search Console
+
+Mantener por ahora el dominio de Vercel. No hace falta esperar a comprar un dominio para medir búsquedas. Si se elige uno propio, priorizar un nombre corto que sirva tanto para el perfil como para servicios y comparar el coste de renovación, no solo el primer año.
+
+1. En [Search Console](https://support.google.com/webmasters/answer/34592?hl=es), seleccionar o crear la propiedad de **prefijo de URL** `https://portafolio-rouge-nine-49.vercel.app/`. Verificar la propiedad con una cuenta del titular. No usar una URL de preview.
+2. Comprobar que [robots.txt](https://portafolio-rouge-nine-49.vercel.app/robots.txt) anuncia el [índice de sitemaps](https://portafolio-rouge-nine-49.vercel.app/sitemap-index.xml). Si no figura ya en el informe Sitemaps, [enviar el índice](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap?hl=es) y revisar su estado.
+3. [Inspeccionar las URL](https://support.google.com/webmasters/answer/9012289?hl=es) de `/`, `/en/` y `/servicios/`. Comparar la canónica declarada con la elegida por Google cuando esté disponible. Si no está indexada, anotar el motivo y probar la URL publicada antes de hacer cambios.
+4. En Rendimiento, filtrar por página. Para servicios, revisar consultas como «desarrollo web Ourense» o «reservas online Ourense»; para el perfil, búsquedas por nombre o especialidad. Comparar impresiones y clics en periodos equivalentes cuando haya datos. No confundir clics con solicitudes de presupuesto.
+
+Si cambia el dominio, actualizar el origen en [Astro](astro.config.mjs) y verificar el índice generado desde ese origen en [robots.txt.ts](src/pages/robots.txt.ts). Comprobar redirecciones permanentes de cada ruta a su equivalente, canónicas, idiomas y sitemap. Verificar la nueva propiedad y vigilar la indexación de ambos orígenes.
+
 ### Verificar Analytics
 
 El aviso de privacidad se muestra en el idioma de la página y funciona sin JavaScript. No activa la medición. Solo una compilación con `VERCEL_ENV=production` habilita Analytics en las tres rutas públicas. La página 404 queda fuera. El [filtro](src/data/analytics.ts) solo admite visitas del mismo origen a rutas conocidas, sin consulta ni fragmento. No se registran eventos personalizados de contacto.

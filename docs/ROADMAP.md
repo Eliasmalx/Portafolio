@@ -102,6 +102,7 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 - [x] Automatizar sitemap, revisar robots y crear página 404. Probar URL inexistente y estado HTTP en el alojamiento.
   - 18/12/2026 · [Regresión local](../tests/discovery.spec.ts) y Vercel: robots apunta a /sitemap-index.xml. Este índice y /sitemap.xml enlazan /sitemap-0.xml con las tres rutas canónicas (todos HTTP 200). /test-404-portfolio/ devuelve HTTP 404 personalizado con noindex y sin Analytics.
 - [ ] Evaluar dominio propio, SEO local de Ourense y Search Console. Si se cambia el dominio, revisar redirecciones e indexación.
+  - 18/12/2026 · [Guía de SEO local y Search Console](../README.md#seo-local-y-search-console). Producción: seis respuestas HTTP 200 sin redirección. Las tres páginas mencionan Ourense en el título y declaran su propia URL canónica. Robots permite el rastreo y enlaza al índice; el sitemap contiene exactamente esas tres URL. Pendiente comprobar la propiedad, el informe de sitemaps y la indexación en Search Console.
   - 18/12/2026 · Títulos del perfil localizados con Ourense y cobertura de servicios en España según la descripción pública. Mantener el origen actual mientras no se elija dominio. Antes de enviar el índice a Search Console, verificar propiedad y que el despliegue sirva las tres rutas canónicas y el índice con HTTP 200.
 
 ## 7 · Perfil y proyectos
