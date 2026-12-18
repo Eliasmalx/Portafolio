@@ -26,6 +26,8 @@ Guarda los resultados fuera de `test-results` antes de repetir la medición o ej
 
 ## Mantenimiento y rendimiento
 
+Las [animaciones](src/scripts/motion.ts) se añaden sobre contenido visible. Cada sección entra una vez al aparecer en pantalla, salvo si recibe el foco o es el destino de un enlace. La luz sigue al puntero solo dentro de la portada, con ratón o puntero preciso y más de 800 px de ancho. Con movimiento reducido ambos efectos se desactivan. Usa `npm run audit:focus -- --motion` para medir el foco con el cursor encima tras la transición; sin esa opción se mide con movimiento reducido.
+
 Para comprobar el foco, ejecuta `npm run audit:focus` con Node 24. La [auditoría de contraste](scripts/audit-focus.mjs) compila y abre una preview temporal. Imprime el contraste mínimo de cada botón de portada y enlace de la lista de contacto, en orden de aparición. Compara el centro de cada lado del contorno con el fondo interior y exterior a 375 y 1440 px. Falla por debajo de 3:1. Si cambia el grosor (3 px) o la separación (4 px), ajusta los puntos de muestreo. No cubre esquinas, todos los controles ni la lectura con tecnologías de asistencia.
 
 Cuando la [configuración de Dependabot](.github/dependabot.yml) llegue a la rama predeterminada, se solicitarán revisiones semanales de npm y GitHub Actions contra `develop`. Máximo de tres PR de versiones de npm y una de Actions a la vez. Se agrupan parches y versiones menores de herramientas de desarrollo. No hay integración automática. Los avisos y las actualizaciones de seguridad de la rama predeterminada se gestionan aparte en GitHub. [Referencia de configuración](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference#target-branch).

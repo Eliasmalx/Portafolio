@@ -2,6 +2,7 @@ import process from 'node:process';
 import console from 'node:console';
 import { preview } from 'astro';
 import { chromium } from '@playwright/test';
+const motion = process.argv.includes('--motion');
 const server = await preview({ server: { host: '127.0.0.1', port: 4333 } });
 let browser;
 try {
@@ -13,7 +14,7 @@ try {
     for (const width of [375, 1440]) {
       const page = await browser.newPage({
         viewport: { width, height: 812 },
-        reducedMotion: 'reduce',
+        reducedMotion: motion ? 'no-preference' : 'reduce',
       });
       await page.goto('http://127.0.0.1:' + server.port + path);
       await page.keyboard.press('Tab');
@@ -23,8 +24,16 @@ try {
         .all()) {
         await link.evaluate((a) => {
           a.focus();
-          a.scrollIntoView({ block: 'center' });
+          a.scrollIntoView({ block: 'center', behavior: 'instant' });
         });
+        if (motion) {
+          await link.hover();
+          await link.evaluate(async (el) => {
+            await Promise.all(
+              el.getAnimations().map((animation) => animation.finished),
+            );
+          });
+        }
         const box = await link.boundingBox();
         const png = (
           await page.screenshot({ animations: 'disabled' })

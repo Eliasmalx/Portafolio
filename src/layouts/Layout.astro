@@ -92,6 +92,7 @@ const analytics =
     <slot />
     {!noindex && <PrivacyNotice locale={locale} />}
     <script>
+      import '../scripts/motion';
       import { inject } from '@vercel/analytics';
       import { filterVisit } from '../data/analytics';
       if (document.documentElement.dataset.analytics === 'enabled') {

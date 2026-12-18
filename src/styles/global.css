@@ -157,8 +157,8 @@ nav {
       transparent 70%
     ),
     radial-gradient(
-      circle 180px at 70% 20%,
-      rgba(94, 234, 212, 0.2),
+      circle 220px at var(--light-x, 70%) var(--light-y, 20%),
+      rgba(94, 234, 212, 0.36),
       transparent 72%
     );
 }
@@ -585,12 +585,14 @@ footer {
   background: rgba(37, 211, 102, 0.1);
 }
 
-.service-reveal {
-  animation: service-enter 0.7s ease both;
+@media (prefers-reduced-motion: no-preference) {
+  .entering:not(:focus-within, :target) {
+    animation: section-enter 550ms ease-out;
+  }
 }
-@keyframes service-enter {
+@keyframes section-enter {
   from {
-    opacity: 0;
+    opacity: 0.25;
     transform: translateY(18px);
   }
   to {
@@ -746,9 +748,6 @@ summary {
   html {
     scroll-behavior: auto;
   }
-  .service-reveal {
-    animation: none;
-  }
 }
 
 .hero h1,
@@ -877,7 +876,7 @@ summary {
     grid-template-columns: 1fr;
   }
   .actions {
-    gap: 0.65rem;
+    gap: 1rem 0.65rem;
   }
   .actions a {
     font-size: 1rem;
