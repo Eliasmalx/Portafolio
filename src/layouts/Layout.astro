@@ -34,7 +34,9 @@ const schema = bilingual
         provider: person,
       }
     : null;
-const analytics = process.env.VERCEL_ENV === 'production';
+const analytics =
+  process.env.VERCEL_ENV === 'production' &&
+  (bilingual || ['/servicios', '/servicios/'].includes(Astro.url.pathname));
 ---
 
 <!doctype html>
@@ -101,7 +103,14 @@ const analytics = process.env.VERCEL_ENV === 'production';
       if (document.documentElement.dataset.analytics === 'enabled') {
         inject({
           beforeSend(event) {
-            const url = new URL(event.url, location.origin);
+            const url = URL.parse(event.url, location.origin);
+            if (
+              !url ||
+              url.origin !== location.origin ||
+              !/^\/(?:en\/?|servicios\/?)?$/.test(url.pathname)
+            ) {
+              return null;
+            }
             return { ...event, url: url.origin + url.pathname };
           },
         });

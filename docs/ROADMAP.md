@@ -4,7 +4,9 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 
 **Cómo mantenerlo:** cambia `[ ]` por `[x]` cuando se cumpla el criterio de la línea. Añade al final fecha y evidencia (prueba, resultado o commit). Si falta algo, conserva la casilla abierta y anota el bloqueo. Reabre la tarea si reaparece el fallo. Las propuestas opcionales no bloquean la entrega.
 
-## Última validación · 17/12/2026
+## Última validación · 18/12/2026
+
+- feat/privacy-headers: [prueba local](../tests/privacy.spec.ts) en Edge, Firefox y WebKit con cabeceras simuladas y script de Analytics interceptado. El filtro omite consultas y fragmentos, rechaza orígenes ajenos y rutas desconocidas; la petición del script solo refiere el origen. La 404 no activa Analytics. Pendiente verificar en Vercel las cabeceras, el bloqueo de marcos y el tráfico real antes de cerrar las tareas de privacidad.
 
 - feat/services-contact: npm run validate (Node 24) superado, 78/78 pruebas locales en Edge, Firefox y WebKit.
 
