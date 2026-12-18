@@ -70,6 +70,8 @@ El sitio ofrece enlaces de correo y, en servicios, WhatsApp si está configurado
 
 ### SEO local y Search Console
 
+Después de publicar, ejecuta `npm run audit:seo` con Node 24. La [auditoría](scripts/audit-seo.mjs) consulta el dominio configurado en Astro sin seguir redirecciones. Comprueba las tres rutas, sus canónicas, títulos, directivas de indexación, robots y los dos XML. Si cambia el catálogo de rutas o la política de rastreo, revisa las expectativas del script. Es una comprobación manual de producción, independiente de `validate`; no envía datos a Search Console ni demuestra que Google haya indexado las páginas.
+
 Mantener por ahora el dominio de Vercel. No hace falta esperar a comprar un dominio para medir búsquedas. Si se elige uno propio, priorizar un nombre corto que sirva tanto para el perfil como para servicios y comparar el coste de renovación, no solo el primer año.
 
 1. En [Search Console](https://support.google.com/webmasters/answer/34592?hl=es), seleccionar o crear la propiedad de **prefijo de URL** `https://portafolio-rouge-nine-49.vercel.app/`. Verificar la propiedad con una cuenta del titular. No usar una URL de preview.
