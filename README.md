@@ -62,6 +62,12 @@ El sitio ofrece enlaces de correo y, en servicios, WhatsApp si está configurado
 - **IA futura:** limitada a asistir en la comunicación, no a reutilizar mensajes para publicidad ni entrenamiento. No habilitada. Antes de usar datos reales, revisar minimización, condiciones del proveedor, conservación, transferencias y aviso a los interesados.
 - **Cambios de alcance:** antes de añadir formularios, seguimiento de clics o un asistente, revisar qué datos saldrían del navegador, su finalidad y los proveedores. No usar mensajes reales de clientes en pruebas.
 
+### Qué falta confirmar antes de publicar los avisos
+
+1. **Titular:** ¿presta el servicio una persona física o una sociedad? Verificar que la identificación pública coincida con el nombre completo o razón social de quien contrata. Si resulta aplicable el artículo 10 de la LSSI, completar NIF y domicilio o dirección del establecimiento que corresponda. La ciudad por sí sola no identifica el domicilio. Añadir datos registrales, autorizaciones o información profesional solo cuando procedan. No guardar datos fiscales ni direcciones privadas en este documento.
+2. **Proveedores:** identificar el servicio de correo y el tipo de cuenta de WhatsApp, y revisar junto con Vercel las condiciones reales de tratamiento y las posibles transferencias fuera del EEE. Si se producen, explicar el mecanismo aplicable y cómo consultar sus garantías.
+3. **Práctica real:** documentar la ponderación del interés legítimo para las consultas generales y la analítica si se invoca esa base. Distinguir las solicitudes de presupuesto de los contactos de selección. Confirmar el criterio de conservación para estos últimos, que no están cubiertos por el plazo de seis meses de servicios.
+
 ### Verificar Analytics
 
 El aviso de privacidad se muestra en el idioma de la página y funciona sin JavaScript. No activa la medición. Solo una compilación con `VERCEL_ENV=production` habilita Analytics en las tres rutas públicas. La página 404 queda fuera. El [filtro](src/data/analytics.ts) solo admite visitas del mismo origen a rutas conocidas, sin consulta ni fragmento. No se registran eventos personalizados de contacto.

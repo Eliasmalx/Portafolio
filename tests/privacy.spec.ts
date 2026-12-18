@@ -47,9 +47,22 @@ test('contact opens privacy and legal information without scripts', async ({
       for (const width of [375, 1440]) {
         await page.setViewportSize({ width, height: 812 });
         await page.goto(path);
+        const row = await page
+          .locator('.notices summary')
+          .evaluateAll((items) =>
+            items.map((item) => item.getBoundingClientRect().top),
+          );
+        expect(row).toHaveLength(2);
+        expect(row[0]).toBe(row[1]);
         const info = page.locator('#privacy-info');
         await page.locator('#contact .privacy-link').press('Enter');
         await expect(info).toBeVisible();
+        const email = info.locator('a[href^="mailto:"]');
+        await expect(email).toHaveAttribute(
+          'href',
+          'mailto:' + (await email.innerText()),
+        );
+        await expect(email).toHaveCSS('display', 'block');
         await expect(info).toContainText(
           path === '/en/' ? 'six months' : 'seis meses',
         );

@@ -14,6 +14,8 @@ const en = Astro.props.locale === 'en';
         <strong>
           {en ? 'Data controller' : 'Responsable'}: {site.name}.
         </strong>
+      </p>
+      <p>
         {en
           ? 'I use your contact details and the information you send to answer your enquiry. If you request a quote, I use those details to prepare it. I do not use your messages for marketing or send them to AI tools.'
           : 'Uso tus datos de contacto y el contenido de tu mensaje para responderte y, si lo solicitas, preparar un presupuesto. No uso tus mensajes para publicidad ni los envío a herramientas de IA.'}
@@ -33,21 +35,21 @@ const en = Astro.props.locale === 'en';
           ? 'Your email provider and mine process correspondence. If you choose WhatsApp on the services page, WhatsApp also processes your data. Vercel hosts this website.'
           : 'Tu proveedor de correo y el mío intervienen en el envío de mensajes. Si eliges WhatsApp en servicios, también interviene WhatsApp. Vercel aloja esta web.'}
       </p>
+      <strong>{en ? 'Your rights' : 'Tus derechos'}</strong>
       <p>
         {en
-          ? 'To request access, correction, erasure, restriction or portability, or to object to processing where applicable, write to'
-          : 'Para solicitar acceso, rectificación, supresión, limitación o portabilidad, o para oponerte al tratamiento cuando proceda, escribe a'}
-        {site.email}.
-        {en
-          ? 'You can also lodge a complaint with the'
-          : 'También puedes reclamar ante la'}
-        <a href="https://www.aepd.es/">
-          {en
-            ? 'Spanish Data Protection Agency'
-            : 'Agencia Española de Protección de Datos'}
-        </a>
-        .
+          ? 'You can request access, correction, erasure, restriction or portability of your data, or object to processing where applicable.'
+          : 'Puedes solicitar el acceso, la rectificación, la supresión, la limitación o la portabilidad de tus datos y oponerte al tratamiento cuando proceda.'}
       </p>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <p>
+        {en
+          ? 'You can also file a complaint with the Spanish Data Protection Agency.'
+          : 'También puedes presentar una reclamación ante la Agencia Española de Protección de Datos.'}
+      </p>
+      <a href="https://www.aepd.es/">
+        {en ? 'Visit the AEPD website' : 'Ir a la web de la AEPD'} ↗
+      </a>
       <strong>{en ? 'Site analytics' : 'Analítica web'}</strong>
       <p>
         {en

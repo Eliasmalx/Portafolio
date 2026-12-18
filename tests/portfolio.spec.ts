@@ -166,7 +166,7 @@ test('optional WhatsApp and email fallback', async ({ page }) => {
       'href',
       whatsappContact(site.whatsapp)!,
     );
-  await expect(page.locator('a[href^="mailto:"]')).toBeVisible();
+  await expect(page.locator('#contact a[href^="mailto:"]')).toBeVisible();
 });
 test('responsive project screenshots decode on every page', async ({
   page,
