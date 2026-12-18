@@ -29,6 +29,15 @@ for (const path of ['/', '/en/', '/servicios/']) {
         expect((await target.boundingBox())!.y).toBeGreaterThanOrEqual(
           (await page.locator('header').boundingBox())!.height,
         );
+        if ((await target.getAttribute('id')) === 'contact') {
+          await expect(target.locator('a[href^="mailto:"]')).toBeVisible();
+          for (const channel of await target.locator('a[href]').all()) {
+            await page.keyboard.press('Tab');
+            await expect(channel).toBeFocused();
+            await expect(channel).toBeInViewport();
+            await expect(channel).toHaveCSS('outline-style', 'solid');
+          }
+        }
       }
     });
   }

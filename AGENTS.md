@@ -4,7 +4,7 @@ Aplica a todo el repositorio. Consulta el [seguimiento](docs/ROADMAP.md) antes d
 
 ## Decisiones del propietario · 17/12/2026
 
-- **1C · Dos públicos.** El portafolio presenta experiencia, proyectos, CV y contacto a reclutadores. Servicios explica soluciones y facilita consultas de negocios. Mantén ambos recorridos separados y conectados.
+- **1C · Dos públicos.** El portafolio presenta experiencia, proyectos, CV y contacto a reclutadores. Servicios explica soluciones y busca captar clientes para trabajos remunerados. Mantén ambos recorridos separados y conectados.
 - **2B · Evolución visual.** Conserva el fondo oscuro, los acentos azul y turquesa y la jerarquía tipográfica. Mejora legibilidad, navegación y composición sin sustituir la identidad.
 - **3B · Idiomas.** Portafolio en español e inglés; servicios en español. HTML estático en `/` y `/en/` con enlaces de idioma independientes de JavaScript. No enlaces rutas aún inexistentes. Desde inglés identifica el destino de servicios como español.
 - **4B · Flujo profesional.** Cambios acotados, ramas de trabajo, pruebas de regresión, revisión y CI/CD. Distingue las herramientas disponibles de las previstas.
@@ -15,6 +15,9 @@ Aplica a todo el repositorio. Consulta el [seguimiento](docs/ROADMAP.md) antes d
 - Astro estático, TypeScript estricto, CSS nativo, npm y Vercel. Parte de [las páginas](src/pages/), el [layout](src/layouts/Layout.astro) y los [estilos](src/styles/global.css). No recrees la web HTML anterior ni edites salidas generadas, cachés o dependencias instaladas.
 - Mantén los datos compartidos en [site.ts](src/data/site.ts). Para URL absolutas usa el origen de [Astro](astro.config.mjs). Revisa canonical, sitemap y robots al cambiar rutas o dominio.
 - Edita los [proyectos](src/content/projects/) y su [esquema](src/content.config.ts), no copias de tarjetas. Usa capturas locales de [src/assets/projects](src/assets/projects/) con ruta relativa desde cada Markdown para que Astro genere tamaños WebP. Comprueba imagen, descripción ES/EN, categoría, orden y enlaces disponibles. Ordena antes de limitar resultados. Distingue repositorio de demostración.
+- Por decisión del propietario, conserva el teléfono en el CV público y el enlace de WhatsApp en servicios. No amplíes su publicación a otros lugares sin autorización.
+- El propietario confirmó el permiso para las webs, capturas y descripciones actuales de SysDental, Lisbeth Estética y AF21OPCION. No lo extrapoles a material nuevo. Conserva el recorte de SysDental sin datos fiscales.
+- Al cerrar cada proceso de selección, revisar los mensajes individualmente y eliminar los innecesarios, sin aplicar el plazo de servicios. Las consultas de servicios se gestionan personalmente para responder y presupuestar. No reutilices mensajes para marketing ni los envíes a una IA. La asistencia futura para comunicación sigue siendo una propuesta. Para consultas de servicios sin contrato se acordó un máximo de seis meses desde el último intercambio, sin prometer borrado automático.
 - EventoTech enlaza a su web pública, no al repositorio. MisHoras conserva su ficha, pero su código es privado por decisión del propietario: no publiques código ni enlaces al repositorio.
 - No inventes clientes, responsabilidades, métricas, credenciales, precios ni testimonios. No expongas secretos, capturas sensibles ni datos privados en HTML, registros o analítica.
 - Extrae componentes, datos y scripts cuando reduzcan duplicación. Justifica dependencias nuevas. Conserva el bloqueo de versiones al usar npm.

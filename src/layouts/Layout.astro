@@ -1,4 +1,6 @@
 ---
+import PrivacyNotice from '../components/PrivacyNotice.astro';
+import { isMeasuredPath } from '../data/analytics';
 import { site } from '../data/site';
 import '../styles/global.css';
 interface Props {
@@ -39,7 +41,8 @@ const schema = bilingual
     : null;
 const analytics =
   process.env.VERCEL_ENV === 'production' &&
-  (bilingual || ['/servicios', '/servicios/'].includes(Astro.url.pathname));
+  !noindex &&
+  isMeasuredPath(Astro.url.pathname);
 ---
 
 <!doctype html>
@@ -87,40 +90,13 @@ const analytics =
   </head>
   <body>
     <slot />
-    {analytics && (
-      <details class="privacy">
-        <summary>Privacidad / Privacy</summary>
-        <p lang="es">
-          Uso Vercel Web Analytics para medir visitas y procedencia del tráfico
-          sin cookies de seguimiento. Excluyo los parámetros y fragmentos de la
-          URL visitada.
-        </p>
-        <p lang="en">
-          I use Vercel Web Analytics to measure visits and traffic sources
-          without tracking cookies. Query strings and fragments are excluded
-          from the visited URL.
-        </p>
-        <a href="https://vercel.com/docs/analytics/privacy-policy">
-          Vercel Web Analytics · Privacidad / Privacy
-        </a>
-      </details>
-    )}
+    {!noindex && <PrivacyNotice locale={locale} />}
     <script>
+      import '../scripts/motion';
       import { inject } from '@vercel/analytics';
+      import { filterVisit } from '../data/analytics';
       if (document.documentElement.dataset.analytics === 'enabled') {
-        inject({
-          beforeSend(event) {
-            const url = URL.parse(event.url, location.origin);
-            if (
-              !url ||
-              url.origin !== location.origin ||
-              !/^\/(?:en\/?|servicios\/?)?$/.test(url.pathname)
-            ) {
-              return null;
-            }
-            return { ...event, url: url.origin + url.pathname };
-          },
-        });
+        inject({ beforeSend: (event) => filterVisit(event, location.origin) });
       }
     </script>
   </body>

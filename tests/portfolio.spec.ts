@@ -49,7 +49,11 @@ for (const path of ['/', '/en/', '/servicios/']) {
       await expect(page.locator('nav a[href="#contact"]')).toBeVisible();
       if (path != '/servicios/') {
         await expect(page.locator('a[download]')).toBeVisible();
-        await expect(page.locator('nav a[href="/servicios/"]')).toBeVisible();
+        const services = page.locator('nav a[href="/servicios/"]');
+        await expect(services).toBeVisible();
+        await expect(services).toHaveText(
+          path === '/en/' ? 'Services (Spanish)' : 'Servicios',
+        );
       } else await expect(page.locator('nav a[href="/"]')).toBeVisible();
       await page.locator('nav a[href="#contact"]').click();
       await expect(page.locator('#contact')).toBeInViewport();
@@ -162,7 +166,7 @@ test('optional WhatsApp and email fallback', async ({ page }) => {
       'href',
       whatsappContact(site.whatsapp)!,
     );
-  await expect(page.locator('a[href^="mailto:"]')).toBeVisible();
+  await expect(page.locator('#contact a[href^="mailto:"]')).toBeVisible();
 });
 test('responsive project screenshots decode on every page', async ({
   page,
@@ -430,6 +434,7 @@ for (const width of [375, 1440]) {
       if (site.whatsapp) {
         const whatsapp = contact.locator('.whatsapp-link');
         await expect(whatsapp).toBeVisible();
+        await expect(whatsapp).toHaveAccessibleName('Hablemos por WhatsApp');
         const target = new URL((await whatsapp.getAttribute('href'))!);
         expect(target.origin).toBe('https://wa.me');
         expect(target.pathname).toBe('/' + site.whatsapp);

@@ -69,7 +69,7 @@ const whatsappUrl = whatsappContact(site.whatsapp);
   <main tabindex="-1" id="top" class="services-page">
     <section class="services-hero wrapper">
       <div class="grid-background" aria-hidden="true"></div>
-      <div class="service-hero-copy service-reveal">
+      <div class="service-hero-copy">
         <p class="eyebrow">{site.location} · Atención presencial y remota</p>
         <h1>
           Soluciones digitales para hacer <span>crecer tu negocio.</span>
@@ -104,7 +104,7 @@ const whatsappUrl = whatsappContact(site.whatsapp);
       id="services"
       tabindex="-1"
       aria-labelledby="services-heading"
-      class="section wrapper service-reveal"
+      class="section wrapper"
     >
       <p class="eyebrow">Servicios</p>
       <h2 id="services-heading">
@@ -124,7 +124,7 @@ const whatsappUrl = whatsappContact(site.whatsapp);
         ))}
       </div>
     </section>
-    <section class="section wrapper service-split service-reveal">
+    <section class="section wrapper service-split">
       <div>
         <p class="eyebrow">¿Te sucede algo de esto?</p>
         <h2>Podemos empezar por un problema concreto.</h2>
@@ -135,7 +135,7 @@ const whatsappUrl = whatsappContact(site.whatsapp);
         ))}
       </div>
     </section>
-    <section class="section wrapper service-reveal">
+    <section class="section wrapper">
       <p class="eyebrow">Ejemplos de aplicación</p>
       <h2>Soluciones adaptadas a distintos negocios.</h2>
       <div class="sector-grid">
@@ -148,7 +148,7 @@ const whatsappUrl = whatsappContact(site.whatsapp);
         ))}
       </div>
     </section>
-    <section class="section wrapper service-reveal">
+    <section class="section wrapper">
       <div class="section-heading">
         <div>
           <p class="eyebrow">Proyectos seleccionados</p>
@@ -162,10 +162,7 @@ const whatsappUrl = whatsappContact(site.whatsapp);
         ))}
       </div>
     </section>
-    <section
-      id="about-business"
-      class="section wrapper service-about service-reveal"
-    >
+    <section id="about-business" class="section wrapper service-about">
       <div>
         <p class="eyebrow">Sobre mí</p>
         <h2>Tecnología útil, trato directo y comunicación clara.</h2>
@@ -189,7 +186,7 @@ const whatsappUrl = whatsappContact(site.whatsapp);
       id="process"
       tabindex="-1"
       aria-labelledby="process-heading"
-      class="section wrapper service-reveal"
+      class="section wrapper"
     >
       <p class="eyebrow">Cómo trabajaremos</p>
       <h2 id="process-heading">Un proceso sencillo y transparente.</h2>
@@ -254,7 +251,7 @@ const whatsappUrl = whatsappContact(site.whatsapp);
       id="contact"
       tabindex="-1"
       aria-labelledby="contact-heading"
-      class="section wrapper contact service-contact service-reveal"
+      class="section wrapper contact service-contact"
     >
       <div>
         <p class="eyebrow">Contacto</p>
@@ -264,19 +261,23 @@ const whatsappUrl = whatsappContact(site.whatsapp);
           «Gestiono las reservas por teléfono y quiero que mis clientes puedan
           elegir cita desde el móvil».
         </p>
+        <a tabindex="0" class="privacy-link" href="#privacy-info">
+          Cómo uso tus datos
+        </a>
       </div>
       <div class="contact-links">
         {whatsappUrl && (
           <a
+            tabindex="0"
             class="whatsapp-link"
             href={whatsappUrl}
             target="_blank"
             rel="noreferrer"
           >
-            ☏ Hablar por WhatsApp
+            Hablemos por WhatsApp
           </a>
         )}
-        <a href={`mailto:${site.email}`}>
+        <a tabindex="0" href={`mailto:${site.email}`}>
           <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M3 5.5h18v13H3zM3.5 6l8.5 7 8.5-7"
@@ -289,7 +290,9 @@ const whatsappUrl = whatsappContact(site.whatsapp);
           </svg>
           <span>{site.email}</span>
         </a>
-        <a href="/">↗ Ver mi perfil profesional</a>
+        <a tabindex="0" href="/">
+          ↗ Ver mi perfil profesional
+        </a>
       </div>
     </section>
   </main>
