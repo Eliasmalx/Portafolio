@@ -6,6 +6,8 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 
 ## Última validación · 18/12/2026
 
+- 18/12/2026 · Menú «Servicios» / «Services (Spanish)» y contacto «Hablemos por WhatsApp». Destinos sin cambios. Validación local: 117/117 pruebas superadas, incluidos móvil y escritorio.
+
 **Seguimiento local: 36 de 48 tareas completadas (75 %).** De las 12 abiertas, 7 corresponden al portafolio y 5 al asistente de IA opcional, aún no aprobado. Última producción verificada: 37c3567.
 
 **Validación local:** npm run validate con Node 24: tipos, ESLint, formato, compilación, tamaños y 117/117 pruebas en Edge, Firefox y WebKit. En Windows se fijaron tres procesos tras repetirse con cuatro el timeout de Firefox en la navegación móvil a 375 px. Sin ampliar tiempos ni cambiar la concurrencia de Linux. Pendiente verificar estas medidas en GitHub.
