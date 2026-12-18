@@ -16,6 +16,14 @@ Usa **Node 24** y **npm 10.8.2 o superior**. Comprueba `node -v` y `npm -v` en l
 - `npm run build` seguido de `npm run preview`: revisión manual del sitio generado. Detén la vista previa con Ctrl+C.
 - `npm run test:e2e -- --project=firefox`: prueba específica sobre la última compilación. También se admiten chromium y webkit. Playwright inicia su propia vista previa en 127.0.0.1:4397 y la cierra al terminar. Si el puerto está ocupado, identifica al propietario antes de intervenir.
 
+### Referencia visual reproducible
+
+En una copia limpia del commit que quieras medir, sigue [Entorno local](#entorno-local) y ejecuta `npm run baseline`. No hace falta iniciar un servidor. El comando compila, comprueba los límites de tamaño y abre una preview local temporal. Usa Edge en Windows y Chromium en Linux.
+
+Genera seis capturas completas y un `report.json` en `test-results/baseline/` para español, inglés y servicios a 375 × 812 y 1440 × 900, con DPR 1 y movimiento reducido. Carga todas las imágenes antes de capturar. Falla si hay imágenes que no se decodifican, errores de página o consola, desbordamiento horizontal o una respuesta distinta de HTTP 200.
+
+Guarda los resultados fuera de `test-results` antes de repetir la medición o ejecutar Playwright, que puede limpiar ese directorio. Compara con el mismo navegador y sistema. Las capturas son para revisión visual: no hay comparación automática de píxeles ni medición de velocidad real.
+
 ## Mantenimiento y rendimiento
 
 Cuando la [configuración de Dependabot](.github/dependabot.yml) llegue a la rama predeterminada, se solicitarán revisiones semanales de npm y GitHub Actions contra `develop`. Máximo de tres PR de versiones de npm y una de Actions a la vez. Se agrupan parches y versiones menores de herramientas de desarrollo. No hay integración automática. Los avisos y las actualizaciones de seguridad de la rama predeterminada se gestionan aparte en GitHub. [Referencia de configuración](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference#target-branch).

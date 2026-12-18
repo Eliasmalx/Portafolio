@@ -8,6 +8,7 @@
     "preview": "astro preview",
     "audit:cache": "node scripts/audit-cache.mjs",
     "check:size": "node scripts/check-size.mjs",
+    "baseline": "npm run build && npm run check:size && node scripts/baseline.mjs",
     "astro": "astro",
     "check": "astro check",
     "test:e2e": "playwright test",

@@ -6,7 +6,7 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 
 ## Última validación · 18/12/2026
 
-**Seguimiento local: 35 de 48 tareas completadas (72,9 %).** De las 13 abiertas, 8 corresponden al portafolio y 5 al asistente de IA opcional, aún no aprobado. Última producción verificada: 37c3567.
+**Seguimiento local: 36 de 48 tareas completadas (75 %).** De las 12 abiertas, 7 corresponden al portafolio y 5 al asistente de IA opcional, aún no aprobado. Última producción verificada: 37c3567.
 
 **Validación local:** npm run validate con Node 24: tipos, ESLint, formato, compilación, tamaños y 111/111 pruebas en Edge, Firefox y WebKit. En Windows se fijaron tres procesos tras repetirse con cuatro el timeout de Firefox en la navegación móvil a 375 px. Sin ampliar tiempos ni cambiar la concurrencia de Linux. Pendiente verificar estas medidas en GitHub.
 
@@ -50,7 +50,7 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 - [x] Acordar públicos, identidad, idiomas, metodología y autonomía. 17/12/2026 · Respuestas 1C, 2B, 3B, 4B y 5B.
 - [x] Registrar reglas y seguimiento. 17/12/2026 · Guía raíz y este documento.
 - [x] Reproducir el fallo del idioma. 17/12/2026 · Simulación aislada: lectura bloqueada, escritura fallida o idioma «fr» impiden iniciar el observador; «es» funciona. No equivale a una prueba en navegador.
-- [ ] Establecer referencia reproducible: instalación limpia, versiones de Node/npm, build nuevo y previsualización de ambas páginas. Registrar errores previos, capturas y mediciones iniciales.
+- [x] Establecer referencia reproducible. 18/12/2026 · Copia limpia de 89ff690, Node 24.24.0, npm 10.9.3 y Astro 7.5.2. npm ci instaló 391 paquetes con aviso de limpieza EPERM en wasi-threads; compilación correcta. [Referencia visual](../README.md#referencia-visual-reproducible): seis capturas en Edge a 375 y 1440 px, sin desbordamiento ni errores de página o consola. HTML sin comprimir ES/EN/servicios: 26.867/26.156/20.825 bytes; CSS y JS externos: 11.979 bytes. No confundir con transferencia inicial.
 
 ## 1 · Estabilización prioritaria
 
