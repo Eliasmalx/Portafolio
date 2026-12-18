@@ -26,6 +26,8 @@ Guarda los resultados fuera de `test-results` antes de repetir la medición o ej
 
 ## Mantenimiento y rendimiento
 
+Para comprobar el foco, ejecuta `npm run audit:focus` con Node 24. La [auditoría de contraste](scripts/audit-focus.mjs) compila y abre una preview temporal. Imprime el contraste mínimo de cada botón de portada y enlace de la lista de contacto, en orden de aparición. Compara el centro de cada lado del contorno con el fondo interior y exterior a 375 y 1440 px. Falla por debajo de 3:1. Si cambia el grosor (3 px) o la separación (4 px), ajusta los puntos de muestreo. No cubre esquinas, todos los controles ni la lectura con tecnologías de asistencia.
+
 Cuando la [configuración de Dependabot](.github/dependabot.yml) llegue a la rama predeterminada, se solicitarán revisiones semanales de npm y GitHub Actions contra `develop`. Máximo de tres PR de versiones de npm y una de Actions a la vez. Se agrupan parches y versiones menores de herramientas de desarrollo. No hay integración automática. Los avisos y las actualizaciones de seguridad de la rama predeterminada se gestionan aparte en GitHub. [Referencia de configuración](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference#target-branch).
 
 En cada PR revisa el cambio de versiones, el archivo de bloqueo y los overrides. Ejecuta `npm ci`, `npm audit` y `npm run validate` con Node 24. Si cambia Playwright, instala de nuevo los navegadores. No retires los ajustes de Astro sin repetir la comprobación de tipos.
