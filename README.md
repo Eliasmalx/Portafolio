@@ -42,6 +42,20 @@ Para añadir un caso de estudio, sigue el ejemplo de [EventoTech](src/content/pr
 
 ## Privacidad y analítica
 
+### Antes de publicar o sustituir el CV
+
+El PDF es público. Comprueba el texto visible, los destinos de los enlaces, las propiedades del documento (autor y creador), los comentarios y los adjuntos. Exporta una copia para la web y conserva el original fuera del repositorio. Revisa la copia final, no solo el documento de origen. Si se retira un dato, revisa también los enlaces de contacto, los archivos y los despliegues anteriores: sustituir un PDF no elimina copias ya descargadas.
+
+### Contacto y actividad profesional
+
+El sitio ofrece enlaces de correo y, en servicios, WhatsApp si está configurado. No hay un formulario propio. Abrir WhatsApp dirige al visitante a un tercero con un texto inicial; no equivale a enviar el mensaje. El aviso actual describe Analytics, no la gestión posterior de consultas. Esta guía interna no sustituye la información que debe estar a disposición de los visitantes.
+
+- **Actividad económica:** si la web promueve servicios remunerados desde España, revisar el [artículo 10 y el anexo de la LSSI](https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758#a10). No es necesario que se cobre en la propia web para que pueda aplicar. Determinar quién presta el servicio y qué identificación, domicilio profesional, contacto, identificación fiscal y datos adicionales corresponden. No incorporar datos personales nuevos sin aprobación.
+- **Consultas profesionales:** antes de redactar el aviso, confirmar quién responde, para qué usa los mensajes, base jurídica, conservación o criterios de borrado, destinatarios, proveedores y posibles transferencias internacionales. Explicar cómo ejercer derechos y reclamar ante la autoridad de control. Véanse los [artículos 5, 6 y 13 del RGPD](https://www.boe.es/buscar/doc.php?id=DOUE-L-2016-80807) y la [información por capas del artículo 11 de la LOPDGDD](https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673#a11). Facilitar la información junto al contacto y enlazar el detalle, también en inglés donde corresponda.
+- **Cambios de alcance:** antes de añadir formularios, seguimiento de clics o un asistente, revisar qué datos saldrían del navegador, su finalidad y los proveedores. No usar mensajes reales de clientes en pruebas.
+
+### Verificar Analytics
+
 El [aviso de privacidad](src/components/PrivacyNotice.astro) se muestra en el idioma de la página y funciona sin JavaScript. No activa la medición. Solo una compilación con `VERCEL_ENV=production` habilita Analytics en las tres rutas públicas. La página 404 queda fuera. El [filtro](src/data/analytics.ts) solo admite visitas del mismo origen a rutas conocidas, sin consulta ni fragmento. No se registran eventos personalizados de contacto.
 
 Para comprobar la configuración de producción sin desplegar, ejecuta en PowerShell desde una terminal de desarrollo con Node 24:
