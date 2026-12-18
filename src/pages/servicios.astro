@@ -100,9 +100,16 @@ const whatsappUrl = whatsappContact(site.whatsapp);
         </div>
       </div>
     </section>
-    <section id="services" class="section wrapper service-reveal">
+    <section
+      id="services"
+      tabindex="-1"
+      aria-labelledby="services-heading"
+      class="section wrapper service-reveal"
+    >
       <p class="eyebrow">Servicios</p>
-      <h2>Soluciones prácticas, explicadas con claridad.</h2>
+      <h2 id="services-heading">
+        Soluciones prácticas, explicadas con claridad.
+      </h2>
       <div class="service-grid">
         {services.map(([title, description]) => (
           <article class="service-card">
@@ -178,9 +185,14 @@ const whatsappUrl = whatsappContact(site.whatsapp);
         </ul>
       </div>
     </section>
-    <section id="process" class="section wrapper service-reveal">
+    <section
+      id="process"
+      tabindex="-1"
+      aria-labelledby="process-heading"
+      class="section wrapper service-reveal"
+    >
       <p class="eyebrow">Cómo trabajaremos</p>
-      <h2>Un proceso sencillo y transparente.</h2>
+      <h2 id="process-heading">Un proceso sencillo y transparente.</h2>
       <div class="process-grid">
         <article>
           <b>01</b>
@@ -240,11 +252,13 @@ const whatsappUrl = whatsappContact(site.whatsapp);
     </section>
     <section
       id="contact"
+      tabindex="-1"
+      aria-labelledby="contact-heading"
       class="section wrapper contact service-contact service-reveal"
     >
       <div>
         <p class="eyebrow">Contacto</p>
-        <h2>¿Cómo podemos mejorar tu negocio?</h2>
+        <h2 id="contact-heading">¿Cómo podemos mejorar tu negocio?</h2>
         <p class="lead">
           Cuéntame qué te gustaría mejorar y qué te frena ahora. Por ejemplo:
           «Gestiono las reservas por teléfono y quiero que mis clientes puedan

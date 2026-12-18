@@ -96,21 +96,31 @@ const { skills, experience } = profile(locale);
         </dl>
       </aside>
     </section>
-    <section id="about" class="section wrapper about">
+    <section
+      id="about"
+      tabindex="-1"
+      aria-labelledby="about-heading"
+      class="section wrapper about"
+    >
       <div>
         <p class="eyebrow">{t.aboutLabel}</p>
-        <h2>{t.aboutTitle}</h2>
+        <h2 id="about-heading">{t.aboutTitle}</h2>
       </div>
       <div class="prose">
         <p>{t.aboutBody1}</p>
         <p>{t.aboutBody2}</p>
       </div>
     </section>
-    <section id="projects" class="section wrapper">
+    <section
+      id="projects"
+      tabindex="-1"
+      aria-labelledby="projects-heading"
+      class="section wrapper"
+    >
       <div class="section-heading">
         <div>
           <p class="eyebrow">{t.projectsLabel}</p>
-          <h2>{t.projectsTitle}</h2>
+          <h2 id="projects-heading">{t.projectsTitle}</h2>
         </div>
         <a href={site.github} target="_blank" rel="noreferrer">
           {t.repositories}
@@ -137,10 +147,15 @@ const { skills, experience } = profile(locale);
         </div>
       </details>
     </section>
-    <section id="skills" class="section wrapper split">
+    <section
+      id="skills"
+      tabindex="-1"
+      aria-labelledby="skills-heading"
+      class="section wrapper split"
+    >
       <div>
         <p class="eyebrow">{t.skillsLabel}</p>
-        <h2>{t.skillsTitle}</h2>
+        <h2 id="skills-heading">{t.skillsTitle}</h2>
         <p class="muted">{t.skillsIntro}</p>
       </div>
       <div class="skill-grid">
@@ -152,9 +167,14 @@ const { skills, experience } = profile(locale);
         ))}
       </div>
     </section>
-    <section id="experience" class="section wrapper">
+    <section
+      id="experience"
+      tabindex="-1"
+      aria-labelledby="experience-heading"
+      class="section wrapper"
+    >
       <p class="eyebrow">{t.experienceLabel}</p>
-      <h2>{t.experienceTitle}</h2>
+      <h2 id="experience-heading">{t.experienceTitle}</h2>
       <div class="timeline">
         {experience.map(([date, role, company, description]) => (
           <article>
@@ -166,10 +186,15 @@ const { skills, experience } = profile(locale);
         ))}
       </div>
     </section>
-    <section id="contact" class="section wrapper contact">
+    <section
+      id="contact"
+      tabindex="-1"
+      aria-labelledby="contact-heading"
+      class="section wrapper contact"
+    >
       <div>
         <p class="eyebrow">{t.contactLabel}</p>
-        <h2>{t.contactTitle}</h2>
+        <h2 id="contact-heading">{t.contactTitle}</h2>
         <p class="lead">{t.contactBody}</p>
       </div>
       <div class="contact-links">
