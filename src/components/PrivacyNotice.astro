@@ -1,0 +1,20 @@
+---
+interface Props {
+  locale: 'es' | 'en';
+}
+const en = Astro.props.locale === 'en';
+---
+
+<details class="privacy">
+  <summary>{en ? 'Privacy' : 'Privacidad'}</summary>
+  <p>
+    {en
+      ? 'On the live site I use Vercel Web Analytics to measure visits and traffic sources without tracking cookies. I exclude query strings and fragments from the page URL.'
+      : 'En el sitio publicado uso Vercel Web Analytics para medir visitas y procedencia del tráfico sin cookies de seguimiento. Excluyo los parámetros y fragmentos de la URL visitada.'}
+  </p>
+  <a href="https://vercel.com/docs/analytics/privacy-policy">
+    {en
+      ? 'Vercel Web Analytics privacy policy'
+      : 'Política de privacidad de Vercel Web Analytics'}
+  </a>
+</details>

@@ -1,5 +1,42 @@
 ﻿import { test, expect } from '@playwright/test';
 import config from '../vercel.json' with { type: 'json' };
+import { filterVisit } from '../src/data/analytics';
+
+test('contact events cannot be sent as page views', () => {
+  expect(
+    filterVisit({ type: 'event', url: '/#contact' }, 'https://example.org'),
+  ).toBeNull();
+});
+
+test('privacy notice works independently of analytics', async ({ page }) => {
+  const requests: string[] = [];
+  await page.route('**/_vercel/**', async (route) => {
+    requests.push(new URL(route.request().url()).pathname);
+    await route.abort();
+  });
+  for (const path of ['/', '/en/', '/servicios/', '/missing-page-check/']) {
+    requests.length = 0;
+    await page.goto(path);
+    const notice = page.locator('.privacy');
+    const missing = path === '/missing-page-check/';
+    const enabled = process.env.VERCEL_ENV === 'production' && !missing;
+    expect(requests).toEqual(enabled ? ['/_vercel/insights/script.js'] : []);
+    if (missing) {
+      await expect(notice).toHaveCount(0);
+      continue;
+    }
+    const summary = notice.locator('summary');
+    await expect(summary).toHaveText(
+      path === '/en/' ? 'Privacy' : 'Privacidad',
+    );
+    await summary.press('Enter');
+    await expect(notice.locator('p')).toBeVisible();
+    await expect(notice.getByRole('link')).toHaveAttribute(
+      'href',
+      'https://vercel.com/docs/analytics/privacy-policy',
+    );
+  }
+});
 
 test('production privacy policy filters visits before sending', async ({
   page,
@@ -16,11 +53,15 @@ test('production privacy policy filters visits before sending', async ({
     await route.fulfill({
       response,
       headers: { ...response.headers(), ...headers },
-      body: html.replace('<html ', '<html data-analytics="enabled" '),
+      body: html
+        .replace(' data-analytics="enabled"', '')
+        .replace(/<details class="privacy">[\s\S]*?<\/details>/, '')
+        .replace('<html ', '<html data-analytics="enabled" '),
     });
   });
   const script = page.waitForRequest('**/_vercel/insights/script.js');
   await page.goto('/en/?private=example#secret');
+  await expect(page.locator('.privacy')).toHaveCount(0);
   await expect(page.locator('header')).toBeVisible();
   const results = await page.evaluate(() => {
     const queue = Reflect.get(window, 'vaq') as [

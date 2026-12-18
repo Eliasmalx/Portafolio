@@ -8,7 +8,7 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 
 **Seguimiento local: 36 de 48 tareas completadas (75 %).** De las 12 abiertas, 7 corresponden al portafolio y 5 al asistente de IA opcional, aún no aprobado. Última producción verificada: 37c3567.
 
-**Validación local:** npm run validate con Node 24: tipos, ESLint, formato, compilación, tamaños y 111/111 pruebas en Edge, Firefox y WebKit. En Windows se fijaron tres procesos tras repetirse con cuatro el timeout de Firefox en la navegación móvil a 375 px. Sin ampliar tiempos ni cambiar la concurrencia de Linux. Pendiente verificar estas medidas en GitHub.
+**Validación local:** npm run validate con Node 24: tipos, ESLint, formato, compilación, tamaños y 117/117 pruebas en Edge, Firefox y WebKit. En Windows se fijaron tres procesos tras repetirse con cuatro el timeout de Firefox en la navegación móvil a 375 px. Sin ampliar tiempos ni cambiar la concurrencia de Linux. Pendiente verificar estas medidas en GitHub.
 
 | Cambios integrados en develop | Commits |
 |---|---|
@@ -20,7 +20,7 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 
 **Despliegue verificado:** GitHub registra Preview para develop (61a3b79) y Production para la integración en main (37c3567), ambos con éxito. Los árboles Git coinciden. En [el sitio publicado](https://portafolio-rouge-nine-49.vercel.app/) funcionan el menú móvil, las tres URL canónicas y los cinco casos en cada idioma. Los casos de clientes ya son públicos; sigue pendiente documentar sus permisos.
 
-**Siguiente revisión:** comprobar Analytics con una sesión normal y verificar la propiedad en Search Console. Los errores 404 anteriores de /en/ y /sitemap-index.xml quedaron resueltos.
+**Siguiente revisión:** tras publicar el filtro actualizado, comprobar Analytics con una sesión normal y verificar la propiedad en Search Console. Los errores 404 anteriores de /en/ y /sitemap-index.xml quedaron resueltos.
 
 ### Historial de validaciones anteriores
 
@@ -122,6 +122,7 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 - [x] Evaluar Dependabot o Renovate y seguimiento de rendimiento con Lighthouse CI. 18/12/2026 · [Mantenimiento](../README.md#mantenimiento-y-rendimiento): Dependabot cubre npm y Actions sin incorporar otro servicio. Configuración local, no activada ni verificada en GitHub. Se aplaza [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci/blob/main/docs/configuration.md#numberofruns) por la variación observada y el coste de repetir mediciones. Se mantienen las comparaciones de laboratorio para cambios visuales. El control de tamaño en validate detecta aumentos de HTML, CSS y JS; no sustituye las métricas de campo. npm audit sin vulnerabilidades. Compilación dentro de límites y prueba negativa con un byte de exceso en HTML y recursos.
 - [x] Revisar cabeceras CSP, protección frente a marcos y política de referencias sin romper Astro ni Analytics. Evitar HTML dinámico para textos no confiables. 18/12/2026 · Edge en producción: frame-ancestors none, base-uri self, object-src none, DENY, strict-origin y nosniff en las tres páginas. Bloqueo de iframe verificado. El único set:html serializa JSON-LD y escapa el signo menor que.
 - [ ] Desacoplar Analytics del marcado de privacidad. Comprobar en producción que no se transmiten consultas ni fragmentos. Evaluar clics de contacto agregados sin mensajes ni datos personales. 18/12/2026 · El script publicado omite navegadores automatizados. Al simular una visita normal modificando solo esa detección en memoria, las tres peticiones interceptadas antes del envío contenían la URL canónica sin los marcadores de consulta ni fragmento. No se verificó la recepción en Vercel. No se añadieron eventos de contacto.
+  - 18/12/2026 · [Aviso y filtro separados](../README.md#privacidad-y-analítica). Nueve pruebas con compilación local de producción y solicitudes interceptadas en tres motores. Se descartan los eventos personalizados: contar clics no confirma consultas recibidas y no se ha definido una decisión que justifique recogerlos. Pendiente comprobar la nueva versión publicada en un navegador normal.
 - [ ] Revisar datos públicos del CV, privacidad y aviso legal según la actividad antes de ampliar la recogida de datos.
 - [x] Evaluar skills y MCP. 18/12/2026 · Sin instalaciones nuevas. Para fichas e idiomas ya hay [guía](../README.md#publicar-una-ficha-de-proyecto) y esquema bilingüe. Para validación, SEO y diseño se reutilizan npm, Playwright y axe; una skill que repita los comandos duplicaría la guía. Reconsiderar una skill de alta si se incorporan proyectos por lotes. Git y los estados públicos de GitHub bastan para contrastar despliegues. Valorar un MCP de Vercel de solo lectura si se necesita consultar registros privados de forma recurrente; no se requieren permisos de escritura para diagnosticar.
 

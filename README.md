@@ -40,6 +40,28 @@ Usa `url` para la web y `github` para un repositorio público de código. Compru
 
 Para añadir un caso de estudio, sigue el ejemplo de [EventoTech](src/content/projects/eventotech.md). El bloque opcional `caseStudy` exige `es` y `en`, cada uno con `challenge`, `contribution`, `architecture` y `outcome`. Distingue lo que hiciste de lo que hace el producto. Si no hay métricas verificadas, describe un resultado funcional. No incluyas información interna ni capturas sin permiso. Los casos se muestran en el portafolio, no en servicios.
 
+## Privacidad y analítica
+
+El [aviso de privacidad](src/components/PrivacyNotice.astro) se muestra en el idioma de la página y funciona sin JavaScript. No activa la medición. Solo una compilación con `VERCEL_ENV=production` habilita Analytics en las tres rutas públicas. La página 404 queda fuera. El [filtro](src/data/analytics.ts) solo admite visitas del mismo origen a rutas conocidas, sin consulta ni fragmento. No se registran eventos personalizados de contacto.
+
+Para comprobar la configuración de producción sin desplegar, ejecuta en PowerShell desde una terminal de desarrollo con Node 24:
+
+```powershell
+$previous = $env:VERCEL_ENV
+try {
+  $env:VERCEL_ENV = 'production'
+  npm.cmd run build
+  if ($LASTEXITCODE -ne 0) { throw 'Falló la compilación' }
+  npm.cmd run test:e2e -- privacy.spec
+  if ($LASTEXITCODE -ne 0) { throw 'Fallaron las pruebas de privacidad' }
+} finally {
+  $env:VERCEL_ENV = $previous
+  npm.cmd run build
+}
+```
+
+Las [pruebas](tests/privacy.spec.ts) interceptan las solicitudes de Analytics. El último build restaura la configuración anterior. Para revisar una publicación real, inspecciona la petición de visita en la pestaña Red con una URL de prueba sin datos personales. No copies identificadores ni cabeceras privadas al seguimiento.
+
 ## Caché del despliegue
 
 Ejecuta `npm run audit:cache` para consultar el sitio configurado en Astro o `npm run audit:cache -- https://tu-preview.vercel.app` para una preview pública. No despliega ni forma parte de CI. Requiere HTTP 200 en las tres rutas, HTML revalidable y CSS de Astro con caché inmutable de un año. Una redirección, una ruta ausente o una política distinta producen una salida de error. El servidor de desarrollo desactiva la caché y la preview local no reproduce las cabeceras de Vercel.
