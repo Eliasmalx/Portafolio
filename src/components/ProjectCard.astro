@@ -14,6 +14,14 @@ const {
 } = Astro.props;
 const compact = data.category === 'secondary';
 const Heading = services ? 'h3' : 'h4';
+const study = services ? undefined : data.caseStudy?.[locale];
+const labels = translations[locale].caseStudy;
+const fields = [
+  'challenge',
+  'contribution',
+  'architecture',
+  'outcome',
+] as const;
 ---
 
 <article class:list={{ 'project-card': !services, compact }}>
@@ -65,5 +73,44 @@ const Heading = services ? 'h3' : 'h4';
       </a>
     )}
     {services && !data.url && <p class="muted">Sin demostración pública.</p>}
+    {study && (
+      <details class="case-study">
+        <summary aria-label={`${labels.title}: ${data.title}`}>
+          {labels.title}
+        </summary>
+        <dl>
+          {fields.map((key) => (
+            <div>
+              <dt>{labels[key]}</dt>
+              <dd>{study[key]}</dd>
+            </div>
+          ))}
+        </dl>
+      </details>
+    )}
   </div>
 </article>
+
+<style>
+  .case-study {
+    margin-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+  summary {
+    padding-block: 0.75rem;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  dl {
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  dt {
+    font-weight: 700;
+  }
+  dd {
+    margin: 0.2rem 0 0;
+    color: var(--muted);
+  }
+</style>

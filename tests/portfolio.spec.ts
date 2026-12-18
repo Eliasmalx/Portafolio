@@ -312,11 +312,54 @@ test('invalid project metadata cannot reach a card', () => {
     { servicesOrder: -1 },
     { github: 'https://example.com/a/b' },
     { descriptionEn: '' },
+    { caseStudy: { es: { challenge: 'Reto' } } },
   ])
     expect(projectFields.safeParse({ ...entry, ...invalid }).success).toBe(
       false,
     );
 });
+test('bilingual case studies work without scripts and keep private projects separate', async ({
+  browser,
+}) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  try {
+    for (const [path, title, outcome] of [
+      ['/', 'Caso de estudio', 'Resultado'],
+      ['/en/', 'Case study', 'Outcome'],
+    ]) {
+      await page.goto(path);
+      const studies = page.locator('.case-study');
+      await expect(studies).toHaveCount(5);
+      await expect(
+        page
+          .locator('.project-card')
+          .filter({ hasText: 'MisHoras' })
+          .locator('details, a'),
+      ).toHaveCount(0);
+      for (const width of [375, 1440]) {
+        await page.setViewportSize({ width, height: 812 });
+        for (const study of await studies.all()) {
+          const summary = study.locator('summary');
+          await expect(summary).toHaveText(title);
+          await summary.press('Enter');
+          await expect(study.locator('dt').last()).toHaveText(outcome);
+          await expect(study.locator('dd')).toHaveCount(4);
+          await expect(study.locator('dd').last()).toBeVisible();
+          expect(
+            await page.evaluate(() => document.documentElement.scrollWidth),
+          ).toBeLessThanOrEqual(width);
+          await summary.press('Enter');
+          await expect(study.locator('dl')).toBeHidden();
+        }
+      }
+    }
+    await page.goto('/servicios/');
+    await expect(page.locator('.case-study')).toHaveCount(0);
+  } finally {
+    await page.close();
+  }
+});
+
 test('services use independent priorities and omit unlisted projects', () => {
   const items = [undefined, 6, 5, 4, 3, 2, 1].map((servicesOrder, order) => ({
     id: String(order),

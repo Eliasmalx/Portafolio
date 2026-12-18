@@ -37,6 +37,13 @@ export const translations = {
     personalProjects: 'Proyectos personales',
     otherProjects: 'Mostrar otros proyectos',
     viewProject: 'Ver proyecto ↗',
+    caseStudy: {
+      title: 'Caso de estudio',
+      challenge: 'El reto',
+      contribution: 'Mi aportación',
+      architecture: 'Arquitectura',
+      outcome: 'Resultado',
+    },
     skillsLabel: 'Competencias',
     skillsTitle: 'Tecnologías que utilizo con criterio.',
     skillsIntro:
@@ -86,6 +93,13 @@ export const translations = {
     personalProjects: 'Personal projects',
     otherProjects: 'Show other projects',
     viewProject: 'View project ↗',
+    caseStudy: {
+      title: 'Case study',
+      challenge: 'The challenge',
+      contribution: 'My contribution',
+      architecture: 'Architecture',
+      outcome: 'Outcome',
+    },
     skillsLabel: 'Skills',
     skillsTitle: 'Technologies I use with judgement.',
     skillsIntro:

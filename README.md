@@ -22,6 +22,8 @@ El campo `order` ordena las fichas del portafolio. Añade `servicesOrder` solo c
 
 Usa `url` para la web y `github` para un repositorio público de código. Comprueba los enlaces sin iniciar sesión; si no hay acceso público, omite ese campo. La ficha se conserva. No confundas el nombre visible con el del repositorio: BonTrato enlaza a BonSell.
 
+Para añadir un caso de estudio, sigue el ejemplo de [EventoTech](src/content/projects/eventotech.md). El bloque opcional `caseStudy` exige `es` y `en`, cada uno con `challenge`, `contribution`, `architecture` y `outcome`. Distingue lo que hiciste de lo que hace el producto. Si no hay métricas verificadas, describe un resultado funcional. No incluyas información interna ni capturas sin permiso. Los casos se muestran en el portafolio, no en servicios.
+
 ## Caché del despliegue
 
 Ejecuta `npm run audit:cache` para consultar el sitio configurado en Astro o `npm run audit:cache -- https://tu-preview.vercel.app` para una preview pública. No despliega ni forma parte de CI. Requiere HTTP 200 en las tres rutas, HTML revalidable y CSS de Astro con caché inmutable de un año. Una redirección, una ruta ausente o una política distinta producen una salida de error. El servidor de desarrollo desactiva la caché y la preview local no reproduce las cabeceras de Vercel.

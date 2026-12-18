@@ -221,16 +221,16 @@ nav {
   font-size: 1.08rem;
   line-height: 1.8;
 }
-dl {
+.profile-card dl {
   display: grid;
   gap: 0.8rem;
   margin-top: 1.5rem;
 }
-dt {
+.profile-card dt {
   font-size: 0.88rem;
   color: var(--muted);
 }
-dd {
+.profile-card dd {
   margin: 0;
   font-size: 1.05rem;
   font-weight: 700;
