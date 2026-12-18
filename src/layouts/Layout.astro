@@ -1,25 +1,127 @@
 ---
-interface Props { title: string; description?: string; canonical?: string }
-const { title, description = 'Portfolio de Eliasmal Rodríguez, desarrollador Full Stack orientado al backend.', canonical = 'https://portafolio-rouge-nine-49.vercel.app/' } = Astro.props;
+import { site } from '../data/site';
+import '../styles/global.css';
+interface Props {
+  title: string;
+  description?: string;
+  locale?: 'es' | 'en';
+  noindex?: boolean;
+}
+const {
+  title,
+  description = `Portfolio de ${site.name}, desarrollador Full Stack orientado al backend.`,
+  locale = 'es',
+  noindex = false,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const bilingual = ['/', '/en/', '/en'].includes(Astro.url.pathname);
+const portrait = new URL('/eliasmal.webp', Astro.site).href;
+const person = {
+  '@type': 'Person',
+  '@id': new URL('/#person', Astro.site).href,
+  name: site.name,
+  url: Astro.site?.href,
+  image: portrait,
+  jobTitle: 'Backend & Full Stack Developer',
+  sameAs: [site.github, site.linkedin],
+};
+const schema = bilingual
+  ? person
+  : Astro.url.pathname.replace(/\/$/, '') === '/servicios'
+    ? {
+        '@type': 'Service',
+        areaServed: { '@type': 'Country', name: 'España' },
+        name: title,
+        description,
+        url: canonical.href,
+        provider: person,
+      }
+    : null;
+const analytics =
+  process.env.VERCEL_ENV === 'production' &&
+  (bilingual || ['/servicios', '/servicios/'].includes(Astro.url.pathname));
 ---
-<!doctype html><html lang="es"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width" /><meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" /><meta http-equiv="Pragma" content="no-cache" /><meta http-equiv="Expires" content="0" /><meta name="description" content={description} /><meta name="author" content="Eliasmal Rodríguez" /><meta name="theme-color" content="#080d1a" /><link rel="canonical" href={canonical} /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:type" content="website" /><meta property="og:url" content={canonical} /><meta property="og:locale" content="es_ES" /><meta name="twitter:card" content="summary" /><link rel="icon" href="/favicon.svg" /><title>{title}</title></head><body><slot />
-  {process.env.VERCEL_ENV === 'production' && (
-    <details class="privacy">
-      <summary>Privacidad / Privacy</summary>
-      <p>Uso Vercel Web Analytics para medir visitas y procedencia del tráfico sin cookies de seguimiento. Excluyo los parámetros y fragmentos de la URL visitada.</p>
-      <p lang="en">I use Vercel Web Analytics to measure visits and traffic sources without tracking cookies. Query strings and fragments are excluded from the visited URL.</p>
-      <a href="https://vercel.com/docs/analytics/privacy-policy">Vercel Web Analytics · Privacidad / Privacy</a>
-    </details>
-  )}
-  <script>
-    import { inject } from '@vercel/analytics';
-    if (document.querySelector('.privacy')) {
-      inject({
-        beforeSend(event) {
-          const url = new URL(event.url, location.origin);
-          return { ...event, url: url.origin + url.pathname };
-        },
-      });
-    }
-  </script>
-</body></html>
+
+<!doctype html>
+<html lang={locale} data-analytics={analytics ? 'enabled' : undefined}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    <meta name="theme-color" content="#080d1a" />
+    {bilingual &&
+      ['es', 'en'].map((lang) => (
+        <link
+          rel="alternate"
+          hreflang={lang}
+          href={new URL(lang === 'es' ? '/' : '/en/', Astro.site)}
+        />
+      ))}
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <link rel="canonical" href={canonical} />
+    )}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:locale" content={locale === 'es' ? 'es_ES' : 'en_GB'} />
+    <meta property="og:image" content={portrait} />
+    <meta property="og:image:alt" content={site.name} />
+    <meta name="twitter:image" content={portrait} />
+    {schema && (
+      <script
+        type="application/ld+json"
+        is:inline
+        set:html={JSON.stringify({
+          '@context': 'https://schema.org',
+          ...schema,
+        }).replaceAll('<', '\\u003c')}
+      />
+    )}
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+    {analytics && (
+      <details class="privacy">
+        <summary>Privacidad / Privacy</summary>
+        <p lang="es">
+          Uso Vercel Web Analytics para medir visitas y procedencia del tráfico
+          sin cookies de seguimiento. Excluyo los parámetros y fragmentos de la
+          URL visitada.
+        </p>
+        <p lang="en">
+          I use Vercel Web Analytics to measure visits and traffic sources
+          without tracking cookies. Query strings and fragments are excluded
+          from the visited URL.
+        </p>
+        <a href="https://vercel.com/docs/analytics/privacy-policy">
+          Vercel Web Analytics · Privacidad / Privacy
+        </a>
+      </details>
+    )}
+    <script>
+      import { inject } from '@vercel/analytics';
+      if (document.documentElement.dataset.analytics === 'enabled') {
+        inject({
+          beforeSend(event) {
+            const url = URL.parse(event.url, location.origin);
+            if (
+              !url ||
+              url.origin !== location.origin ||
+              !/^\/(?:en\/?|servicios\/?)?$/.test(url.pathname)
+            ) {
+              return null;
+            }
+            return { ...event, url: url.origin + url.pathname };
+          },
+        });
+      }
+    </script>
+  </body>
+</html>

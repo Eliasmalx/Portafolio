@@ -1,0 +1,232 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import portrait from '../assets/eliasmal.webp';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site';
+import { compareProjects } from '../data/projectOrder';
+
+import Footer from '../components/Footer.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Header from './Header.astro';
+import { translations } from '../data/translations';
+interface Props {
+  locale: 'es' | 'en';
+}
+const { locale } = Astro.props;
+const en = locale === 'en';
+const t = translations[locale];
+const [intro, highlight] = t.heroTitle.replace('</span>', '').split('<span>');
+const projects = (await getCollection('projects')).sort(compareProjects);
+const clientProjects = projects.filter(
+  ({ data }) => data.category === 'client',
+);
+const personalProjects = projects.filter(
+  ({ data }) => data.category === 'personal',
+);
+const otherProjects = projects.filter(
+  ({ data }) => data.category === 'secondary',
+);
+import { profile } from '../data/profile';
+const { skills, experience, education } = profile(locale);
+---
+
+<Layout
+  locale={locale}
+  title={`${site.name} | ${t.pageTitle}`}
+  description={t.heroDescription}
+>
+  <Header locale={locale} />
+  <main tabindex="-1" id="top">
+    <section class="hero wrapper">
+      <div class="grid-background" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">
+          {t.eyebrow}
+          {site.available && (
+            <span class="availability">{en ? 'Available' : 'Disponible'}</span>
+          )}
+        </p>
+        <h1>
+          {intro}
+          <span>{highlight}</span>
+        </h1>
+        <p class="lead">{t.heroDescription}</p>
+        <div class="actions">
+          <a class="button primary" href="#projects">
+            {t.viewProjects}
+          </a>
+          <a class="button secondary" href="#contact">
+            {t.contactMe}
+          </a>
+        </div>
+      </div>
+      <aside class="profile-card">
+        <div class="identity">
+          <Image
+            class="about-photo"
+            src={portrait}
+            alt={site.name}
+            widths={[64, 88, 128, 176, 264]}
+            sizes="clamp(4rem, 6vw, 5.5rem)"
+            quality={85}
+            loading="eager"
+            decoding="async"
+          />
+          <div>
+            <strong>{site.name}</strong>
+            <p class="eyebrow">{t.profileLabel}</p>
+          </div>
+        </div>
+        <h2>{t.profileTitle}</h2>
+        <p>{t.profileBody}</p>
+        <dl>
+          <div>
+            <dt>{t.mainStack}</dt>
+            <dd>Python · React · PostgreSQL</dd>
+          </div>
+          <div>
+            <dt>{t.itExperience}</dt>
+            <dd>{t.nineYears}</dd>
+          </div>
+          <div>
+            <dt>{t.location}</dt>
+            <dd>{t.remote}</dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
+    <section
+      id="about"
+      tabindex="-1"
+      aria-labelledby="about-heading"
+      class="section wrapper about"
+    >
+      <div>
+        <p class="eyebrow">{t.aboutLabel}</p>
+        <h2 id="about-heading">{t.aboutTitle}</h2>
+      </div>
+      <div class="prose">
+        <p>{t.aboutBody1}</p>
+        <p>{t.aboutBody2}</p>
+      </div>
+    </section>
+    <section
+      id="projects"
+      tabindex="-1"
+      aria-labelledby="projects-heading"
+      class="section wrapper"
+    >
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">{t.projectsLabel}</p>
+          <h2 id="projects-heading">{t.projectsTitle}</h2>
+        </div>
+        <a href={site.github} target="_blank" rel="noreferrer">
+          {t.repositories}
+        </a>
+      </div>
+      <h3>{t.clientProjects}</h3>
+      <div class="project-grid">
+        {clientProjects.map((project) => (
+          <ProjectCard project={project} locale={locale} />
+        ))}
+      </div>
+      <h3 class="subheading">{t.personalProjects}</h3>
+      <div class="project-grid">
+        {personalProjects.map((project) => (
+          <ProjectCard project={project} locale={locale} />
+        ))}
+      </div>
+      <details class="other-projects">
+        <summary>{t.otherProjects}</summary>
+        <div class="project-grid">
+          {otherProjects.map((project) => (
+            <ProjectCard project={project} locale={locale} />
+          ))}
+        </div>
+      </details>
+    </section>
+    <section
+      id="skills"
+      tabindex="-1"
+      aria-labelledby="skills-heading"
+      class="section wrapper split"
+    >
+      <div>
+        <p class="eyebrow">{t.skillsLabel}</p>
+        <h2 id="skills-heading">{t.skillsTitle}</h2>
+        <p class="muted">{t.skillsIntro}</p>
+      </div>
+      <div class="skill-grid">
+        {skills.map(([name, list]) => (
+          <article class="skill-card">
+            <h3>{name}</h3>
+            <p>{list}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section
+      id="experience"
+      tabindex="-1"
+      aria-labelledby="experience-heading"
+      class="section wrapper"
+    >
+      <p class="eyebrow">{t.experienceLabel}</p>
+      <h2 id="experience-heading">{t.experienceTitle}</h2>
+      <div class="timeline">
+        {experience.map(([date, role, company, description]) => (
+          <article>
+            <time>{date}</time>
+            <h3>{role}</h3>
+            <strong>{company}</strong>
+            <p>{description}</p>
+          </article>
+        ))}
+      </div>
+      <h3 class="subheading">{t.educationTitle}</h3>
+      <ul>
+        {education.map(([year, course, school]) => (
+          <li>
+            <strong>{course}</strong> · {school} (<time>{year}</time>)
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section
+      id="contact"
+      tabindex="-1"
+      aria-labelledby="contact-heading"
+      class="section wrapper contact"
+    >
+      <div>
+        <p class="eyebrow">{t.contactLabel}</p>
+        <h2 id="contact-heading">{t.contactTitle}</h2>
+        <p class="lead">{t.contactBody}</p>
+      </div>
+      <div class="contact-links">
+        <a href={`mailto:${site.email}`}>
+          <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M3 5.5h18v13H3zM3.5 6l8.5 7 8.5-7"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.7"
+            />
+          </svg>
+          <span>{site.email}</span>
+        </a>
+        <a href={site.linkedin} target="_blank" rel="noreferrer">
+          ↗ LinkedIn
+        </a>
+        <a href={site.github} target="_blank" rel="noreferrer">
+          ↗ GitHub
+        </a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

@@ -1,0 +1,17 @@
+---
+import { site } from '../data/site';
+interface Props {
+  services?: boolean;
+}
+---
+
+<footer>
+  © {new Date().getFullYear()} {site.name}{' '}
+  {Astro.props.services ? (
+    <span>
+      · <a href="/">Portafolio profesional</a>
+    </span>
+  ) : (
+    '— Backend & Full Stack Developer'
+  )}
+</footer>

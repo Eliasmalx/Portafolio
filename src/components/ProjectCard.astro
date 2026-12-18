@@ -1,0 +1,116 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { translations } from '../data/translations';
+interface Props {
+  project: CollectionEntry<'projects'>;
+  locale?: 'es' | 'en';
+  services?: boolean;
+}
+const {
+  project: { data },
+  locale = 'es',
+  services = false,
+} = Astro.props;
+const compact = data.category === 'secondary';
+const Heading = services ? 'h3' : 'h4';
+const study = services ? undefined : data.caseStudy?.[locale];
+const labels = translations[locale].caseStudy;
+const fields = [
+  'challenge',
+  'contribution',
+  'architecture',
+  'outcome',
+] as const;
+---
+
+<article class:list={{ 'project-card': !services, compact }}>
+  {!compact && (
+    <Image
+      src={data.image}
+      alt={`${locale === 'en' ? 'Screenshot of' : 'Captura de'} ${data.title}`}
+      widths={[320, 480, 640, 960, 1280]}
+      sizes={
+        services
+          ? '(max-width: 800px) 90vw, 240px'
+          : '(max-width: 800px) 92vw, (max-width: 1368px) 46vw, 614px'
+      }
+      format="webp"
+      quality={82}
+      loading="lazy"
+    />
+  )}
+  <div>
+    <p class="tag">
+      {services
+        ? data.category === 'client'
+          ? 'Colaboración con cliente'
+          : 'Proyecto personal'
+        : data.stack.join(' · ')}
+    </p>
+    <Heading>{data.title}</Heading>
+    <p>{locale === 'en' ? data.descriptionEn : data.description}</p>
+    {data.url && (
+      <a
+        aria-label={services ? `Visitar web de ${data.title}` : undefined}
+        href={data.url}
+        target="_blank"
+        rel="noreferrer"
+      >
+        {services ? 'Visitar web ↗' : translations[locale].viewProject}
+      </a>
+    )}
+    {data.github && (
+      <a
+        aria-label={
+          services ? `Ver código en GitHub de ${data.title}` : undefined
+        }
+        href={data.github}
+        target="_blank"
+        rel="noreferrer"
+      >
+        {services ? 'Ver código en GitHub ↗' : 'GitHub ↗'}
+      </a>
+    )}
+    {services && !data.url && <p class="muted">Sin demostración pública.</p>}
+    {study && (
+      <details class="case-study">
+        <summary aria-label={`${labels.title}: ${data.title}`}>
+          {labels.title}
+        </summary>
+        <dl>
+          {fields.map((key) => (
+            <div>
+              <dt>{labels[key]}</dt>
+              <dd>{study[key]}</dd>
+            </div>
+          ))}
+        </dl>
+      </details>
+    )}
+  </div>
+</article>
+
+<style>
+  .case-study {
+    margin-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+  summary {
+    padding-block: 0.75rem;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  dl {
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  dt {
+    font-weight: 700;
+  }
+  dd {
+    margin: 0.2rem 0 0;
+    color: var(--muted);
+  }
+</style>
