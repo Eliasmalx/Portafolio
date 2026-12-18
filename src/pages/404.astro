@@ -3,7 +3,11 @@ import { site } from '../data/site';
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title={`Página no encontrada | ${site.name}`}>
+<Layout
+  noindex
+  title={`Página no encontrada | ${site.name}`}
+  description="La página solicitada no existe. Vuelve al portafolio de Eliasmal Rodríguez."
+>
   <main class="wrapper section">
     <h1>Página no encontrada</h1>
     <a class="button primary" href="/">

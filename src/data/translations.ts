@@ -6,11 +6,13 @@ export const translations = {
     experience: 'Experiencia',
     contact: 'Contacto',
     cv: 'Descargar CV',
+    pageTitle: 'Desarrollador Backend y Full Stack en Ourense',
+    educationTitle: 'Formación técnica',
     eyebrow: 'Backend & Full Stack Developer · Ourense',
     heroTitle:
       'Construyo productos web con una base <span>backend sólida.</span>',
     heroDescription:
-      'Desarrollador Full Stack orientado al backend, con experiencia en proyectos reales, APIs, automatización y productos construidos con Python, React y PostgreSQL.',
+      'Desarrollo APIs con Python, aplicaciones web con React y sistemas de gestión con PostgreSQL. También automatizo tareas que antes se hacían a mano.',
     viewProjects: 'Ver proyectos',
     contactMe: 'Contactar',
     profileLabel: 'Perfil técnico',
@@ -38,7 +40,7 @@ export const translations = {
     skillsLabel: 'Competencias',
     skillsTitle: 'Tecnologías que utilizo con criterio.',
     skillsIntro:
-      'Sin indicadores artificiales de años: separo las áreas donde trabajo con mayor autonomía de las herramientas complementarias.',
+      'Mi base es Python, JavaScript, React y PostgreSQL. Para cada proyecto elijo las herramientas de integración, automatización y despliegue que necesita.',
     experienceLabel: 'Experiencia y formación',
     experienceTitle: 'Del soporte informático al código.',
     contactLabel: 'Contacto',
@@ -56,8 +58,10 @@ export const translations = {
     eyebrow: 'Backend & Full Stack Developer · Ourense',
     heroTitle:
       'I build web products on a <span>solid backend foundation.</span>',
+    pageTitle: 'Backend & Full Stack Developer in Ourense',
+    educationTitle: 'Technical education',
     heroDescription:
-      'Backend-oriented Full Stack Developer with experience in real projects, APIs, automation and products built with Python, React and PostgreSQL.',
+      'I build APIs with Python, web apps with React and management systems with PostgreSQL. I also automate tasks that teams previously handled by hand.',
     viewProjects: 'View projects',
     contactMe: 'Contact me',
     profileLabel: 'Technical profile',
@@ -85,7 +89,7 @@ export const translations = {
     skillsLabel: 'Skills',
     skillsTitle: 'Technologies I use with judgement.',
     skillsIntro:
-      'No artificial years-of-experience indicators: I separate the areas where I work most independently from complementary tools.',
+      'I work primarily with Python, JavaScript, React and PostgreSQL. I choose integration, automation and deployment tools to fit each project.',
     experienceLabel: 'Experience & education',
     experienceTitle: 'From IT support to the codebase.',
     contactLabel: 'Contact',

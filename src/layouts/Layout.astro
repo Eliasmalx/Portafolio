@@ -5,11 +5,13 @@ interface Props {
   title: string;
   description?: string;
   locale?: 'es' | 'en';
+  noindex?: boolean;
 }
 const {
   title,
   description = `Portfolio de ${site.name}, desarrollador Full Stack orientado al backend.`,
   locale = 'es',
+  noindex = false,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const bilingual = ['/', '/en/', '/en'].includes(Astro.url.pathname);
@@ -28,6 +30,7 @@ const schema = bilingual
   : Astro.url.pathname.replace(/\/$/, '') === '/servicios'
     ? {
         '@type': 'Service',
+        areaServed: { '@type': 'Country', name: 'España' },
         name: title,
         description,
         url: canonical.href,
@@ -55,11 +58,15 @@ const analytics =
           href={new URL(lang === 'es' ? '/' : '/en/', Astro.site)}
         />
       ))}
-    <link rel="canonical" href={canonical} />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <link rel="canonical" href={canonical} />
+    )}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:locale" content={locale === 'es' ? 'es_ES' : 'en_GB'} />
     <meta property="og:image" content={portrait} />
     <meta property="og:image:alt" content={site.name} />

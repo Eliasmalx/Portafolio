@@ -28,12 +28,12 @@ const otherProjects = projects.filter(
   ({ data }) => data.category === 'secondary',
 );
 import { profile } from '../data/profile';
-const { skills, experience } = profile(locale);
+const { skills, experience, education } = profile(locale);
 ---
 
 <Layout
   locale={locale}
-  title={`${site.name} | Backend & Full Stack Developer`}
+  title={`${site.name} | ${t.pageTitle}`}
   description={t.heroDescription}
 >
   <Header locale={locale} />
@@ -185,6 +185,14 @@ const { skills, experience } = profile(locale);
           </article>
         ))}
       </div>
+      <h3 class="subheading">{t.educationTitle}</h3>
+      <ul>
+        {education.map(([year, course, school]) => (
+          <li>
+            <strong>{course}</strong> · {school} (<time>{year}</time>)
+          </li>
+        ))}
+      </ul>
     </section>
     <section
       id="contact"

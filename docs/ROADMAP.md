@@ -80,14 +80,16 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 - [x] Generar portafolio ES/EN estático con selector por enlaces. Probar acceso directo y sin JS; traducir experiencia, fechas, competencias, navegación, textos accesibles y metadatos. Mantener servicios en español. 17/12/2026 · HTML ES/EN, navegación sin JS, canonical y alternativos comprobados en preview.
 - [x] Verificar idioma HTML, canonical propio, hreflang recíproco solo entre equivalentes, vista previa social con imagen y datos estructurados verificables de persona y servicios. 17/12/2026 · Edge: canonical, alternativos ES/EN, imagen social accesible y JSON-LD Person/Service en preview. No se comprobó la caché de plataformas externas.
 - [ ] Automatizar sitemap, revisar robots y crear página 404. Probar URL inexistente y estado HTTP en el alojamiento.
+  - 18/12/2026 · [Regresión local](../tests/discovery.spec.ts): robots, índice, mapa compatible, tres URL canónicas y 404 con noindex y vuelta al inicio. En el dominio configurado una ruta inexistente devuelve HTTP 404 genérico de Vercel. Robots aún apunta a /sitemap.xml (200); /sitemap-index.xml y /en/ devuelven 404. Repetir tras desplegar antes de cerrar.
 - [ ] Evaluar dominio propio, SEO local de Ourense y Search Console. Si se cambia el dominio, revisar redirecciones e indexación.
+  - 18/12/2026 · Títulos del perfil localizados con Ourense y cobertura de servicios en España según la descripción pública. Mantener el origen actual mientras no se elija dominio. Antes de enviar el índice a Search Console, verificar propiedad y que el despliegue sirva las tres rutas canónicas y el índice con HTTP 200.
 
 ## 7 · Perfil y proyectos
 
 - [x] Validar campos no vacíos, imágenes y orden. Definir estado, visibilidad comercial y prioridad independiente si procede. Probar con un registro inválido. 17/12/2026 · Esquema con imágenes de Astro, seis casos inválidos y selección independiente por servicesOrder. No se asignan estados de desarrollo sin confirmar.
 - [x] Presentar enlaces según disponibilidad, incluidos HelpDesk y QuizBoss. Confirmar si BonTrato tiene destino público; no crear enlaces ficticios. Revisar destinos externos. 17/12/2026 · Seis destinos públicos HTTP 200, incluido BonSell. Retirados dos enlaces 404 sin eliminar fichas.
 - [ ] Preparar casos de estudio con problema, contribución personal, arquitectura, solución y resultados acreditados. Revisar permisos de publicación y capturas.
-- [ ] Contrastar CV, fechas y experiencia. Diferenciar competencias principales y complementarias; incluir formación comprobada o ajustar el título de la sección.
+- [x] Contrastar CV, fechas y experiencia. Diferenciar competencias principales y complementarias; incluir formación comprobada o ajustar el título de la sección. 18/12/2026 · [CV público](../public/CV_Eliasmal_Rodriguez_FullStack.pdf) contrastado con las cuatro experiencias destacadas. [Perfil ES/EN](../src/data/profile.ts): inicio independiente en julio de 2026, aportaciones concretas, tecnologías principales y formación de BIG School y 4Geeks Academy.
 
 ## 8 · Servicios y contacto
 

@@ -2,16 +2,16 @@ export function profile(locale: 'es' | 'en') {
   const en = locale === 'en';
   const skills = [
     [
-      'Backend',
-      'Python, FastAPI, Flask, Node.js, Express, PostgreSQL, REST APIs',
+      en ? 'Core stack' : 'Tecnologías principales',
+      'Python, JavaScript, React, PostgreSQL, Git, GitHub',
     ],
     [
-      'Frontend',
-      'React, TypeScript, JavaScript, Astro, HTML, CSS, Tailwind CSS',
+      en ? 'Backend and data' : 'Backend y datos',
+      'FastAPI, Flask, Node.js, Express, NestJS, MySQL, Supabase, SQLAlchemy, Prisma',
     ],
     [
-      en ? 'Data and tooling' : 'Data y tooling',
-      'Supabase, SQLAlchemy, Prisma, Docker, Git, Vercel, Cloudflare',
+      en ? 'Frontend and deployment' : 'Frontend y despliegue',
+      'TypeScript, Astro, HTML, CSS, Tailwind CSS, Docker, Vercel, Render, Cloudflare',
     ],
     [
       en ? 'AI and automation' : 'IA y automatización',
@@ -23,10 +23,10 @@ export function profile(locale: 'es' | 'en') {
   const experience = en
     ? [
         [
-          '2026 — present',
+          'July 2026 — present',
           'Full Stack Developer',
           'Independent projects',
-          'Contributions to SysDental, Lisbeth Estética and AF21OPCION.',
+          'Worked on the SysDental dental management system, content management for Lisbeth Estética and a quote request form for AF21OPCION.',
         ],
         [
           'May — June 2026',
@@ -49,10 +49,10 @@ export function profile(locale: 'es' | 'en') {
       ]
     : [
         [
-          '2026 — actualidad',
+          'julio 2026 — actualidad',
           'Full Stack Developer',
           'Proyectos independientes',
-          'Colaboraciones en SysDental, Lisbeth Estética y AF21OPCION.',
+          'Colaboré en la evolución del sistema de gestión dental SysDental, la gestión de contenidos de Lisbeth Estética y el formulario de cotización de AF21OPCION.',
         ],
         [
           'mayo — junio 2026',
@@ -74,5 +74,13 @@ export function profile(locale: 'es' | 'en') {
         ],
       ];
 
-  return { skills, experience };
+  const education = [
+    [
+      '2026',
+      en ? 'AI Agent Development' : 'Desarrollo de Agentes de IA',
+      'BIG School',
+    ],
+    ['2025', 'Full Stack Developer Bootcamp', '4Geeks Academy'],
+  ];
+  return { skills, experience, education };
 }
