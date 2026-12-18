@@ -57,6 +57,14 @@ test('contact opens privacy and legal information without scripts', async ({
         const info = page.locator('#privacy-info');
         await page.locator('#contact .privacy-link').press('Enter');
         await expect(info).toBeVisible();
+        await expect(info).toContainText('Gmail (Google)');
+        await expect(info).toContainText('WhatsApp');
+        await expect(info).toContainText(
+          path === '/en/'
+            ? 'recruitment process ends'
+            : 'al terminar cada proceso de selección',
+          { ignoreCase: true },
+        );
         const email = info.locator('a[href^="mailto:"]');
         await expect(email).toHaveAttribute(
           'href',

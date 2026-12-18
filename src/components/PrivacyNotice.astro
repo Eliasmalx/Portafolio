@@ -25,15 +25,26 @@ const en = Astro.props.locale === 'en';
           ? 'I reply to professional enquiries on the basis of my legitimate interest in managing professional correspondence. If you request a quote for yourself, I take steps at your request before entering into a contract.'
           : 'Respondo a consultas profesionales por interés legítimo en gestionar la correspondencia profesional. Si solicitas un presupuesto para ti, trato los datos para adoptar medidas precontractuales a petición tuya.'}
       </p>
+      <strong>
+        {en
+          ? 'How long I keep messages'
+          : 'Cuánto tiempo conservo los mensajes'}
+      </strong>
+      <p>
+        {en
+          ? 'When a recruitment process ends, I review the correspondence individually and delete messages I no longer need for follow-up or legal obligations.'
+          : 'Al terminar cada proceso de selección, reviso la correspondencia caso por caso y elimino los mensajes que ya no necesito para el seguimiento o para cumplir obligaciones legales.'}
+      </p>
       <p>
         {en
           ? 'For service enquiries that do not lead to a contract, I keep messages only as long as needed, up to six months after the last exchange. Contract records, legal obligations and claims may require separate retention periods.'
           : 'Si la consulta de servicios no termina en contrato, conservo los mensajes solo mientras sean necesarios y como máximo seis meses desde el último intercambio. Los contratos, las obligaciones legales y las reclamaciones pueden requerir otros plazos.'}
       </p>
+      <strong>{en ? 'Service providers' : 'Proveedores'}</strong>
       <p>
         {en
-          ? 'Your email provider and mine process correspondence. If you choose WhatsApp on the services page, WhatsApp also processes your data. Vercel hosts this website.'
-          : 'Tu proveedor de correo y el mío intervienen en el envío de mensajes. Si eliges WhatsApp en servicios, también interviene WhatsApp. Vercel aloja esta web.'}
+          ? 'I use Gmail (Google) for email. Your email provider also processes the messages. If you contact me via WhatsApp on the services page, WhatsApp processes that conversation. Vercel hosts this website.'
+          : 'Uso Gmail (Google) para el correo. Tu proveedor también procesa los mensajes. Si me escribes por WhatsApp desde servicios, WhatsApp gestiona esa conversación. Vercel aloja esta web.'}
       </p>
       <strong>{en ? 'Your rights' : 'Tus derechos'}</strong>
       <p>
