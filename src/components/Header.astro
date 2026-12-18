@@ -160,22 +160,26 @@ const links = services
     }
   }
 </style>
-<script>
-  const toggle = document.querySelector<HTMLButtonElement>(
-    'button[aria-controls="links"]',
-  )!;
-  const close = () => toggle.setAttribute('aria-expanded', 'false');
-  toggle.onclick = () =>
-    toggle.setAttribute(
-      'aria-expanded',
-      String(toggle.getAttribute('aria-expanded') !== 'true'),
-    );
-  document.querySelector('#links')!.addEventListener('click', close);
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-      close();
-      toggle.focus();
-    }
-  });
-  toggle.hidden = false;
+<!-- Initialize before the main content paints; without JS the links stay visible. -->
+<script is:inline>
+  (() => {
+    const toggle = document.querySelector('button[aria-controls="links"]');
+    const close = () => toggle.setAttribute('aria-expanded', 'false');
+    toggle.onclick = () =>
+      toggle.setAttribute(
+        'aria-expanded',
+        String(toggle.getAttribute('aria-expanded') !== 'true'),
+      );
+    document.querySelector('#links').addEventListener('click', close);
+    document.addEventListener('keydown', (e) => {
+      if (
+        e.key === 'Escape' &&
+        toggle.getAttribute('aria-expanded') === 'true'
+      ) {
+        close();
+        toggle.focus();
+      }
+    });
+    toggle.hidden = false;
+  })();
 </script>

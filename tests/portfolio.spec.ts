@@ -1,5 +1,35 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+
+test('responsive portrait keeps the original social image', async ({
+  page,
+}) => {
+  for (const [path, width] of [
+    ['/', 375],
+    ['/en/', 1440],
+  ] as const) {
+    await page.setViewportSize({ width, height: 820 });
+    await page.goto(path);
+    const src = await page
+      .locator('.about-photo')
+      .evaluate(async (img: HTMLImageElement) => {
+        await img.decode();
+        return img.currentSrc;
+      });
+    const image = await page.request.get(src);
+    const original = await page.request.get('/eliasmal.webp');
+    expect(original.headers()['content-type']).toContain('image/webp');
+    expect(image.ok()).toBe(true);
+    expect((await image.body()).length).toBeLessThan(
+      (await original.body()).length,
+    );
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      'content',
+      /\/eliasmal\.webp$/,
+    );
+  }
+});
+
 for (const path of ['/', '/en/', '/servicios/']) {
   test(path + ' navigation', async ({ page }) => {
     const errors: string[] = [];

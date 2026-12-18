@@ -70,6 +70,8 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 - [x] Limitar el efecto del puntero a su contenedor, corregir coordenadas y detener observadores innecesarios. Comprobar al desplazar la página. 17/12/2026 · Tres motores y tres rutas: fondo estático sin observadores, sin animación ni desplazamiento suave en movimiento reducido tras mover el puntero y navegar a contacto.
 - [x] Revisar cabeceras reales de caché para HTML y recursos versionados en Vercel. 18/12/2026 · [Auditoría](../scripts/audit-cache.mjs): en el dominio configurado, / y /servicios/ responden 200 con max-age=0, must-revalidate; global.fviOZZmA.css responde 200 con max-age=31536000, immutable. Desarrollo usa no-store. No se necesitan reglas adicionales. La auditoría falla por /en/ (404 remoto); repetir tras publicar la versión bilingüe.
 - [ ] Comparar Lighthouse móvil y escritorio antes/después en condiciones equivalentes. Registrar LCP, CLS e INP de campo cuando haya datos suficientes.
+  - 18/12/2026 · Lighthouse 13.9.0, Edge sin interfaz, categoría rendimiento, perfiles móvil predeterminado y escritorio, misma máquina y preview local de / tras compilar con Node 24.24.0. Base 870fb82: móvil 108.056 bytes, LCP 909 ms, CLS 0; escritorio 132.630 bytes, LCP 271 ms, CLS 0. Una muestra por perfil.
+  - Retrato adaptable y menú inicializado antes del contenido: móvil 92.713 bytes, LCP 976 y 861 ms, CLS 0,0015 y 0; escritorio 116.581 bytes, LCP 235 ms, CLS 0. Rendimiento 100/100 antes y después. En pruebas intermedias el menú desplazaba la portada (CLS 0,094). Hay ahorro de bytes, no evidencia suficiente de mejora del LCP móvil. Pendientes datos de campo; estas mediciones no estiman INP.
 
 ## 6 · Idiomas y buscadores
 
