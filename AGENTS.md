@@ -4,7 +4,7 @@ Aplica a todo el repositorio. Consulta el [seguimiento](docs/ROADMAP.md) antes d
 
 ## Decisiones del propietario · 17/12/2026
 
-- **1C · Dos públicos.** El portafolio presenta experiencia, proyectos, CV y contacto a reclutadores. Servicios explica soluciones y facilita consultas de negocios. Mantén ambos recorridos separados y conectados.
+- **1C · Dos públicos.** El portafolio presenta experiencia, proyectos, CV y contacto a reclutadores. Servicios explica soluciones y busca captar clientes para trabajos remunerados. Mantén ambos recorridos separados y conectados.
 - **2B · Evolución visual.** Conserva el fondo oscuro, los acentos azul y turquesa y la jerarquía tipográfica. Mejora legibilidad, navegación y composición sin sustituir la identidad.
 - **3B · Idiomas.** Portafolio en español e inglés; servicios en español. HTML estático en `/` y `/en/` con enlaces de idioma independientes de JavaScript. No enlaces rutas aún inexistentes. Desde inglés identifica el destino de servicios como español.
 - **4B · Flujo profesional.** Cambios acotados, ramas de trabajo, pruebas de regresión, revisión y CI/CD. Distingue las herramientas disponibles de las previstas.

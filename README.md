@@ -1,6 +1,6 @@
 # Portafolio de Eliasmal Rodríguez
 
-Sitio estático con Astro y TypeScript. Las rutas `/` y `/en/` comparten el perfil profesional; `/servicios/` se dirige a negocios en español.
+Sitio estático con Astro y TypeScript. Las rutas `/` y `/en/` muestran capacidades, experiencia y proyectos a reclutadores. La página `/servicios/`, en español, busca captar clientes para trabajos remunerados.
 
 ## Entorno local
 
@@ -50,7 +50,7 @@ El PDF es público. Comprueba el texto visible, los destinos de los enlaces, las
 
 El sitio ofrece enlaces de correo y, en servicios, WhatsApp si está configurado. No hay un formulario propio. Abrir WhatsApp dirige al visitante a un tercero con un texto inicial; no equivale a enviar el mensaje. El aviso actual describe Analytics, no la gestión posterior de consultas. Esta guía interna no sustituye la información que debe estar a disposición de los visitantes.
 
-- **Actividad económica:** si la web promueve servicios remunerados desde España, revisar el [artículo 10 y el anexo de la LSSI](https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758#a10). No es necesario que se cobre en la propia web para que pueda aplicar. Determinar quién presta el servicio y qué identificación, domicilio profesional, contacto, identificación fiscal y datos adicionales corresponden. No incorporar datos personales nuevos sin aprobación.
+- **Actividad económica:** la página de servicios tiene una finalidad comercial. Para valorar las obligaciones del sitio en España, revisar el [artículo 10 y el anexo de la LSSI](https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758#a10). No es necesario que se cobre en la propia web para que pueda aplicar. Determinar quién presta el servicio y qué identificación, domicilio profesional, contacto, identificación fiscal y datos adicionales corresponden. No incorporar datos personales nuevos sin aprobación.
 - **Consultas profesionales:** antes de redactar el aviso, confirmar quién responde, para qué usa los mensajes, base jurídica, conservación o criterios de borrado, destinatarios, proveedores y posibles transferencias internacionales. Explicar cómo ejercer derechos y reclamar ante la autoridad de control. Véanse los [artículos 5, 6 y 13 del RGPD](https://www.boe.es/buscar/doc.php?id=DOUE-L-2016-80807) y la [información por capas del artículo 11 de la LOPDGDD](https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673#a11). Facilitar la información junto al contacto y enlazar el detalle, también en inglés donde corresponda.
 - **Cambios de alcance:** antes de añadir formularios, seguimiento de clics o un asistente, revisar qué datos saldrían del navegador, su finalidad y los proveedores. No usar mensajes reales de clientes en pruebas.
 
