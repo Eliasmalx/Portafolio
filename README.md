@@ -40,6 +40,12 @@ Usa `url` para la web y `github` para un repositorio público de código. Compru
 
 Para añadir un caso de estudio, sigue el ejemplo de [EventoTech](src/content/projects/eventotech.md). El bloque opcional `caseStudy` exige `es` y `en`, cada uno con `challenge`, `contribution`, `architecture` y `outcome`. Distingue lo que hiciste de lo que hace el producto. Si no hay métricas verificadas, describe un resultado funcional. No incluyas información interna ni capturas sin permiso. Los casos se muestran en el portafolio, no en servicios.
 
+### Permisos para casos de clientes
+
+Antes de ampliar una ficha, distingue el permiso para enlazar la web del permiso para reproducir capturas y describir el trabajo. Anota el alcance confirmado en el seguimiento, sin subir conversaciones, contratos ni datos de terceros. Conserva la evidencia original en privado. Si cambia el material, comprueba que siga cubierto.
+
+Revisa el archivo original y las variantes servidas, no solo el recorte visible en la tarjeta. Evita identificadores fiscales, datos de usuarios, credenciales y contenido de sesiones privadas. Si un dato sobra, usa una captura limpia: ocultarlo con CSS no lo elimina del archivo descargable.
+
 ## Privacidad y analítica
 
 ### Antes de publicar o sustituir el CV
