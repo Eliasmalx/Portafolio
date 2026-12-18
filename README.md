@@ -44,7 +44,7 @@ Para añadir un caso de estudio, sigue el ejemplo de [EventoTech](src/content/pr
 
 ### Antes de publicar o sustituir el CV
 
-El PDF es público. Comprueba el texto visible, los destinos de los enlaces, las propiedades del documento (autor y creador), los comentarios y los adjuntos. Exporta una copia para la web y conserva el original fuera del repositorio. Revisa la copia final, no solo el documento de origen. Si se retira un dato, revisa también los enlaces de contacto, los archivos y los despliegues anteriores: sustituir un PDF no elimina copias ya descargadas.
+El PDF es público. Por decisión del propietario, se mantiene el teléfono en el CV y en el enlace de WhatsApp de servicios. Comprueba el texto visible, los destinos de los enlaces, las propiedades del documento (autor y creador), los comentarios y los adjuntos. Exporta una copia para la web y conserva el original fuera del repositorio. Revisa la copia final, no solo el documento de origen. Si se retira un dato, revisa también los enlaces de contacto, los archivos y los despliegues anteriores: sustituir un PDF no elimina copias ya descargadas.
 
 ### Contacto y actividad profesional
 
