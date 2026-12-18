@@ -216,6 +216,9 @@ const { skills, experience, education, languages } = profile(locale);
         <p class="eyebrow">{t.contactLabel}</p>
         <h2 id="contact-heading">{t.contactTitle}</h2>
         <p class="lead">{t.contactBody}</p>
+        <a class="privacy-link" href="#privacy-info">
+          {en ? 'How I use your details' : 'Cómo uso tus datos'}
+        </a>
       </div>
       <div class="contact-links">
         <a href={`mailto:${site.email}`}>

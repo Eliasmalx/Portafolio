@@ -30,11 +30,45 @@ test('privacy notice works independently of analytics', async ({ page }) => {
       path === '/en/' ? 'Privacy' : 'Privacidad',
     );
     await summary.press('Enter');
-    await expect(notice.locator('p')).toBeVisible();
-    await expect(notice.getByRole('link')).toHaveAttribute(
+    await expect(notice.locator('#privacy-info')).toBeVisible();
+    await expect(notice.getByRole('link', { name: /Vercel/ })).toHaveAttribute(
       'href',
       'https://vercel.com/docs/analytics/privacy-policy',
     );
+  }
+});
+
+test('contact opens privacy and legal information without scripts', async ({
+  browser,
+}) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  try {
+    for (const path of ['/', '/en/', '/servicios/']) {
+      for (const width of [375, 1440]) {
+        await page.setViewportSize({ width, height: 812 });
+        await page.goto(path);
+        const info = page.locator('#privacy-info');
+        await page.locator('#contact .privacy-link').press('Enter');
+        await expect(info).toBeVisible();
+        await expect(info).toContainText(
+          path === '/en/' ? 'six months' : 'seis meses',
+        );
+        await expect(
+          info.locator('a[href="https://www.aepd.es/"]'),
+        ).toBeVisible();
+        const legal = page.locator('.legal summary');
+        await expect(legal).toHaveText(
+          path === '/en/' ? 'Legal notice' : 'Aviso legal',
+        );
+        await legal.press('Enter');
+        await expect(page.locator('.legal p').first()).toBeVisible();
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth),
+        ).toBeLessThanOrEqual(width);
+      }
+    }
+  } finally {
+    await page.close();
   }
 });
 

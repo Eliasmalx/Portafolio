@@ -643,19 +643,24 @@ footer {
 .about .prose p:first-child {
   margin-top: 0;
 }
-.privacy {
+.notices {
   max-width: 40rem;
   margin: 0 auto;
   padding: 0 1.5rem 2rem;
-  text-align: center;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
 }
-.privacy summary {
-  cursor: pointer;
+.notices summary {
+  padding-block: 0.65rem;
+  color: var(--accent);
+  font-weight: 700;
 }
-.privacy a {
+.notices a,
+.privacy-link {
+  color: var(--primary);
   text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 @media (max-width: 800px) {
   .about {
