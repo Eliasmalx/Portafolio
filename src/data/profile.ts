@@ -74,6 +74,22 @@ export function profile(locale: 'es' | 'en') {
         ],
       ];
 
+  experience.push([
+    '2017 — 2024',
+    en
+      ? 'Inventory control and automation'
+      : 'Control de inventario y automatización',
+    'Kooyman B.V.',
+    en
+      ? 'I started in sales and moved into inventory control in 2020, where I automated tasks with Excel and VBA.'
+      : 'Empecé en ventas y en 2020 pasé a control de inventario, donde automaticé tareas con Excel y VBA.',
+  ]);
+  const languages = [
+    [en ? 'Spanish' : 'Español', 'C2'],
+    [en ? 'English' : 'Inglés', 'B2'],
+    ['Papiamento', 'C2'],
+    [en ? 'Dutch' : 'Neerlandés', 'A2'],
+  ];
   const education = [
     [
       '2026',
@@ -82,5 +98,5 @@ export function profile(locale: 'es' | 'en') {
     ],
     ['2025', 'Full Stack Developer Bootcamp', '4Geeks Academy'],
   ];
-  return { skills, experience, education };
+  return { skills, experience, education, languages };
 }

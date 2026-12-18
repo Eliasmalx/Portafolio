@@ -6,9 +6,9 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 
 ## Última validación · 18/12/2026
 
-**Seguimiento local: 32 de 48 tareas completadas (66,7 %).** De las 16 abiertas, 11 corresponden al portafolio y 5 al asistente de IA opcional, aún no aprobado. Última producción verificada: 37c3567.
+**Seguimiento local: 33 de 48 tareas completadas (68,8 %).** De las 15 abiertas, 10 corresponden al portafolio y 5 al asistente de IA opcional, aún no aprobado. Última producción verificada: 37c3567.
 
-**Validación local:** npm run validate con Node 24: tipos, ESLint, formato, compilación, tamaños y 108/108 pruebas en Edge, Firefox y WebKit. En Windows se fijaron tres procesos tras repetirse con cuatro el timeout de Firefox en la navegación móvil a 375 px. Sin ampliar tiempos ni cambiar la concurrencia de Linux. Pendiente verificar estas medidas en GitHub.
+**Validación local:** npm run validate con Node 24: tipos, ESLint, formato, compilación, tamaños y 111/111 pruebas en Edge, Firefox y WebKit. En Windows se fijaron tres procesos tras repetirse con cuatro el timeout de Firefox en la navegación móvil a 375 px. Sin ampliar tiempos ni cambiar la concurrencia de Linux. Pendiente verificar estas medidas en GitHub.
 
 | Cambios integrados en develop | Commits |
 |---|---|
@@ -62,7 +62,7 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 ## 2 · Migración y configuración
 
 - [x] Retirar el HTML anterior y ocho capturas duplicadas de la raíz. 17/12/2026 · Commit `4e1c7d8`; se conservan los recursos públicos.
-- [ ] Comparar la versión histórica con Astro para detectar funciones útiles perdidas. Comprobar imágenes, PDF, anclas y rutas en una compilación nueva.
+- [x] Comparar la versión histórica con Astro para detectar funciones útiles perdidas. 18/12/2026 · Frente al HTML de 4e469e0, se recuperaron Kooyman, los cuatro idiomas del CV y las anclas #main y #hero. Se mantiene la identidad oscura sin recuperar el selector de tema; el selector ES/EN usa rutas estáticas. Compilación nueva: [enlaces internos, siete anclas históricas y PDF sin JavaScript](../tests/discovery.spec.ts), [imágenes adaptables](../tests/portfolio.spec.ts) y tres rutas verificadas. Idiomas sin desbordamiento en Edge a 375 y 1440 px.
 - [x] Declarar versiones compatibles de Node y npm, revisar la justificación del override de Vite y comprobar instalación reproducible. 17/12/2026 · npm ci y npm run validate correctos con Node 24 y Vite 8.
 - [x] Centralizar perfil, disponibilidad, experiencia, redes, CV y contacto. Comprobar ambas páginas con WhatsApp configurado y sin él. 17/12/2026 · Pruebas con número y build alternativo sin número: las tres páginas conservan correo y no generan enlaces wa.me.
 - [x] Unificar el origen del sitio. Verificar que cambiarlo en un punto actualiza canonical, Open Graph, sitemap y robots. 17/12/2026 · Build alternativo con --site: origen nuevo en las tres rutas, robots y los tres XML sin referencias al anterior.
