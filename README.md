@@ -40,7 +40,21 @@ Ejecuta `npm run audit:cache` para consultar el sitio configurado en Astro o `np
 
 - [Páginas](src/pages/) → [componentes](src/components/) y [layout](src/layouts/Layout.astro). Los datos compartidos están en [src/data](src/data/).
 - [Proyectos](src/content/projects/): edita los Markdown según el [esquema](src/content.config.ts). Usa imágenes de [src/assets/projects](src/assets/projects/) relativas al Markdown.
-- Parte de `develop`, trabaja en una rama acotada y revisa el diff y las pruebas antes de integrar. El [flujo de PR](.github/workflows/validate.yml) valida; no despliega.
-- [Vercel](vercel.json) compila con `npm run build` y sirve `dist`. Comprueba en el panel la rama de producción y la URL de preview antes de publicar; no se deducen de la rama predeterminada de Git. Si falla una entrega, identifica el último despliegue verificado y, con autorización, restaura esa versión y prepara una reversión en Git sin reescribir el historial.
+- El [flujo de PR](.github/workflows/validate.yml) ejecuta la validación en Linux con Node 24. No publica. La integración de [Vercel](vercel.json) compila por separado con `npm run build` y sirve `dist`.
+
+### De la rama de trabajo a producción
+
+1. **Preparar.** Comprueba `git status --short --branch` y `git fetch origin`. Parte de `develop` actualizado, sin descartar trabajo local. Revisa `git log --oneline origin/develop..HEAD` y `git diff --stat origin/develop...HEAD`: una rama basada en otra puede incluir varias entregas. Ejecuta `npm run validate` y actualiza el [seguimiento](docs/ROADMAP.md).
+2. **Revisar.** Compara la rama con `develop`. En la PR comprueba que la validación y la preview corresponden al último commit. Una preview accesible no implica que las pruebas hayan pasado. Si falla una comprobación, revisa el primer paso fallido, reprodúcelo en local y corrígelo antes de integrar.
+3. **Probar la preview.** Abre la URL asociada a ese commit, no el dominio público. A 375 y 1440 px prueba menú con teclado, cambio ES/EN, descarga del CV, proyectos y contacto sin enviar mensajes. Comprueba que MisHoras no enlace código. Las URL canónicas apuntan al dominio público y Analytics no se activa en preview. Si la preview requiere acceso, usa una sesión autorizada, sin desactivar su protección.
+4. **Publicar solo con autorización.** Revisa la diferencia de `develop` a `main` y la rama de producción en Vercel. El 18/12/2026 se observó `develop` → Preview y `main` → Production en los [despliegues de GitHub](https://api.github.com/repos/Eliasmalx/Portafolio/deployments); no es garantía de la configuración futura. Anota el SHA y la URL del último despliegue sano antes de integrar. Tras la integración, compara el SHA de `git ls-remote origin refs/heads/main` con el del despliegue de producción, no con el de la rama previa al merge.
+5. **Confirmar en el dominio público.** Repite los recorridos y ejecuta `npm run audit:cache`. Verifica que `/robots.txt` anuncie `/sitemap-index.xml`, que el mapa incluya las tres rutas públicas y que una URL inexistente devuelva HTTP 404 personalizado. Registra fecha, SHA, entorno y resultado. No confundas una compilación correcta con una versión ya visible.
+
+### Recuperación ante fallos
+
+- **Solo falla la preview o la compilación:** primero comprueba qué versión sigue atendiendo el dominio. Si producción está sana, corrige la rama; no reviertas el sitio.
+- **Producción afectada:** registra el síntoma, la URL sin datos personales y los SHA afectado y sano. Con autorización, usa [Instant Rollback de Vercel](https://vercel.com/docs/instant-rollback) hacia un despliegue de producción anterior que siga disponible y sea elegible. No elijas una preview por antigüedad. Comprueba el dominio y reproduce el recorrido que fallaba.
+- **Corregir Git:** el rollback no modifica el repositorio. Prepara una rama desde `origin/main` con la corrección o una reversión del cambio problemático. Para un commit ordinario usa `git revert <sha>`; en un merge revisa los padres antes de elegir la línea principal. No reescribas el historial. Valida la corrección y llévala también a `develop`. Si no hay rollback disponible, usa esta vía para preparar la entrega correctiva.
+- **Reanudar:** tras un rollback, Vercel puede dejar pausada la asignación automática del dominio. Con autorización, promociona el despliegue corregido y verificado, confirma que se restableció la asignación y repite las comprobaciones públicas.
 
 Consulta la [guía de trabajo](AGENTS.md) y el [seguimiento](docs/ROADMAP.md).

@@ -6,7 +6,7 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 
 ## Última validación · 18/12/2026
 
-**Seguimiento local: 33 de 48 tareas completadas (68,8 %).** De las 15 abiertas, 10 corresponden al portafolio y 5 al asistente de IA opcional, aún no aprobado. Última producción verificada: 37c3567.
+**Seguimiento local: 35 de 48 tareas completadas (72,9 %).** De las 13 abiertas, 8 corresponden al portafolio y 5 al asistente de IA opcional, aún no aprobado. Última producción verificada: 37c3567.
 
 **Validación local:** npm run validate con Node 24: tipos, ESLint, formato, compilación, tamaños y 111/111 pruebas en Edge, Firefox y WebKit. En Windows se fijaron tres procesos tras repetirse con cuatro el timeout de Firefox en la navegación móvil a 375 px. Sin ampliar tiempos ni cambiar la concurrencia de Linux. Pendiente verificar estas medidas en GitHub.
 
@@ -73,7 +73,7 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 - [x] Organizar CSS compartido y específico; aplicar formato legible a Astro, TypeScript y estilos. 17/12/2026 · Estilos de navegación encapsulados y formato validado con Prettier.
 - [x] Configurar Astro Check, ESLint y Prettier para Astro. Documentar comandos reales y comprobar que detectan errores. 17/12/2026 · npm run check, npm run lint y npm run format:check. ESLint detectó una variable sin usar por stdin; Prettier detectó formato incorrecto antes de corregirlo.
 - [x] Configurar Playwright y axe-core. Definir una validación conjunta de tipos, formato, lint, build y pruebas. 17/12/2026 · npm run validate superado con 13 pruebas y barrido axe parcial.
-- [ ] Documentar instalación, arquitectura, ramas, revisión, previews, despliegue y recuperación. Verificar qué rama publica Vercel antes de configurar CI/CD. Guía local en [README](../README.md); main observado en producción; configuración del panel sin consultar.
+- [x] Documentar instalación, arquitectura, ramas, revisión, previews, despliegue y recuperación. 18/12/2026 · [Guía de entrega y recuperación](../README.md#organización-y-entrega). Las referencias remotas y los estados de vercel[bot] coinciden: main 37c3567 en Production, develop 61a3b79 en Preview, ambos correctos. No se modificó la configuración de Vercel ni se ensayó un rollback real.
 - [ ] Ejecutar las comprobaciones en GitHub Actions para PR y verificar que un fallo se comunica sin publicar producción. 18/12/2026 · [Validación de la PR 2](https://github.com/Eliasmalx/Portafolio/actions/runs/50285834838) correcta en 61a3b79. No se ha observado una ejecución fallida.
 
 ## 4 · Accesibilidad y diseño adaptable
@@ -123,7 +123,7 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 - [x] Revisar cabeceras CSP, protección frente a marcos y política de referencias sin romper Astro ni Analytics. Evitar HTML dinámico para textos no confiables. 18/12/2026 · Edge en producción: frame-ancestors none, base-uri self, object-src none, DENY, strict-origin y nosniff en las tres páginas. Bloqueo de iframe verificado. El único set:html serializa JSON-LD y escapa el signo menor que.
 - [ ] Desacoplar Analytics del marcado de privacidad. Comprobar en producción que no se transmiten consultas ni fragmentos. Evaluar clics de contacto agregados sin mensajes ni datos personales. 18/12/2026 · El script publicado omite navegadores automatizados. Al simular una visita normal modificando solo esa detección en memoria, las tres peticiones interceptadas antes del envío contenían la URL canónica sin los marcadores de consulta ni fragmento. No se verificó la recepción en Vercel. No se añadieron eventos de contacto.
 - [ ] Revisar datos públicos del CV, privacidad y aviso legal según la actividad antes de ampliar la recogida de datos.
-- [ ] Evaluar skills para alta de proyectos, validación, auditoría, SEO, idiomas y diseño solo si hay tareas repetidas. Evaluar MCP de GitHub, Vercel, documentación o navegador ante una carencia concreta.
+- [x] Evaluar skills y MCP. 18/12/2026 · Sin instalaciones nuevas. Para fichas e idiomas ya hay [guía](../README.md#publicar-una-ficha-de-proyecto) y esquema bilingüe. Para validación, SEO y diseño se reutilizan npm, Playwright y axe; una skill que repita los comandos duplicaría la guía. Reconsiderar una skill de alta si se incorporan proyectos por lotes. Git y los estados públicos de GitHub bastan para contrastar despliegues. Valorar un MCP de Vercel de solo lectura si se necesita consultar registros privados de forma recurrente; no se requieren permisos de escritura para diagnosticar.
 
 ## 10 · Propuesta futura: asistente de servicios (no aprobado para desarrollo)
 
