@@ -5,6 +5,8 @@ const baseURL = `http://127.0.0.1:${port}`;
 
 export default defineConfig({
   testDir: 'tests',
+  // Avoid Firefox timeouts under concurrent browser startup on Windows.
+  workers: process.platform === 'win32' ? 3 : undefined,
   use: { baseURL },
   projects: [
     {

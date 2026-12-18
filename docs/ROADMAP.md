@@ -6,9 +6,9 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 
 ## Última validación · 18/12/2026
 
-**Producción · 37c3567: 31 de 48 tareas completadas (64,6 %).** De las 17 abiertas, 12 corresponden al portafolio y 5 al asistente de IA opcional, aún no aprobado.
+**Seguimiento local: 32 de 48 tareas completadas (66,7 %).** De las 16 abiertas, 11 corresponden al portafolio y 5 al asistente de IA opcional, aún no aprobado. Última producción verificada: 37c3567.
 
-**Validación local:** Node 24, Astro Check, ESLint, formato y compilación correctos. Pasaron 108/108 pruebas en Edge, Firefox y WebKit con tres procesos. Tras el último ajuste de estilos se repitieron la compilación, el control de formato y 21/21 pruebas de casos y navegación. Estas comprobaciones no acreditan el estado de producción.
+**Validación local:** npm run validate con Node 24: tipos, ESLint, formato, compilación, tamaños y 108/108 pruebas en Edge, Firefox y WebKit. En Windows se fijaron tres procesos tras repetirse con cuatro el timeout de Firefox en la navegación móvil a 375 px. Sin ampliar tiempos ni cambiar la concurrencia de Linux. Pendiente verificar estas medidas en GitHub.
 
 | Cambios integrados en develop | Commits |
 |---|---|
@@ -119,7 +119,7 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 ## 9 · Privacidad, seguridad y mantenimiento
 
 - [x] Auditar dependencias y revisar alertas. 17/12/2026 · npm audit: 0 alertas tras npm ci, sin forzar correcciones automáticas.
-- [ ] Evaluar Dependabot o Renovate y seguimiento de rendimiento con Lighthouse CI.
+- [x] Evaluar Dependabot o Renovate y seguimiento de rendimiento con Lighthouse CI. 18/12/2026 · [Mantenimiento](../README.md#mantenimiento-y-rendimiento): Dependabot cubre npm y Actions sin incorporar otro servicio. Configuración local, no activada ni verificada en GitHub. Se aplaza [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci/blob/main/docs/configuration.md#numberofruns) por la variación observada y el coste de repetir mediciones. Se mantienen las comparaciones de laboratorio para cambios visuales. El control de tamaño en validate detecta aumentos de HTML, CSS y JS; no sustituye las métricas de campo. npm audit sin vulnerabilidades. Compilación dentro de límites y prueba negativa con un byte de exceso en HTML y recursos.
 - [x] Revisar cabeceras CSP, protección frente a marcos y política de referencias sin romper Astro ni Analytics. Evitar HTML dinámico para textos no confiables. 18/12/2026 · Edge en producción: frame-ancestors none, base-uri self, object-src none, DENY, strict-origin y nosniff en las tres páginas. Bloqueo de iframe verificado. El único set:html serializa JSON-LD y escapa el signo menor que.
 - [ ] Desacoplar Analytics del marcado de privacidad. Comprobar en producción que no se transmiten consultas ni fragmentos. Evaluar clics de contacto agregados sin mensajes ni datos personales. 18/12/2026 · El script publicado omite navegadores automatizados. Al simular una visita normal modificando solo esa detección en memoria, las tres peticiones interceptadas antes del envío contenían la URL canónica sin los marcadores de consulta ni fragmento. No se verificó la recepción en Vercel. No se añadieron eventos de contacto.
 - [ ] Revisar datos públicos del CV, privacidad y aviso legal según la actividad antes de ampliar la recogida de datos.

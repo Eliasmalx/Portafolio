@@ -7,11 +7,12 @@
     "build": "astro build",
     "preview": "astro preview",
     "audit:cache": "node scripts/audit-cache.mjs",
+    "check:size": "node scripts/check-size.mjs",
     "astro": "astro",
     "check": "astro check",
     "test:e2e": "playwright test",
     "format:check": "prettier --check src tests scripts playwright.config.ts",
-    "validate": "npm run check && npm run lint && npm run format:check && npm run build && npm run test:e2e",
+    "validate": "npm run check && npm run lint && npm run format:check && npm run build && npm run check:size && npm run test:e2e",
     "lint": "eslint src tests scripts playwright.config.ts astro.config.mjs --max-warnings 0"
   },
   "dependencies": {

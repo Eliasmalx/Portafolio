@@ -12,9 +12,17 @@ Usa **Node 24** y **npm 10.8.2 o superior**. Comprueba `node -v` y `npm -v` en l
 
 ## Verificación
 
-- `npm run validate`: Astro Check, ESLint, Prettier, compilación y pruebas de los tres motores.
+- `npm run validate`: Astro Check, ESLint, Prettier, compilación, control de tamaño y pruebas de los tres motores.
 - `npm run build` seguido de `npm run preview`: revisión manual del sitio generado. Detén la vista previa con Ctrl+C.
 - `npm run test:e2e -- --project=firefox`: prueba específica sobre la última compilación. También se admiten chromium y webkit. Playwright inicia su propia vista previa en 127.0.0.1:4397 y la cierra al terminar. Si el puerto está ocupado, identifica al propietario antes de intervenir.
+
+## Mantenimiento y rendimiento
+
+Cuando la [configuración de Dependabot](.github/dependabot.yml) llegue a la rama predeterminada, se solicitarán revisiones semanales de npm y GitHub Actions contra `develop`. Máximo de tres PR de versiones de npm y una de Actions a la vez. Se agrupan parches y versiones menores de herramientas de desarrollo. No hay integración automática. Los avisos y las actualizaciones de seguridad de la rama predeterminada se gestionan aparte en GitHub. [Referencia de configuración](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference#target-branch).
+
+En cada PR revisa el cambio de versiones, el archivo de bloqueo y los overrides. Ejecuta `npm ci`, `npm audit` y `npm run validate` con Node 24. Si cambia Playwright, instala de nuevo los navegadores. No retires los ajustes de Astro sin repetir la comprobación de tipos.
+
+Tras compilar, `npm run check:size` compara los bytes sin comprimir con los [límites](scripts/check-size.mjs): 32 KiB por portada, 26 KiB para servicios, 6 KiB para la 404 y 16 KiB en total para CSS y JavaScript externos generados. El código incrustado cuenta dentro del HTML. No mide imágenes, recursos de terceros ni tiempos de carga. Ante un fallo, revisa qué creció y justifica cualquier cambio del límite en la PR. No edites la salida generada.
 
 ## Publicar una ficha de proyecto
 
