@@ -6,6 +6,24 @@ Base: auditoría de 17/12/2026 sobre `4e469e0`, revisada tras `4e1c7d8`. [Decisi
 
 ## Última validación · 18/12/2026
 
+**Estado de `develop` en `632f7cc`: 29 de 48 tareas completadas (60,4 %).** De las 19 abiertas, 14 corresponden al portafolio y 5 al asistente de IA opcional, aún no aprobado para desarrollo.
+
+**Validación local:** Node 24, Astro Check, ESLint, formato y compilación correctos. Pasaron 108/108 pruebas en Edge, Firefox y WebKit con tres procesos. Tras el último ajuste de estilos se repitieron la compilación, el control de formato y 21/21 pruebas de casos y navegación. Estas comprobaciones no acreditan el estado de producción.
+
+| Cambios integrados en develop | Commits |
+|---|---|
+| Privacidad, cabeceras y auditoría de caché | `a70d218`, `870fb82` |
+| Formato en Windows, retrato adaptable y estabilidad del menú móvil | `833d1d0`, `64efceb` |
+| Foco y nombres accesibles de las secciones | `b5b2237` |
+| Perfil bilingüe contrastado con el CV, SEO y página 404 | `c8f67bc` |
+| Cinco casos de estudio bilingües sin dependencia de JavaScript | `632f7cc` |
+
+**Antes de publicar:** confirmar la rama de producción de Vercel y los permisos de los casos y capturas de clientes. MisHoras conserva su ficha sin enlace al código.
+
+**Al retomar tras el despliegue:** comprobar que se sirve la versión esperada. En la última revisión remota, `/en/` y `/sitemap-index.xml` devolvían 404. Verificar las tres páginas, robots, ambos mapas y la página de error personalizada con estado 404. Repetir [la auditoría de caché](../README.md#caché-del-despliegue) y comprobar cabeceras y tráfico de Analytics en producción.
+
+### Historial de validaciones anteriores
+
 - feat/privacy-headers: [prueba local](../tests/privacy.spec.ts) en Edge, Firefox y WebKit con cabeceras simuladas y script de Analytics interceptado. El filtro omite consultas y fragmentos, rechaza orígenes ajenos y rutas desconocidas; la petición del script solo refiere el origen. La 404 no activa Analytics. Pendiente verificar en Vercel las cabeceras, el bloqueo de marcos y el tráfico real antes de cerrar las tareas de privacidad.
 
 - feat/services-contact: npm run validate (Node 24) superado, 78/78 pruebas locales en Edge, Firefox y WebKit.
